@@ -65,7 +65,7 @@
       }
     ],
     "family": "bulkhead",
-    "dependents": 2
+    "dependents": 3
   },
   {
     "slug": "circuit-breaker",
@@ -224,6 +224,30 @@
     ],
     "family": "clickhouse-toolkit",
     "dependents": 3
+  },
+  {
+    "slug": "concurrency-limits",
+    "name": "rasuvaeff/concurrency-limits",
+    "description": "Adaptive concurrency limiter (AIMD) for PHP: a drop-in bulkhead whose limit follows latency and overload",
+    "version": "0.1.0",
+    "minMsi": 85,
+    "skill": true,
+    "dev": false,
+    "category": "Resilience",
+    "frozen": false,
+    "replacement": null,
+    "requires": [
+      "bulkhead",
+      "duration"
+    ],
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "date": "2026-12-02"
+      }
+    ],
+    "family": "concurrency-limits",
+    "dependents": 0
   },
   {
     "slug": "context",
@@ -584,7 +608,7 @@
       }
     ],
     "family": "duration",
-    "dependents": 6
+    "dependents": 7
   },
   {
     "slug": "json-ld",
@@ -1023,7 +1047,7 @@
     "slug": "payments-paypal",
     "name": "rasuvaeff/payments-paypal",
     "description": "PayPal Orders, captures, refunds and webhooks adapter for rasuvaeff/payments",
-    "version": "0.1.0",
+    "version": "0.2.1",
     "minMsi": 90,
     "skill": true,
     "dev": false,
@@ -1034,6 +1058,14 @@
       "payments"
     ],
     "releases": [
+      {
+        "tag": "v0.2.1",
+        "date": "2026-11-29"
+      },
+      {
+        "tag": "v0.2.0",
+        "date": "2026-11-29"
+      },
       {
         "tag": "v0.1.0",
         "date": "2026-11-28"
@@ -1046,7 +1078,7 @@
     "slug": "payments-stripe",
     "name": "rasuvaeff/payments-stripe",
     "description": "Stripe PaymentIntent, refund and webhook adapter for rasuvaeff/payments",
-    "version": "0.1.0",
+    "version": "0.1.2",
     "minMsi": 85,
     "skill": true,
     "dev": false,
@@ -1058,6 +1090,14 @@
       "schema"
     ],
     "releases": [
+      {
+        "tag": "v0.1.2",
+        "date": "2026-11-29"
+      },
+      {
+        "tag": "v0.1.1",
+        "date": "2026-11-29"
+      },
       {
         "tag": "v0.1.0",
         "date": "2026-11-28"
@@ -4450,7 +4490,7 @@
     "slug": "yii3-metrics-prometheus",
     "name": "rasuvaeff/yii3-metrics-prometheus",
     "description": "Prometheus metrics backend for rasuvaeff/yii3-metrics (Yii3)",
-    "version": "2.3.0",
+    "version": "2.3.1",
     "minMsi": 93,
     "skill": false,
     "dev": false,
@@ -4461,6 +4501,10 @@
       "yii3-metrics"
     ],
     "releases": [
+      {
+        "tag": "v2.3.1",
+        "date": "2026-12-01"
+      },
       {
         "tag": "v2.3.0",
         "date": "2026-09-25"
@@ -4570,7 +4614,7 @@
     "slug": "yii3-outbox-clickhouse",
     "name": "rasuvaeff/yii3-outbox-clickhouse",
     "description": "Batched ClickHouse exporter for the Yii3 outbox",
-    "version": "1.6.1",
+    "version": "1.7.0",
     "minMsi": 95,
     "skill": false,
     "dev": false,
@@ -4582,6 +4626,10 @@
       "yii3-outbox"
     ],
     "releases": [
+      {
+        "tag": "v1.7.0",
+        "date": "2026-11-29"
+      },
       {
         "tag": "v1.6.1",
         "date": "2026-09-18"
@@ -5060,7 +5108,7 @@
     "slug": "yii3-telemetry-otel",
     "name": "rasuvaeff/yii3-telemetry-otel",
     "description": "OpenTelemetry tracing backend for rasuvaeff/yii3-telemetry (Yii3)",
-    "version": "1.3.1",
+    "version": "1.3.2",
     "minMsi": 85,
     "skill": false,
     "dev": false,
@@ -5071,6 +5119,10 @@
       "yii3-telemetry"
     ],
     "releases": [
+      {
+        "tag": "v1.3.2",
+        "date": "2026-12-01"
+      },
       {
         "tag": "v1.3.1",
         "date": "2026-11-01"

@@ -23,7 +23,7 @@ description: Victor Razuvaev, senior backend engineer. High-load PHP and Yii, di
 
   <h2 id="profile">Profile</h2>
   <p>Senior backend engineer with 15+ years of commercial PHP, ten of them in advertising and real-time bidding. I design and run high-load services from the domain model to the release: storage, behaviour under failure and load, observability. Currently building a product on Yii3 with Clean Architecture and LLM assistants embedded in the backend through the Model Context Protocol, alongside maintaining a large Yii2 legacy codebase.</p>
-  <p>Recurring problems become libraries: <a href="/packages">97 packages</a> on Packagist with Psalm level 1, no suppressions, a mutation gate on every package (median 95%), SemVer and a backward-compatibility check before a major.</p>
+  <p>Recurring problems become libraries: <a href="/packages">98 packages</a> on Packagist with Psalm level 1, no suppressions, a mutation gate on every package (median 95%), SemVer and a backward-compatibility check before a major.</p>
 
   <h2 id="strengths">What I bring</h2>
   <div class="caps">
@@ -93,7 +93,7 @@ description: Victor Razuvaev, senior backend engineer. High-load PHP and Yii, di
     <li><strong><a href="/packages/understudy">understudy</a></strong> — test doubles that behave like real calls.</li>
     <li><strong><a href="/packages/mcp">mcp</a></strong>, <strong><a href="/packages/yii3-mcp">yii3-mcp</a></strong> (and for <a href="/packages/laravel-mcp">Laravel</a>, <a href="/packages/symfony-mcp">Symfony</a>) — an MCP server for PHP: per-user RBAC on tools, limits, audit, an OpenAPI → MCP bridge.</li>
     <li><strong><a href="/packages/context">context</a></strong> — deadlines and cancellation through every layer: HTTP, database, processes, CLI.</li>
-    <li><strong><a href="/packages/yii3-outbox">yii3-outbox</a></strong>, <strong><a href="/packages/yii3-idempotency">yii3-idempotency</a></strong>, <strong><a href="/packages/retry">retry</a></strong>, <strong><a href="/packages/circuit-breaker">circuit-breaker</a></strong>, <strong><a href="/packages/bulkhead">bulkhead</a></strong> — distributed patterns and reliability; bulkhead acquires slots atomically through Redis Lua and APCu and is tested against real forked processes.</li>
+    <li><strong><a href="/packages/yii3-outbox">yii3-outbox</a></strong>, <strong><a href="/packages/yii3-idempotency">yii3-idempotency</a></strong>, <strong><a href="/packages/retry">retry</a></strong>, <strong><a href="/packages/circuit-breaker">circuit-breaker</a></strong>, <strong><a href="/packages/bulkhead">bulkhead</a></strong>, <strong><a href="/packages/concurrency-limits">concurrency-limits</a></strong> — distributed patterns and reliability; bulkhead acquires slots atomically through Redis Lua and APCu and is tested against real forked processes; concurrency-limits ports Netflix's adaptive limits (AIMD, Vegas, Gradient2) to PHP-FPM, with the limit shared per host or per cluster.</li>
     <li><strong><a href="/packages/pinned-http-client">pinned-http-client</a></strong>, <strong><a href="/packages/link-preview">link-preview</a></strong> — fetching untrusted URLs without SSRF.</li>
     <li><strong><a href="/packages/clickhouse-toolkit">clickhouse-toolkit</a></strong>, <strong><a href="/packages/specification">specification</a></strong> — type-safe query building.</li>
   </ul>
