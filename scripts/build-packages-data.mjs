@@ -19,7 +19,7 @@ const CATEGORIES = {
     Payments: ['payments', 'payments-testing', 'payments-stripe', 'payments-paypal'],
     Files: ['yii3-filestorage', 'yii3-filestorage-db', 'yii3-filestorage-flysystem', 'yii3-filestorage-web', 'yii3-filestorage-attachments', 'yii3-filestorage-images', 'media-converter'],
     HTTP: ['pinned-http-client', 'link-preview', 'json-ld', 'yii3-api-problem'],
-    Testing: ['understudy', 'understudy-testo', 'understudy-psalm', 'understudy-phpunit', 'understudy-phpstan', 'property-testing-core', 'property-testing-testo', 'property-testing-phpunit', 'property-testing-names', 'property-testing-openapi', 'property-testing', 'openapi-contract', 'doc-exec', 'quality-ledger', 'mutation-history', 'doc-exec'],
+    Testing: ['understudy', 'understudy-testo', 'understudy-psalm', 'understudy-phpunit', 'understudy-phpstan', 'property-testing-core', 'property-testing-testo', 'property-testing-phpunit', 'property-testing-names', 'property-testing-sim', 'property-testing-openapi', 'property-testing', 'openapi-contract', 'doc-exec', 'quality-ledger', 'mutation-history', 'doc-exec'],
     Domain: ['specification', 'schema', 'clickhouse-toolkit', 'yii3-clickhouse-toolkit', 'yii3-tenancy', 'yii3-tenancy-db', 'yii3-settings', 'yii3-settings-db', 'yii3-settings-ui', 'yii3-workflow', 'yii3-workflow-db'],
     Infrastructure: ['yii3-maintenance-mode', 'yii3-seo', 'yii3-respect-validation', 'yii3-recaptcha', 'yii3-turnstile', 'yii3-altcha', 'rector-named-literals', 'rector-datetime-immutable'],
 }
