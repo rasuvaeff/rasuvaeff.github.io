@@ -22,5 +22,9 @@
     "resilience": [
         { "file": "01-full-pipeline.php", "en": "bulkhead, retry and circuit breaker on in-memory backends", "ru": "bulkhead, retry и circuit breaker на хранилищах в памяти" },
         { "file": "02-fallback-on-open-circuit.php", "en": "an open circuit stops the retries at once and the fallback answers", "ru": "открытый circuit сразу останавливает ретраи, отвечает fallback" }
+    ],
+    "concurrency-limits": [
+        { "file": "basic.php", "en": "AIMD on a simulated clock: grows while healthy, shrinks past the timeout, grows back", "ru": "AIMD на симулированных часах: рост без перегрузки, снижение после таймаута, восстановление" },
+        { "file": "overload.php", "en": "AIMD, Vegas and Gradient2 through a capacity drop and recovery", "ru": "AIMD, Vegas и Gradient2 при падении ёмкости и восстановлении" }
     ]
 }

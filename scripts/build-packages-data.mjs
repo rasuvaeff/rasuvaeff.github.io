@@ -10,7 +10,7 @@ const here = dirname(fileURLToPath(import.meta.url))
 const out = join(here, '..', 'src', '.vitepress', 'data', 'packages.json')
 
 const CATEGORIES = {
-    Resilience: ['resilience', 'retry', 'circuit-breaker', 'bulkhead', 'duration', 'result'],
+    Resilience: ['resilience', 'retry', 'circuit-breaker', 'bulkhead', 'concurrency-limits', 'duration', 'result'],
     Context: ['context', 'context-http', 'context-db', 'context-cli', 'context-process'],
     Delivery: ['yii3-outbox', 'yii3-outbox-db', 'yii3-outbox-clickhouse', 'yii3-outbox-webhooks-bridge', 'yii3-webhooks', 'yii3-webhooks-db', 'yii3-idempotency', 'yii3-idempotency-db', 'yii3-idempotency-redis', 'yii3-centrifugo'],
     Experiments: ['yii3-feature-flags', 'yii3-feature-flags-db', 'yii3-feature-flags-ui', 'yii3-ab-testing', 'yii3-ab-testing-db', 'yii3-ab-testing-clickhouse', 'yii3-ab-testing-web', 'yii3-ab-testing-outbox', 'yii3-utm', 'yii3-utm-db'],

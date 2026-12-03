@@ -23,7 +23,7 @@ description: "Виктор Разуваев, senior backend-разработчи
 
   <h2 id="profile">Профиль</h2>
   <p>Senior backend-разработчик, более 15 лет коммерческого PHP, десять из них в рекламе и real-time bidding. Проектирую и веду высоконагруженные сервисы от доменной модели до релиза: хранилища, поведение при сбоях под нагрузкой, наблюдаемость. Сейчас — продуктовая разработка на Yii3 с Clean Architecture и встраиванием LLM-ассистентов в backend через Model Context Protocol, параллельно поддержка крупного legacy на Yii2.</p>
-  <p>Повторяющиеся задачи выношу в библиотеки: <a href="/ru/packages">97 пакетов</a> на Packagist, Psalm level 1 без подавлений, мутационный порог на каждом пакете (медиана 95%), SemVer и проверка обратной совместимости перед мажором.</p>
+  <p>Повторяющиеся задачи выношу в библиотеки: <a href="/ru/packages">98 пакетов</a> на Packagist, Psalm level 1 без подавлений, мутационный порог на каждом пакете (медиана 95%), SemVer и проверка обратной совместимости перед мажором.</p>
 
   <h2 id="strengths">Что я приношу</h2>
   <div class="caps">
@@ -93,7 +93,7 @@ description: "Виктор Разуваев, senior backend-разработчи
     <li><strong><a href="/ru/packages/understudy">understudy</a></strong> — тестовые двойники, работающие как реальные вызовы.</li>
     <li><strong><a href="/ru/packages/mcp">mcp</a></strong>, <strong><a href="/ru/packages/yii3-mcp">yii3-mcp</a></strong> (и для <a href="/ru/packages/laravel-mcp">Laravel</a>, <a href="/ru/packages/symfony-mcp">Symfony</a>) — MCP-сервер для PHP: RBAC по пользователю на инструментах, лимиты, аудит, мост OpenAPI → MCP.</li>
     <li><strong><a href="/ru/packages/context">context</a></strong> — дедлайны и отмена через все слои: HTTP, БД, процессы, CLI.</li>
-    <li><strong><a href="/ru/packages/yii3-outbox">yii3-outbox</a></strong>, <strong><a href="/ru/packages/yii3-idempotency">yii3-idempotency</a></strong>, <strong><a href="/ru/packages/retry">retry</a></strong>, <strong><a href="/ru/packages/circuit-breaker">circuit-breaker</a></strong>, <strong><a href="/ru/packages/bulkhead">bulkhead</a></strong> — распределённые паттерны и надёжность; bulkhead захватывает слоты атомарно через Redis Lua и APCu и проверен на реально форкнутых процессах.</li>
+    <li><strong><a href="/ru/packages/yii3-outbox">yii3-outbox</a></strong>, <strong><a href="/ru/packages/yii3-idempotency">yii3-idempotency</a></strong>, <strong><a href="/ru/packages/retry">retry</a></strong>, <strong><a href="/ru/packages/circuit-breaker">circuit-breaker</a></strong>, <strong><a href="/ru/packages/bulkhead">bulkhead</a></strong>, <strong><a href="/ru/packages/concurrency-limits">concurrency-limits</a></strong> — распределённые паттерны и надёжность; bulkhead захватывает слоты атомарно через Redis Lua и APCu и проверен на реально форкнутых процессах; concurrency-limits переносит адаптивные лимиты Netflix (AIMD, Vegas, Gradient2) в PHP-FPM, с лимитом, общим на хост или на кластер.</li>
     <li><strong><a href="/ru/packages/pinned-http-client">pinned-http-client</a></strong>, <strong><a href="/ru/packages/link-preview">link-preview</a></strong> — загрузка по недоверенным URL без SSRF.</li>
     <li><strong><a href="/ru/packages/clickhouse-toolkit">clickhouse-toolkit</a></strong>, <strong><a href="/ru/packages/specification">specification</a></strong> — типобезопасная сборка запросов.</li>
   </ul>
