@@ -26,5 +26,9 @@
     "concurrency-limits": [
         { "file": "basic.php", "en": "AIMD on a simulated clock: grows while healthy, shrinks past the timeout, grows back", "ru": "AIMD на симулированных часах: рост без перегрузки, снижение после таймаута, восстановление" },
         { "file": "overload.php", "en": "AIMD, Vegas and Gradient2 through a capacity drop and recovery", "ru": "AIMD, Vegas и Gradient2 при падении ёмкости и восстановлении" }
+    ],
+    "property-testing-sim": [
+        { "file": "one_shot_fault.php", "en": "A one-shot fault on the outcome write leaves a job running forever, and the trace shows how", "ru": "Разовый сбой записи итога оставляет задачу в работе навсегда, trace показывает как" },
+        { "file": "lease_preemption.php", "en": "A lease overrun versus a preemption, and advanceBefore() stopping short of the deadlines", "ru": "Overrun lease против перехвата и advanceBefore(), останавливающийся до сроков" }
     ]
 }
