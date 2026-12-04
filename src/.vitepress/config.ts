@@ -21,7 +21,7 @@ const blogPosts = new Map<string, { url: string; title: string; description: str
 export default defineConfig({
     title: 'Victor Razuvaev',
     description:
-        'Senior backend engineer. High-load PHP and Yii, and 89 published libraries: deadlines, delivery, experiments, shrinking, test doubles.',
+        'Senior backend engineer. High-load PHP and Yii, and 100 published libraries: deadlines, delivery, experiments, shrinking, test doubles.',
     lang: 'en-US',
     base: '/',
     sitemap: { hostname: 'https://rasuvaeff.github.io' },
@@ -140,7 +140,7 @@ export default defineConfig({
             lang: 'ru-RU',
             link: '/ru/',
             description:
-                'Senior backend-разработчик. Высоконагруженный PHP и Yii и 89 опубликованных библиотек: дедлайны, доставка, эксперименты, shrinking, тестовые двойники.',
+                'Senior backend-разработчик. Высоконагруженный PHP и Yii и 100 опубликованных библиотек: дедлайны, доставка, эксперименты, shrinking, тестовые двойники.',
             themeConfig: {
                 nav: nav('/ru', { blog: 'блог', packages: 'пакеты', changes: 'релизы', agents: 'агентам', resume: 'резюме', workflow: 'процесс' }),
                 outline: { label: 'На этой странице', level: [2, 3] },
