@@ -78,6 +78,10 @@ $leases->grant('job-1', 'w1', now: 300, ttl: 300);    // null: lease w0 истё
 $leases->grant('job-1', 'w2', now: 310, ttl: 300);    // Lease воркера w1, осталось 290 с
 ```
 
+## ЗАПУСКАЕМЫЕ ПРИМЕРЫ
+
+<RunExamples pkg="property-testing-sim" />
+
 ## СМОТРИТЕ ТАКЖЕ
 
 [property-testing-core](/ru/packages/property-testing-core), [yii3-outbox](/ru/packages/yii3-outbox)

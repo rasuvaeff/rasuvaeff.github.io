@@ -75,3 +75,7 @@ phase, 100 windows      AIMD   Vegas   Gradient2
 outage: 10 workers       51      16          27
 back to 40 workers      151      45         101
 ```
+
+## RUNNABLE EXAMPLES
+
+<RunExamples pkg="concurrency-limits" />
