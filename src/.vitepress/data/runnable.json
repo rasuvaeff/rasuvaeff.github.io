@@ -30,5 +30,10 @@
     "property-testing-sim": [
         { "file": "one_shot_fault.php", "en": "A one-shot fault on the outcome write leaves a job running forever, and the trace shows how", "ru": "Разовый сбой записи итога оставляет задачу в работе навсегда, trace показывает как" },
         { "file": "lease_preemption.php", "en": "A lease overrun versus a preemption, and advanceBefore() stopping short of the deadlines", "ru": "Overrun lease против перехвата и advanceBefore(), останавливающийся до сроков" }
+    ],
+    "prompt-payload": [
+        { "file": "encode.php", "en": "One table as compact JSON, TOON, CSV and Markdown, what AutoEncoder picks, and a refused CSV cell", "ru": "Одна таблица в compact JSON, TOON, CSV и Markdown, выбор AutoEncoder и отклонённая CSV-ячейка" },
+        { "file": "decode.php", "en": "TOON read back with {} and [] kept apart, a truncated table caught in strict mode, validate()", "ru": "TOON читается обратно, {} и [] различаются; обрезанная таблица ловится в строгом режиме, validate()" },
+        { "file": "prompt.php", "en": "A complete prompt: fixed task, format hint, fenced block from AutoEncoder", "ru": "Полный промпт: постоянная задача, пояснение формата, блок от AutoEncoder" }
     ]
 }
