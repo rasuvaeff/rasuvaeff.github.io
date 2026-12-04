@@ -67,6 +67,10 @@ try {
 }
 ```
 
+## ЗАПУСКАЕМЫЕ ПРИМЕРЫ
+
+<RunExamples pkg="prompt-payload" />
+
 ## СМОТРИТЕ ТАКЖЕ
 
 [mcp](/ru/packages/mcp), [yii3-mcp](/ru/packages/yii3-mcp)

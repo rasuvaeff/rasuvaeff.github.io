@@ -67,6 +67,10 @@ try {
 }
 ```
 
+## RUNNABLE EXAMPLES
+
+<RunExamples pkg="prompt-payload" />
+
 ## SEE ALSO
 
 [mcp](/packages/mcp), [yii3-mcp](/packages/yii3-mcp)
