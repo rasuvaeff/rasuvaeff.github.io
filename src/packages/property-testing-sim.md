@@ -77,6 +77,10 @@ $leases->grant('job-1', 'w1', now: 300, ttl: 300);    // null: w0's lease had ex
 $leases->grant('job-1', 'w2', now: 310, ttl: 300);    // Lease of w1, 290 s left
 ```
 
+## RUNNABLE EXAMPLES
+
+<RunExamples pkg="property-testing-sim" />
+
 ## SEE ALSO
 
 [property-testing-core](/packages/property-testing-core), [yii3-outbox](/packages/yii3-outbox)

@@ -75,3 +75,7 @@ $middleware = new LoadSheddingMiddleware($bulkhead, $responseFactory, retryAfter
 сбой: 10 воркеров        51      16          27
 снова 40 воркеров       151      45         101
 ```
+
+## ЗАПУСКАЕМЫЕ ПРИМЕРЫ
+
+<RunExamples pkg="concurrency-limits" />
