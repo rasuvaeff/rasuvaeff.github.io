@@ -76,6 +76,8 @@ public function nothingIsLeftProcessing(): void
 }
 ```
 
+Here `work()` is one atomic step, so nothing is `Processing` between steps. When claim and outcome are separate rules, as in the webhooks pilot below, the invariant has to skip what a live worker holds — `LeaseLedger` is that list.
+
 The test is one line plus a generator:
 
 ```php fragment
