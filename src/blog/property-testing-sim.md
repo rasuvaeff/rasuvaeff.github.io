@@ -7,7 +7,7 @@ figures:
   - ["4", "pilots"]
   - ["4", "real bugs"]
   - ["3–9", "steps after shrink"]
-  - ["98%", "package MSI"]
+  - ["10", "types in the package"]
 ---
 
 My outbox had good tests: unit tests for the processor and a stateful property test that drove it through random sequences of `save`, `claim` and `publish`. Then I added one thing to that property test: a storage write that fails once, the way a deadlock or a dropped connection fails once and then goes away. The run on seed 4 printed this:
@@ -97,7 +97,7 @@ I ran the simulation against four of my packages on one day, 2026-12-03. Each ha
 | Package | What broke | Shrunk to |
 |---|---|---|
 | [yii3-outbox](/packages/yii3-outbox) | A one-shot failure of the write that records a message's outcome leaves it `Processing` for good | 4 steps |
-| [yii3-webhooks](https://github.com/rasuvaeff/yii3-webhooks) | Under a lease overrun, a stale worker frees another worker's fresh lease, and a stale copy rolls the attempt count back | 8–9 steps |
+| [yii3-webhooks](https://github.com/rasuvaeff/yii3-webhooks) | One defect, missing lease fencing, with two effects: under a lease overrun a stale worker frees another worker's fresh lease, and a stale copy rolls the attempt count back | 8–9 steps |
 | [payments](https://github.com/rasuvaeff/payments) | A provider retry that arrives while the first delivery is still in flight is acknowledged with 204, and the event is lost | 4–5 steps |
 | [yii3-idempotency](/packages/yii3-idempotency) | `store()` fails after a successful handler, the claim is released, the client's retry runs the handler again: a double charge | 3 steps |
 
