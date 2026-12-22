@@ -611,10 +611,31 @@
     "dependents": 7
   },
   {
+    "slug": "hongbao",
+    "name": "rasuvaeff/hongbao",
+    "description": "WeChat-style red envelope (hongbao, lucky money) splitter with an exact-sum guarantee",
+    "version": "1.0.0",
+    "minMsi": 85,
+    "skill": false,
+    "dev": false,
+    "category": "Domain",
+    "frozen": false,
+    "replacement": null,
+    "requires": [],
+    "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-14"
+      }
+    ],
+    "family": "hongbao",
+    "dependents": 0
+  },
+  {
     "slug": "json-ld",
     "name": "rasuvaeff/json-ld",
     "description": "JSON-LD 1.1 processor for PHP: expand, flatten, node API, RDF and N-Quads",
-    "version": "1.0.1",
+    "version": "1.2.0",
     "minMsi": 92,
     "skill": true,
     "dev": false,
@@ -623,6 +644,14 @@
     "replacement": null,
     "requires": [],
     "releases": [
+      {
+        "tag": "v1.2.0",
+        "date": "2026-12-20"
+      },
+      {
+        "tag": "v1.1.0",
+        "date": "2026-12-20"
+      },
       {
         "tag": "v1.0.1",
         "date": "2026-11-22"
@@ -675,7 +704,7 @@
     "slug": "link-preview",
     "name": "rasuvaeff/link-preview",
     "description": "Link preview for PHP: SSRF-safe PSR-18 fetching and OpenGraph, Twitter Cards and HTML metadata extraction",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "minMsi": 90,
     "skill": true,
     "dev": false,
@@ -688,6 +717,10 @@
       "schema"
     ],
     "releases": [
+      {
+        "tag": "v1.2.0",
+        "date": "2026-12-19"
+      },
       {
         "tag": "v1.1.1",
         "date": "2026-11-25"
@@ -1014,7 +1047,7 @@
     "slug": "payments",
     "name": "rasuvaeff/payments",
     "description": "Provider-neutral payment contracts, PSR-18 transport and webhook pipeline for PHP",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "minMsi": 100,
     "skill": false,
     "dev": false,
@@ -1023,6 +1056,10 @@
     "replacement": null,
     "requires": [],
     "releases": [
+      {
+        "tag": "v0.5.0",
+        "date": "2026-12-05"
+      },
       {
         "tag": "v0.4.0",
         "date": "2026-12-03"
@@ -1051,7 +1088,7 @@
     "slug": "payments-paypal",
     "name": "rasuvaeff/payments-paypal",
     "description": "PayPal Orders, captures, refunds and webhooks adapter for rasuvaeff/payments",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "minMsi": 90,
     "skill": true,
     "dev": false,
@@ -1062,6 +1099,10 @@
       "payments"
     ],
     "releases": [
+      {
+        "tag": "v0.4.0",
+        "date": "2026-12-05"
+      },
       {
         "tag": "v0.3.0",
         "date": "2026-12-04"
@@ -1086,7 +1127,7 @@
     "slug": "payments-stripe",
     "name": "rasuvaeff/payments-stripe",
     "description": "Stripe PaymentIntent, refund and webhook adapter for rasuvaeff/payments",
-    "version": "0.2.0",
+    "version": "0.4.0",
     "minMsi": 85,
     "skill": true,
     "dev": false,
@@ -1098,6 +1139,14 @@
       "schema"
     ],
     "releases": [
+      {
+        "tag": "v0.4.0",
+        "date": "2026-12-19"
+      },
+      {
+        "tag": "v0.3.0",
+        "date": "2026-12-05"
+      },
       {
         "tag": "v0.2.0",
         "date": "2026-12-04"
@@ -1122,7 +1171,7 @@
     "slug": "payments-testing",
     "name": "rasuvaeff/payments-testing",
     "description": "Deterministic fake payment gateways and framework-agnostic contract assertions for testing",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "minMsi": 100,
     "skill": false,
     "dev": true,
@@ -1133,6 +1182,10 @@
       "payments"
     ],
     "releases": [
+      {
+        "tag": "v0.4.0",
+        "date": "2026-12-05"
+      },
       {
         "tag": "v0.3.0",
         "date": "2026-12-04"
@@ -1304,7 +1357,7 @@
     "slug": "property-testing-core",
     "name": "rasuvaeff/property-testing-core",
     "description": "Framework-agnostic property-based testing engine: generators, shrinking, runner, regression corpus, events",
-    "version": "1.8.0",
+    "version": "1.10.0",
     "minMsi": 97,
     "skill": true,
     "dev": true,
@@ -1313,6 +1366,14 @@
     "replacement": null,
     "requires": [],
     "releases": [
+      {
+        "tag": "v1.10.0",
+        "date": "2026-12-20"
+      },
+      {
+        "tag": "v1.9.0",
+        "date": "2026-12-20"
+      },
       {
         "tag": "v1.8.0",
         "date": "2026-12-03"
@@ -1524,7 +1585,7 @@
     "slug": "property-testing-openapi",
     "name": "rasuvaeff/property-testing-openapi",
     "description": "OpenAPI request-case generators and PSR-7 materialization for rasuvaeff/property-testing",
-    "version": "0.23.0",
+    "version": "0.24.0",
     "minMsi": 91,
     "skill": false,
     "dev": true,
@@ -1536,6 +1597,10 @@
       "property-testing-core"
     ],
     "releases": [
+      {
+        "tag": "v0.24.0",
+        "date": "2026-12-20"
+      },
       {
         "tag": "v0.23.0",
         "date": "2026-11-24"
@@ -1672,7 +1737,7 @@
     "slug": "property-testing-phpunit",
     "name": "rasuvaeff/property-testing-phpunit",
     "description": "PHPUnit adapter for the property-testing engine: a fluent forAll()->check() trait over the framework-agnostic runner",
-    "version": "1.2.3",
+    "version": "1.4.0",
     "minMsi": 95,
     "skill": false,
     "dev": true,
@@ -1683,6 +1748,22 @@
       "property-testing-core"
     ],
     "releases": [
+      {
+        "tag": "v1.4.0",
+        "date": "2026-12-20"
+      },
+      {
+        "tag": "v1.3.1",
+        "date": "2026-12-20"
+      },
+      {
+        "tag": "v1.3.0",
+        "date": "2026-12-20"
+      },
+      {
+        "tag": "v1.2.4",
+        "date": "2026-12-20"
+      },
       {
         "tag": "v1.2.3",
         "date": "2026-11-27"
@@ -1791,7 +1872,7 @@
     "slug": "property-testing-sim",
     "name": "rasuvaeff/property-testing-sim",
     "description": "Deterministic simulation helpers for property tests: virtual clock, one-shot fault injection, lease and effect ledgers, trace",
-    "version": "0.1.0",
+    "version": "0.2.1",
     "minMsi": 96,
     "skill": true,
     "dev": true,
@@ -1800,6 +1881,14 @@
     "replacement": null,
     "requires": [],
     "releases": [
+      {
+        "tag": "v0.2.1",
+        "date": "2026-12-20"
+      },
+      {
+        "tag": "v0.2.0",
+        "date": "2026-12-05"
+      },
       {
         "tag": "v0.1.0",
         "date": "2026-12-03"
@@ -1812,7 +1901,7 @@
     "slug": "property-testing-testo",
     "name": "rasuvaeff/property-testing-testo",
     "description": "Testo adapter for the property-testing engine: the #[Property] attribute, drop-in for rasuvaeff/property-testing",
-    "version": "1.4.1",
+    "version": "1.7.0",
     "minMsi": 100,
     "skill": false,
     "dev": true,
@@ -1823,6 +1912,22 @@
       "property-testing-core"
     ],
     "releases": [
+      {
+        "tag": "v1.7.0",
+        "date": "2026-12-20"
+      },
+      {
+        "tag": "v1.6.1",
+        "date": "2026-12-20"
+      },
+      {
+        "tag": "v1.6.0",
+        "date": "2026-12-20"
+      },
+      {
+        "tag": "v1.5.0",
+        "date": "2026-12-20"
+      },
       {
         "tag": "v1.4.1",
         "date": "2026-11-27"
@@ -2190,7 +2295,7 @@
     "slug": "schema",
     "name": "rasuvaeff/schema",
     "description": "Schema-as-code combinators for PHP: one definition drives runtime validation, property-based generation and JSON Schema export",
-    "version": "1.1.2",
+    "version": "1.2.1",
     "minMsi": 85,
     "skill": false,
     "dev": false,
@@ -2201,6 +2306,14 @@
       "property-testing-core"
     ],
     "releases": [
+      {
+        "tag": "v1.2.1",
+        "date": "2026-12-22"
+      },
+      {
+        "tag": "v1.2.0",
+        "date": "2026-12-19"
+      },
       {
         "tag": "v1.1.2",
         "date": "2026-11-06"
@@ -3202,7 +3315,7 @@
     "slug": "yii3-altcha",
     "name": "rasuvaeff/yii3-altcha",
     "description": "ALTCHA proof-of-work CAPTCHA for Yii3: self-hosted, no external service.",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "minMsi": 95,
     "skill": false,
     "dev": false,
@@ -3211,6 +3324,10 @@
     "replacement": null,
     "requires": [],
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "date": "2026-12-19"
+      },
       {
         "tag": "v0.1.0",
         "date": "2026-11-20"
@@ -4060,7 +4177,7 @@
     "slug": "yii3-idempotency-db",
     "name": "rasuvaeff/yii3-idempotency-db",
     "description": "Database-backed idempotency storage for Yii3 APIs",
-    "version": "3.1.2",
+    "version": "3.1.3",
     "minMsi": 97,
     "skill": false,
     "dev": false,
@@ -4071,6 +4188,10 @@
       "yii3-idempotency"
     ],
     "releases": [
+      {
+        "tag": "v3.1.3",
+        "date": "2026-12-05"
+      },
       {
         "tag": "v3.1.2",
         "date": "2026-12-04"
@@ -5325,7 +5446,7 @@
     "slug": "yii3-turnstile",
     "name": "rasuvaeff/yii3-turnstile",
     "description": "Cloudflare Turnstile CAPTCHA widget and validator for Yii3.",
-    "version": "1.0.6",
+    "version": "1.1.0",
     "minMsi": 98,
     "skill": false,
     "dev": false,
@@ -5334,6 +5455,10 @@
     "replacement": null,
     "requires": [],
     "releases": [
+      {
+        "tag": "v1.1.0",
+        "date": "2026-12-19"
+      },
       {
         "tag": "v1.0.6",
         "date": "2026-11-23"
