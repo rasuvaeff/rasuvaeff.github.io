@@ -10,6 +10,7 @@ $mailer = new Mailer($pdo);
 $pdo->exec('INSERT INTO orders (id, total) VALUES (42, 990)');
 echo "order 42 saved\n";
 
-exit; // the server dies here
+// The server dies here.
+exit;
 
 $mailer->send(42);

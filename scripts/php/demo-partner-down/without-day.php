@@ -10,7 +10,8 @@ for ($visitor = 1; $visitor <= VISITORS; ++$visitor) {
     try {
         $price = $partner->price();
     } catch (RuntimeException) {
-        $price = 300; // the usual price, shown after the wait
+        // The usual price, shown after the wait.
+        $price = 300;
     }
 }
 

@@ -16,4 +16,5 @@ $outbox->record(type: 'order.placed', payload: '42', aggregateId: 'order-42');
 $pdo->commit();
 echo "order 42 saved, letter recorded with it\n";
 
-exit; // the server dies here
+// The server dies here.
+exit;

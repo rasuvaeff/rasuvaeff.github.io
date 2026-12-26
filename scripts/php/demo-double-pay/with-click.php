@@ -17,7 +17,8 @@ $middleware = new IdempotencyMiddleware(
     storage: new PdoIdempotencyStorage(pdo: $pdo, clock: $clock),
     responseFactory: new Psr17Factory(),
     clock: $clock,
-    scopeResolver: new SharedKeyspaceScopeResolver(), // one customer here; a real shop scopes keys by user
+    // One customer here; a real shop scopes keys by user.
+    scopeResolver: new SharedKeyspaceScopeResolver(),
 );
 
 $response = $middleware->process(payRequest(), new Till($pdo));

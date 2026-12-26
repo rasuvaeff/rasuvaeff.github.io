@@ -18,10 +18,12 @@ $breaker = new CircuitBreaker(
         failures: 3,
         window: 5,
         within: Duration::seconds(60),
-        cooldown: Duration::seconds(60), // then one visitor checks whether the partner is back
+        // Then one visitor checks whether the partner is back.
+        cooldown: Duration::seconds(60),
         isFailure: static fn(Throwable $e): bool => true,
     ),
-    storage: new InMemoryStorage(), // one process here; a real site shares the state through Redis or APCu
+    // One process here; a real site shares the state through Redis or APCu.
+    storage: new InMemoryStorage(),
     clock: $clock,
 );
 
@@ -29,7 +31,8 @@ for ($visitor = 1; $visitor <= VISITORS; ++$visitor) {
     try {
         $price = $breaker->call($partner->price(...), static fn(): int => 300);
     } catch (RuntimeException) {
-        $price = 300; // the usual price, shown after the wait
+        // The usual price, shown after the wait.
+        $price = 300;
     }
     $clock->advanceMs(SECONDS_BETWEEN_VISITORS * 1000);
 }
