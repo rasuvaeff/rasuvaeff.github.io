@@ -2,7 +2,7 @@
 // Usage: node scripts/build-packages-data.mjs
 // No monorepo checkout and no GitHub token needed: version, description and the abandoned flag
 // come from Packagist; minMsi and the agent skill are read from the commit of the latest stable tag.
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -118,3 +118,9 @@ rows.sort((a, b) => a.slug.localeCompare(b.slug))
 mkdirSync(dirname(out), { recursive: true })
 writeFileSync(out, `${JSON.stringify(rows, null, 2)}\n`)
 console.log(`${rows.length} packages -> ${out}`)
+
+// The daily build brings in packages nobody has described yet: the site falls back to the composer.json
+// description, and the warning shows up on the workflow run.
+const problems = JSON.parse(readFileSync(join(dirname(out), 'problems.json'), 'utf8'))
+const undescribed = slugs.filter((s) => !problems[s])
+if (undescribed.length) console.log(`::warning::no text in problems.json for: ${undescribed.join(', ')}`)

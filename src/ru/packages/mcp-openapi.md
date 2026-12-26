@@ -53,6 +53,10 @@ $server = (new McpServerFactory(
 ))->create([], [$bridge]);
 ```
 
+## ПРИМЕР С ВЫВОДОМ
+
+<RunExamples pkg="mcp-openapi" />
+
 ## СМОТРИТЕ ТАКЖЕ
 
 [mcp](/ru/packages/mcp)(3), [yii3-mcp](/ru/packages/yii3-mcp)(3), [openapi-contract](/ru/packages/openapi-contract)(3), [property-testing-openapi](/ru/packages/property-testing-openapi)(3)

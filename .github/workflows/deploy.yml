@@ -3,9 +3,9 @@ name: Deploy
 on:
   push:
     branches: [master]
-  # Weekly rebuild picks up new package releases from Packagist.
+  # Daily rebuild picks up new packages and releases from Packagist.
   schedule:
-    - cron: '0 6 * * 1'
+    - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:

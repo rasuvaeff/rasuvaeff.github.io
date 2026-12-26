@@ -145,6 +145,10 @@ $suite = $suite->rejectionPolicy(
 );
 ```
 
+## ЗАПУСКАЕМЫЕ ПРИМЕРЫ
+
+<RunExamples pkg="property-testing-openapi" />
+
 ## СМОТРИТЕ ТАКЖЕ
 
 | Package | Role |

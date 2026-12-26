@@ -145,6 +145,10 @@ $suite = $suite->rejectionPolicy(
 );
 ```
 
+## RUNNABLE EXAMPLES
+
+<RunExamples pkg="property-testing-openapi" />
+
 ## SEE ALSO
 
 | Package | Role |

@@ -676,6 +676,17 @@ mark.hit.cur {
     .man .man-body h2 {
         margin-left: -2ch;
     }
+    /* Wide content scrolls inside its own box; the page itself never scrolls sideways. */
+    .man .man-body pre.tape,
+    .man .man-body table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+    .man .man-body div[class*='language-'] {
+        margin-right: 0;
+        max-width: 100%;
+    }
 }
 
 /* ——— catalog ——— */
