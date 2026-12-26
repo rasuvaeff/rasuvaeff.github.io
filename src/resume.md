@@ -61,6 +61,7 @@ description: "Victor Razuvaev, senior backend engineer. The core of an ad networ
   </ul>
 
   <h2 id="open-source">Open source: the problems it solves</h2>
+  <p>See for yourself in half a minute: <a href="/demo/double-pay">the customer pressed “Pay” twice</a>, and you see how much is charged with the package and without it. On real PHP, right in the browser.</p>
   <ul class="facts">
     <li><strong>An event or a letter is lost in a crash.</strong> <a href="/packages/outbox">outbox</a> records it together with the data and sends it with retries.</li>
     <li><strong>A repeated request creates a duplicate or a second charge.</strong> <a href="/packages/idempotency">idempotency</a> runs the same request once.</li>
