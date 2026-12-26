@@ -1,8 +1,14 @@
 ---
 title: For agents
-description: Every package ships an llms.txt API reference, and forty ship an agent skill that a project picks up on composer install.
+description: Every package ships an llms.txt API reference, and most ship an agent skill that a project picks up on composer install.
 outline: [2, 2]
 ---
+
+<script setup>
+import packages from './.vitepress/data/packages.json'
+
+const skills = packages.filter((p) => p.skill && !p.frozen).length
+</script>
 
 # For agents
 
@@ -11,7 +17,7 @@ A coding agent that works in a project with these packages gets two things from 
 | File | In | What it is |
 |---|---|---|
 | `llms.txt` | every package | A compact, self-contained API reference. Share it with the model instead of letting it guess a method name. |
-| `SKILL.md` | 40 packages | An agent skill: when to use the package and the rules to verify on every change. |
+| `SKILL.md` | {{ skills }} packages | An agent skill: when to use the package and the rules to verify on every change. |
 
 ## How a skill reaches the agent
 

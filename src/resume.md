@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Resume
-description: Victor Razuvaev, senior backend engineer. High-load PHP and Yii, distributed-systems patterns, 95 open-source libraries.
+description: "Victor Razuvaev, senior backend engineer. The core of an ad network with up to 150 million requests a day, legacy migrations, reliable event delivery."
 ---
 
 <article class="cv">
@@ -9,11 +9,10 @@ description: Victor Razuvaev, senior backend engineer. High-load PHP and Yii, di
     <div>
       <p class="kicker">Resume · Senior backend</p>
       <h1>Victor Razuvaev</h1>
-      <p class="role">Senior backend engineer. High-load PHP and Yii services, and the reliability libraries underneath them.</p>
+      <p class="role">More than 15 years of PHP. For ten of them I built the core of an advertising network: ad selection, impressions and clicks, at up to 150 million requests a day. I design backends where a failure costs money or data. I use AI agents in development and answer for the architecture, the checks and the release myself.</p>
     </div>
     <p class="cv-contact">
       <a href="https://github.com/rasuvaeff">github.com/rasuvaeff</a><br>
-      <a href="https://packagist.org/packages/rasuvaeff/">packagist.org/packages/rasuvaeff</a><br>
       <a href="https://t.me/rasuvaeff">t.me/rasuvaeff</a><br>
       <a href="mailto:rasuvaeff@gmail.com">rasuvaeff@gmail.com</a><br>
       <a href="/">rasuvaeff.github.io</a><br>
@@ -21,99 +20,70 @@ description: Victor Razuvaev, senior backend engineer. High-load PHP and Yii, di
     </p>
   </header>
 
-  <h2 id="profile">Profile</h2>
-  <p>Senior backend engineer with 15+ years of commercial PHP, ten of them in advertising and real-time bidding. I design and run high-load services from the domain model to the release: storage, behaviour under failure and load, observability. Currently building a product on Yii3 with Clean Architecture and LLM assistants embedded in the backend through the Model Context Protocol, alongside maintaining a large Yii2 legacy codebase.</p>
-  <p>Recurring problems become libraries: <a href="/packages">108 packages</a> on Packagist with Psalm level 1, no suppressions, a mutation gate on every package (median 96%), SemVer and a backward-compatibility check before a major.</p>
-
-  <h2 id="strengths">What I bring</h2>
-  <div class="caps">
-    <div><h3>High-load design</h3><p>RTB and ad-serving paths where milliseconds and correctness are one problem. MySQL and PostgreSQL for operations, ClickHouse for analytics, Redis and Memcached in front. ClickHouse work is published as <a href="/packages/clickhouse-toolkit">clickhouse-toolkit</a>.</p></div>
-    <div><h3>Failure behaviour</h3><p>Deadlines through every layer, retries with backoff, circuit breakers, bulkheads, idempotency keys, a transactional outbox — in production and as libraries: <a href="/packages/context">context</a>, <a href="/packages/outbox">outbox</a>, <a href="/packages/idempotency">idempotency</a>, <a href="/packages/resilience">resilience</a>.</p></div>
-    <div><h3>Architecture</h3><p>Clean Architecture on Yii3 (Domain, Application, Infrastructure, Endpoint) with layer boundaries enforced by Deptrac. Core plus swappable backends, with the DI rules written down and checked by a merge harness.</p></div>
-    <div><h3>Testing discipline</h3><p>Mutation testing as the gate, property-based tests with shrinking, OpenAPI contract fuzzing. I built the tools: <a href="/packages/property-testing-core">property-testing-core</a>, <a href="/packages/property-testing-openapi">property-testing-openapi</a>, <a href="/packages/understudy">understudy</a>, <a href="/packages/doc-exec">doc-exec</a>.</p></div>
-    <div><h3>Security-minded</h3><p>SSRF-safe fetching with <a href="/packages/pinned-http-client">pinned-http-client</a>, caller-scoped idempotency, fail-closed MCP endpoints, SHA-pinned CI audited with zizmor.</p></div>
-    <div><h3>Models in the backend</h3><p>The application is an MCP server: assistants call domain operations with per-user permissions, keys, quotas and an audit log. See <a href="/packages/yii3-mcp">yii3-mcp</a>.</p></div>
-  </div>
-
   <h2 id="experience">Experience</h2>
   <div class="job">
-    <h3>PHP Developer (Backend) — a social media company</h3>
+    <h3>Backend engineer, a social media company</h3>
     <p class="period">February 2025 — present</p>
-    <p>Two of the company's products: a new creator platform (Yii3) and SaaS tools for social networks (legacy on Yii2).</p>
-    <p class="sub">Creator platform — product development (Yii3, PHP 8.5)</p>
+    <p>A new platform for working with creators (Yii3, PHP 8.5) and live SaaS tools for social networks (Yii2, PHP 8.3).</p>
     <ul>
-      <li>Backend on Yii3 and PHP 8.5, about 300k lines of code and tests: Clean Architecture, 21 layers with boundaries enforced by Deptrac.</li>
-      <li>Storage: MySQL (yiisoft/db, ActiveRecord), ClickHouse for analytics, Memcached; events delivered to ClickHouse through a transactional outbox.</li>
-      <li>Reliability on my own libraries: <a href="/packages/outbox">outbox</a> (MySQL and ClickHouse), <a href="/packages/retry">retry</a>, <a href="/packages/circuit-breaker">circuit breaker</a>, <a href="/packages/bulkhead">bulkhead</a>, <a href="/packages/specification">specification</a>, Prometheus metrics.</li>
-      <li>Creator catalogue with legal compliance in mind: search and filters, profile card, contact reveal within a subscription quota.</li>
-      <li>MCP server for LLM assistants: the same catalogue is available to an agent by a user API key, with the same quotas and contact masking; DNS-rebinding protection, a security journal (key, account-linking and profile events).</li>
-      <li>Admin: action audit log, blog, FAQ, SEO fields, sitemap, landing-page API.</li>
-      <li>Quality: Psalm, Deptrac, Infection, Codeception tests, REST contract fuzzing against OpenAPI (<a href="/packages/property-testing-openapi">property-testing-openapi</a>).</li>
-    </ul>
-    <p class="sub">SaaS tools for social networks — legacy maintenance and development (Yii2, PHP 8.3)</p>
-    <ul>
-      <li>A large inherited Yii2 codebase (advanced template), kept running on current PHP 8.3.</li>
-      <li>Bug fixes, feature work, refactoring and paying down technical debt.</li>
-      <li>MySQL, Redis, ClickHouse, queues (yii2-queue), external API integrations; Docker and Docker Compose.</li>
+      <li><strong>Creator catalogue.</strong> Search, filters, a profile card and contacts revealed within a subscription quota, with legal requirements in mind.</li>
+      <li><strong>Access for AI assistants.</strong> The catalogue is open to a customer's agents over MCP with a personal key. Quotas and contact masking are the same as on the site, and key events go to a security journal.</li>
+      <li><strong>Analytics that loses no events.</strong> Events reach ClickHouse through a transactional outbox.</li>
+      <li><strong>A codebase that can be changed.</strong> About 300,000 lines of code and tests in 21 layers; Deptrac checks the boundaries between them.</li>
+      <li><strong>Support for the Yii2 SaaS.</strong> Fixes, new features and less technical debt in a large inherited project.</li>
     </ul>
   </div>
   <div class="job">
-    <h3>PHP Developer — <a href="https://buymedia.biz">buymedia.biz</a></h3>
-    <p class="period">April 2014 — July 2024 (10 years 4 months)</p>
-    <p>An advertising network: several ad formats, buying and selling traffic through RTB networks.</p>
+    <h3>Backend engineer, <a href="https://buymedia.biz">buymedia.biz</a> advertising network</h3>
+    <p class="period">April 2014 — July 2024</p>
+    <p>The network connects its own advertisers with publishers; RTB is an additional channel. Up to 150 million ad requests a day, about 100 million of them matched with an ad. 110 countries, more than 2,000 sites.</p>
     <ul>
-      <li>Designed and built the ad network's backend services in PHP and Yii2.</li>
-      <li>Integrations with external RTB networks: buying and selling traffic over the RTB protocol.</li>
-      <li>Several ad formats, from development to maintenance.</li>
-      <li>High-load data flows: MySQL for operational data, ClickHouse for impression analytics and statistics, Redis and Memcached for caching and taking load off the database.</li>
-      <li>The full cycle: service architecture, code, optimisation, support.</li>
+      <li><strong>Ad serving core.</strong> Built and maintained the whole chain: choosing the ad, showing it, counting impressions and clicks.</li>
+      <li><strong>Customer accounts and admin panel.</strong> Built the account areas and the network's internal admin panel together with one other developer.</li>
+      <li><strong>Ad formats.</strong> Preroll, popunder/clickunder and in-page push, from development to maintenance.</li>
+      <li><strong>RTB.</strong> Integrated external networks for buying and selling traffic.</li>
+      <li><strong>Data under load.</strong> MySQL for operations, ClickHouse for statistics, Redis and Memcached to take load off the database.</li>
     </ul>
   </div>
   <div class="job">
-    <h3>Earlier</h3>
-    <p class="period">Before 2014</p>
-    <ul>
-      <li>The official website of the football club <a href="https://fakefc.ru">fakefc.ru</a>, built on CodeIgniter.</li>
-      <li>Online shops <a href="https://sharfik.ru">sharfik.ru</a> and <a href="https://multibags.ru">multibags.ru</a>.</li>
-      <li>Development at the real-estate agency <a href="https://transfert-vrn.ru">transfert-vrn.ru</a>.</li>
-    </ul>
+    <h3>Before 2014</h3>
+    <p>The official website of a football club, online shops, a website for a real-estate agency.</p>
   </div>
 
-  <h2 id="projects">Own projects</h2>
+  <h2 id="projects">Own product: <a href="https://cska.in">cska.in</a></h2>
+  <p>A fan community that has been online since 2003. I moved it from an old CodeIgniter to Yii3 and PHP 8.5 on my own and run it in production. <a href="/cases/cska-in">Case study: how the move went</a>.</p>
   <ul class="facts">
-    <li><strong><a href="https://cska.in">cska.in</a>.</strong> A fan community with a 20-year history, rebuilt on the same domain: moved from CodeIgniter 2 and MySQL to a new platform, migrating and preserving all the data. Yii3, PHP 8.5, PostgreSQL, Redis, Temporal, Centrifugo, OpenTelemetry and Jaeger. Import and reconciliation of the archive of matches, player and head-to-head statistics, the guestbook and 16,600 private messages. Live match score, guestbook, comments and private messages; media through Temporal and ffmpeg; a Telegram bot and mini-app. An MCP door lets a personal agent use the same handlers as the site, with per-key scopes, quotas and an audit log. Runs on 32 of my packages. <a href="/blog/cska-in">Write-up</a>.</li>
-    <li><strong><a href="https://github.com/rasuvaeff/ecosystem-sandbox">ecosystem-sandbox</a>.</strong> A runnable Yii3 shop on 58 of the packages. Checkout and payment run outbox, idempotency, retries, circuit breaker, webhooks and telemetry together.</li>
+    <li><strong>A move without losing history.</strong> More than 470,000 guestbook messages, matches, statistics and private messages. Totals were checked against the old database, profile and message numbers are unchanged, and addresses of the main sections lead to the new ones.</li>
+    <li><strong>Releases without downtime.</strong> Copies of the application are replaced one by one; if a new one fails its check, the old one keeps working.</li>
+    <li><strong>Nothing is lost or duplicated.</strong> Letters and video processing are recorded in one transaction with the data, and sending a form twice does not create a duplicate.</li>
+    <li><strong>PHP without a start on every request.</strong> The application stays in memory between requests; a separate check makes sure one visitor's data never reaches another.</li>
+    <li><strong>Fast search and quality that can be checked.</strong> 35 ms instead of 283 ms across the whole guestbook. More than 5,300 tests catch 96% of deliberately introduced bugs.</li>
   </ul>
 
-  <h2 id="open-source">Open source</h2>
-  <p>The PHP 8.3+ libraries are the portfolio: full CI/CD, documentation in two languages and an <code>llms.txt</code> reference in every package, and an agent skill in forty-five of them. The <a href="/packages">catalog</a> has the rest.</p>
+  <h2 id="open-source">Open source: the problems it solves</h2>
   <ul class="facts">
-    <li><strong><a href="/packages/property-testing-core">property-testing</a></strong> (core, <a href="/packages/property-testing-testo">Testo</a> and <a href="/packages/property-testing-phpunit">PHPUnit</a> adapters) — property-based testing with integrated shrinking and stateful tests; on the level of Hypothesis, fast-check, jqwik.</li>
-    <li><strong><a href="/packages/property-testing-openapi">property-testing-openapi</a></strong> and <strong><a href="/packages/openapi-contract">openapi-contract</a></strong> — fuzzing and validating an HTTP contract against OpenAPI.</li>
-    <li><strong><a href="/packages/understudy">understudy</a></strong> — test doubles that behave like real calls.</li>
-    <li><strong><a href="/packages/mcp">mcp</a></strong>, <strong><a href="/packages/yii3-mcp">yii3-mcp</a></strong> (and for <a href="/packages/laravel-mcp">Laravel</a>, <a href="/packages/symfony-mcp">Symfony</a>) — an MCP server for PHP: per-user RBAC on tools, limits, audit, an OpenAPI → MCP bridge.</li>
-    <li><strong><a href="/packages/context">context</a></strong> — deadlines and cancellation through every layer: HTTP, database, processes, CLI.</li>
-    <li><strong><a href="/packages/outbox">outbox</a></strong>, <strong><a href="/packages/idempotency">idempotency</a></strong>, <strong><a href="/packages/retry">retry</a></strong>, <strong><a href="/packages/circuit-breaker">circuit-breaker</a></strong>, <strong><a href="/packages/bulkhead">bulkhead</a></strong>, <strong><a href="/packages/concurrency-limits">concurrency-limits</a></strong> — distributed patterns and reliability; bulkhead acquires slots atomically through Redis Lua and APCu and is tested against real forked processes; concurrency-limits ports Netflix's adaptive limits (AIMD, Vegas, Gradient2) to PHP-FPM, with the limit shared per host or per cluster.</li>
-    <li><strong><a href="/packages/pinned-http-client">pinned-http-client</a></strong>, <strong><a href="/packages/link-preview">link-preview</a></strong> — fetching untrusted URLs without SSRF.</li>
-    <li><strong><a href="/packages/clickhouse-toolkit">clickhouse-toolkit</a></strong>, <strong><a href="/packages/specification">specification</a></strong> — type-safe query building.</li>
+    <li><strong>An event or a letter is lost in a crash.</strong> <a href="/packages/outbox">outbox</a> records it together with the data and sends it with retries.</li>
+    <li><strong>A repeated request creates a duplicate or a second charge.</strong> <a href="/packages/idempotency">idempotency</a> runs the same request once.</li>
+    <li><strong>A user's link opens the way into the internal network.</strong> <a href="/packages/pinned-http-client">pinned-http-client</a> checks every address.</li>
+    <li><strong>Giving an AI agent access to a system is risky.</strong> <a href="/packages/mcp">mcp</a> limits calls and which operations are visible; there are integrations for <a href="/packages/laravel-mcp">Laravel</a> and <a href="/packages/symfony-mcp">Symfony</a>.</li>
+    <li><strong>Ordinary tests miss rare failures.</strong> <a href="/packages/property-testing-core">property-testing</a> runs code on hundreds of random inputs and reduces a failure to a simple example.</li>
+    <li><strong>Contributions to other projects.</strong> Fixed migration discovery in <a href="https://github.com/yiisoft/db-migration/pull/350">yiisoft/db-migration</a>: the command reported success without creating any tables. A PR to <a href="https://github.com/yiisoft/yii-runner-rapira/pull/7">yiisoft/yii-runner-rapira</a> was accepted.</li>
   </ul>
+  <p>There are more than 100 libraries on Packagist, and the <a href="/packages">catalogue</a> names the problem each one solves.</p>
 
-  <h2 id="how">How the work is produced</h2>
+  <h2 id="how">How I work with AI</h2>
   <ul class="facts">
-    <li><strong>Contract first.</strong> Layout, style, CI, docs and security rules come from a versioned rulebook, <a href="https://github.com/rasuvaeff/php-package-toolkit">php-package-toolkit</a>.</li>
-    <li><strong>Write, then gate.</strong> Code, tests and docs pass a gate: Psalm level 1, mutation testing, a compatibility check, SHA-pinned CI, property tests where an invariant exists.</li>
-    <li><strong>Judgment stays mine.</strong> I design the API, the boundaries and the release; AI agents in the process do not merge, tag or publish. <a href="/workflow">The workflow page</a> has the longer form.</li>
+    <li><strong>The agent writes, I answer for it.</strong> It works by my rules and passes automatic checks; it does not merge or release without my command. <a href="https://github.com/rasuvaeff/php-package-toolkit">The rules and tools are open</a>.</li>
+    <li><strong>I check the checks too.</strong> I found that the test quality metric was inflated: only 4 packages of 75 really met their own threshold. The thresholds stayed, and the tests had to improve.</li>
   </ul>
 
   <h2 id="stack">Stack</h2>
   <div>
-    <div class="stack-row"><b>Languages</b><ul class="stack-group"><li>PHP 8.3–8.5</li><li>SQL</li><li>Bash</li></ul></div>
-    <div class="stack-row"><b>Frameworks</b><ul class="stack-group"><li>Yii3</li><li>Yii2</li><li>PSR-7/11/15/17/18</li></ul></div>
-    <div class="stack-row"><b>Data</b><ul class="stack-group"><li>PostgreSQL</li><li>MySQL</li><li>ClickHouse</li><li>Redis</li><li>Memcached</li></ul></div>
-    <div class="stack-row"><b>Messaging</b><ul class="stack-group"><li>Centrifugo</li><li>Temporal</li><li>yii2-queue</li><li>Transactional outbox</li><li>Webhooks</li></ul></div>
-    <div class="stack-row"><b>Observability</b><ul class="stack-group"><li>OpenTelemetry</li><li>Jaeger</li><li>Prometheus</li><li>Grafana</li></ul></div>
-    <div class="stack-row"><b>Quality</b><ul class="stack-group"><li>Psalm</li><li>Deptrac</li><li>Rector</li><li>PHP-CS-Fixer</li><li>Infection</li><li>Testo</li><li>PHPUnit</li><li>Codeception</li></ul></div>
-    <div class="stack-row"><b>Platform</b><ul class="stack-group"><li>Docker</li><li>Linux</li><li>Nginx</li><li>GitHub Actions</li></ul></div>
-    <div class="stack-row"><b>AI / LLM</b><ul class="stack-group"><li>Model Context Protocol</li><li>tool-calling</li><li>prompt templates</li><li>RBAC and audit of AI access</li></ul></div>
+    <div class="stack-row"><b>Core</b><ul class="stack-group"><li>PHP 8.3–8.5</li><li>Yii3</li><li>Yii2</li><li>SQL</li><li>PSR</li></ul></div>
+    <div class="stack-row"><b>Data</b><ul class="stack-group"><li>MySQL</li><li>PostgreSQL</li><li>ClickHouse</li><li>Redis</li><li>Memcached</li></ul></div>
+    <div class="stack-row"><b>Events</b><ul class="stack-group"><li>Temporal</li><li>Queues</li><li>Transactional outbox</li><li>Centrifugo</li><li>Webhooks</li></ul></div>
+    <div class="stack-row"><b>Operations</b><ul class="stack-group"><li>Docker</li><li>Linux</li><li>Nginx</li><li>GitHub Actions</li><li>OpenTelemetry</li><li>Prometheus</li><li>Grafana</li></ul></div>
+    <div class="stack-row"><b>Quality</b><ul class="stack-group"><li>Psalm</li><li>Deptrac</li><li>Rector</li><li>Infection</li><li>PHPUnit</li><li>Testo</li><li>Codeception</li></ul></div>
+    <div class="stack-row"><b>AI</b><ul class="stack-group"><li>Model Context Protocol</li><li>Claude Code</li></ul></div>
   </div>
 </article>

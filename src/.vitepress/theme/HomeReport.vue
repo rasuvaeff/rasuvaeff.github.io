@@ -10,6 +10,7 @@ interface Pkg { slug: string; description: string; version: string; minMsi: numb
 
 const { ru, prefix } = useLocale()
 const all = packages as Pkg[]
+const skillCount = (packages as { skill: boolean; frozen: boolean }[]).filter((p) => p.skill && !p.frozen).length
 const active = all.filter((p) => !p.frozen)
 const gated = active.filter((p) => p.minMsi !== null)
 const fullGate = gated.filter((p) => p.minMsi === 100).length
@@ -413,9 +414,9 @@ onUnmounted(() => {
     </div>
 
     <h2>{{ t('For agents', 'Для агентов') }}</h2>
-    <p>{{ t('Every package ships an llms.txt API reference, and 40 ship an agent skill that the llm/skills Composer plugin syncs into .agents/skills/ on install.', 'В каждом пакете есть справочник llms.txt, а в 40 — навык для агента, который Composer-плагин llm/skills кладёт в .agents/skills/ при установке.') }} <a :href="withBase(`${prefix}/agents`)">{{ t('How it works', 'Как это устроено') }}</a>.</p>
+    <p>{{ t(`Every package ships an llms.txt API reference, and ${skillCount} ship an agent skill that the llm/skills Composer plugin syncs into .agents/skills/ on install.`, `В каждом пакете есть справочник llms.txt, а в ${skillCount} — навык для агента, который Composer-плагин llm/skills кладёт в .agents/skills/ при установке.`) }} <a :href="withBase(`${prefix}/agents`)">{{ t('How it works', 'Как это устроено') }}</a>.</p>
 
     <h2>{{ t('Where they run', 'Где они работают') }}</h2>
-    <p><a href="https://cska.in">cska.in</a>{{ t(', a fan community rebuilt from a 20-year-old database, runs on 34 of the packages. ', ' — фанатское сообщество, пересобранное из 20-летней базы, работает на 34 пакетах. ') }}<a href="https://github.com/rasuvaeff/ecosystem-sandbox">ecosystem-sandbox</a>{{ t(' puts 56 of them through one checkout. How the work is produced: ', ' прогоняет 56 из них через одно оформление заказа. Как устроена работа: ') }}<a :href="withBase(`${prefix}/workflow`)">{{ t('workflow', 'процесс') }}</a>.</p>
+    <p><a href="https://cska.in">cska.in</a>{{ t(', a fan community rebuilt from a 20-year-old database, runs on 34 of the packages. ', ' — фанатское сообщество, пересобранное из 20-летней базы, работает на 34 пакетах. ') }}<a :href="withBase(`${prefix}/cases/cska-in`)">{{ t('How it was moved without losing data', 'Как его перенесли без потери данных') }}</a>. <a href="https://github.com/rasuvaeff/ecosystem-sandbox">ecosystem-sandbox</a>{{ t(' puts 56 of them through one checkout. How the work is produced: ', ' прогоняет 56 из них через одно оформление заказа. Как устроена работа: ') }}<a :href="withBase(`${prefix}/workflow`)">{{ t('workflow', 'процесс') }}</a>.</p>
   </div>
 </template>

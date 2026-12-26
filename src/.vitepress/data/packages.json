@@ -4054,7 +4054,7 @@
     "slug": "yii3-filestorage",
     "name": "rasuvaeff/yii3-filestorage",
     "description": "DI-native file storage for Yii3: one facade over swappable physical and metadata backends, PSR-7 streaming, safe delivery",
-    "version": "0.10.0",
+    "version": "0.11.0",
     "minMsi": 87,
     "skill": true,
     "dev": false,
@@ -4063,6 +4063,26 @@
     "replacement": null,
     "requires": [],
     "releases": [
+      {
+        "tag": "v0.11.0",
+        "date": "2026-12-26"
+      },
+      {
+        "tag": "v0.10.4",
+        "date": "2026-12-26"
+      },
+      {
+        "tag": "v0.10.3",
+        "date": "2026-12-26"
+      },
+      {
+        "tag": "v0.10.2",
+        "date": "2026-12-26"
+      },
+      {
+        "tag": "v0.10.1",
+        "date": "2026-12-26"
+      },
       {
         "tag": "v0.10.0",
         "date": "2026-11-28"
@@ -4131,7 +4151,7 @@
     "slug": "yii3-filestorage-attachments",
     "name": "rasuvaeff/yii3-filestorage-attachments",
     "description": "Tenant-scoped polymorphic file attachments for rasuvaeff/yii3-filestorage",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "minMsi": 94,
     "skill": true,
     "dev": false,
@@ -4143,6 +4163,18 @@
       "yii3-filestorage-db"
     ],
     "releases": [
+      {
+        "tag": "v0.7.0",
+        "date": "2026-12-26"
+      },
+      {
+        "tag": "v0.6.2",
+        "date": "2026-12-26"
+      },
+      {
+        "tag": "v0.6.1",
+        "date": "2026-12-26"
+      },
       {
         "tag": "v0.6.0",
         "date": "2026-11-28"
@@ -4183,7 +4215,7 @@
     "slug": "yii3-filestorage-db",
     "name": "rasuvaeff/yii3-filestorage-db",
     "description": "Database metadata backend for rasuvaeff/yii3-filestorage: repository, tenant scoping and the deduplication blob ledger",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "minMsi": 89,
     "skill": true,
     "dev": false,
@@ -4194,6 +4226,18 @@
       "yii3-filestorage"
     ],
     "releases": [
+      {
+        "tag": "v0.5.0",
+        "date": "2026-12-26"
+      },
+      {
+        "tag": "v0.4.2",
+        "date": "2026-12-26"
+      },
+      {
+        "tag": "v0.4.1",
+        "date": "2026-12-26"
+      },
       {
         "tag": "v0.4.0",
         "date": "2026-11-28"
@@ -4226,7 +4270,7 @@
     "slug": "yii3-filestorage-flysystem",
     "name": "rasuvaeff/yii3-filestorage-flysystem",
     "description": "Flysystem object store for rasuvaeff/yii3-filestorage: S3, GCS, Azure and anything else with an adapter",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "minMsi": 88,
     "skill": true,
     "dev": false,
@@ -4237,6 +4281,14 @@
       "yii3-filestorage"
     ],
     "releases": [
+      {
+        "tag": "v0.6.0",
+        "date": "2026-12-26"
+      },
+      {
+        "tag": "v0.5.1",
+        "date": "2026-12-26"
+      },
       {
         "tag": "v0.5.0",
         "date": "2026-11-28"
@@ -4277,7 +4329,7 @@
     "slug": "yii3-filestorage-images",
     "name": "rasuvaeff/yii3-filestorage-images",
     "description": "Named-preset image derivatives for rasuvaeff/yii3-filestorage",
-    "version": "0.9.0",
+    "version": "0.11.0",
     "minMsi": 83,
     "skill": true,
     "dev": false,
@@ -4288,6 +4340,22 @@
       "yii3-filestorage"
     ],
     "releases": [
+      {
+        "tag": "v0.11.0",
+        "date": "2026-12-26"
+      },
+      {
+        "tag": "v0.10.2",
+        "date": "2026-12-26"
+      },
+      {
+        "tag": "v0.10.1",
+        "date": "2026-12-26"
+      },
+      {
+        "tag": "v0.10.0",
+        "date": "2026-12-26"
+      },
       {
         "tag": "v0.9.0",
         "date": "2026-11-28"
@@ -4340,7 +4408,7 @@
     "slug": "yii3-filestorage-web",
     "name": "rasuvaeff/yii3-filestorage-web",
     "description": "Signed download URLs and a safe download action for rasuvaeff/yii3-filestorage",
-    "version": "0.7.0",
+    "version": "0.8.0",
     "minMsi": 93,
     "skill": true,
     "dev": false,
@@ -4351,6 +4419,10 @@
       "yii3-filestorage"
     ],
     "releases": [
+      {
+        "tag": "v0.8.0",
+        "date": "2026-12-26"
+      },
       {
         "tag": "v0.7.0",
         "date": "2026-11-28"

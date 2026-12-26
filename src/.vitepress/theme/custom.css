@@ -751,6 +751,12 @@ mark.hit.cur {
 .cat-row span {
     color: var(--soft);
 }
+.cat-row span small {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--dim);
+}
 .cat-row em,
 .cat-row u {
     font: 12px var(--mono);

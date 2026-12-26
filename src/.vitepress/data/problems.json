@@ -1,0 +1,562 @@
+{
+    "bulkhead": {
+        "for": "business",
+        "en": "A slow partner service ties up every PHP worker and takes the whole site down. This caps how many calls run at once.",
+        "ru": "Медленный сервис партнёра занимает все PHP-процессы, и падает весь сайт. Пакет ограничивает число одновременных вызовов."
+    },
+    "circuit-breaker": {
+        "for": "business",
+        "en": "A dependency is down, and every page still waits for it to time out. After a run of failures, calls stop at once until it recovers.",
+        "ru": "Внешний сервис лежит, а каждая страница ждёт его до тайм-аута. После серии сбоев вызовы сразу прекращаются, пока он не оживёт."
+    },
+    "clickhouse-toolkit": {
+        "for": "developer",
+        "en": "Reports on ClickHouse end up as SQL glued from strings and inserts one row at a time. This gives safe filters, batch writes and migrations.",
+        "ru": "Отчёты на ClickHouse обрастают SQL из склеенных строк и вставками по одной записи. Пакет даёт безопасные фильтры, пакетную запись и миграции."
+    },
+    "concurrency-limits": {
+        "for": "business",
+        "en": "A fixed limit is too low on a quiet day and too high during an incident. This one follows latency and overload by itself.",
+        "ru": "Постоянный лимит мал в спокойный день и велик во время аварии. Этот сам подстраивается под задержку и перегрузку."
+    },
+    "context": {
+        "for": "business",
+        "en": "The customer has already left, but the server keeps working on the request. One time budget covers every step and stops the work when it runs out.",
+        "ru": "Клиент уже ушёл, а сервер всё ещё работает над его запросом. Единый запас времени действует на все шаги и останавливает работу, когда кончился."
+    },
+    "context-cli": {
+        "for": "business",
+        "en": "A deploy kills a background worker halfway through a job. The worker finishes the current step and exits cleanly.",
+        "ru": "Выкладка обрывает фоновую задачу на середине. Воркер завершает текущий шаг и спокойно выходит."
+    },
+    "context-db": {
+        "for": "business",
+        "en": "A heavy query keeps loading the database after the user gave up. The database server stops it when the time is out.",
+        "ru": "Тяжёлый запрос грузит базу, хотя пользователь уже не ждёт. Сервер базы сам остановит его, когда время выйдет."
+    },
+    "context-http": {
+        "for": "developer",
+        "en": "Every service in a chain sets its own timeout, and together they outlast the request. The deadline and the request id travel with each call.",
+        "ru": "У каждого сервиса в цепочке свой тайм-аут, и вместе они дольше самого запроса. Срок и номер запроса передаются с каждым вызовом."
+    },
+    "context-process": {
+        "for": "business",
+        "en": "A hung file conversion keeps eating the server's CPU. When time is up, the process is really stopped.",
+        "ru": "Зависшая конвертация файла продолжает занимать процессор. Когда время вышло, процесс действительно останавливается."
+    },
+    "doc-exec": {
+        "for": "developer",
+        "en": "README examples quietly stop working, and new users hit errors on the first step. The examples run in CI against the current code.",
+        "ru": "Примеры в README незаметно ломаются, и новый пользователь спотыкается на первом шаге. Здесь они выполняются в CI на текущем коде."
+    },
+    "domain-monitor": {
+        "for": "business",
+        "en": "A certificate or a domain expires, and customers are the first to notice. This checks certificates, WHOIS, DNS, mail records and availability.",
+        "ru": "Истёк сертификат или домен, и первыми это замечают клиенты. Пакет проверяет сертификаты, WHOIS, DNS, почтовые записи и доступность."
+    },
+    "duration": {
+        "for": "developer",
+        "en": "A timeout of 30: seconds or milliseconds? The unit becomes part of the type, so they cannot be mixed up.",
+        "ru": "Тайм-аут 30: это секунды или миллисекунды? Единица становится частью типа, и перепутать их нельзя."
+    },
+    "hongbao": {
+        "for": "business",
+        "en": "A bonus split at random between people loses or gains a cent to rounding. The parts here always add up to the exact sum.",
+        "ru": "Сумма, случайно разделённая между людьми, теряет или прибавляет копейку на округлении. Здесь части всегда дают точную сумму."
+    },
+    "idempotency": {
+        "for": "business",
+        "en": "A double click or a network retry creates a second order. The same request runs once, and the repeat gets the first answer.",
+        "ru": "Двойной клик или повтор из-за сети создаёт второй заказ. Одинаковый запрос выполняется один раз, а повтор получает первый ответ."
+    },
+    "idempotency-pdo": {
+        "for": "developer",
+        "en": "Protection against repeated requests needs shared storage, but the project has no framework. This keeps the keys in its own database over plain PDO.",
+        "ru": "Защите от повторов нужно общее хранилище, а фреймворка в проекте нет. Пакет хранит ключи в базе проекта через обычный PDO."
+    },
+    "idempotency-redis": {
+        "for": "developer",
+        "en": "With several servers, a repeat may land on another one. The keys live in Redis, and a stalled handler cannot overwrite a newer result.",
+        "ru": "Когда серверов несколько, повтор может попасть на другой. Ключи лежат в Redis, а зависший обработчик не затрёт более новый результат."
+    },
+    "idempotency-testing": {
+        "for": "developer",
+        "en": "A home-made key storage looks fine until two requests arrive together. 37 ready scenarios check it before production does.",
+        "ru": "Своё хранилище ключей кажется рабочим, пока два запроса не придут сразу. 37 готовых сценариев проверят его раньше, чем рабочая система."
+    },
+    "json-ld": {
+        "for": "developer",
+        "en": "Partner sites describe the same data in different JSON-LD shapes. This brings them to one form the code can read.",
+        "ru": "Сайты партнёров описывают одни и те же данные в разных формах JSON-LD. Пакет приводит их к одному виду, понятному коду."
+    },
+    "laravel-mcp": {
+        "for": "business",
+        "en": "Customers want to work with your Laravel service through an AI assistant. Chosen operations become tools for it.",
+        "ru": "Клиенты хотят работать с вашим сервисом на Laravel через AI-ассистента. Выбранные операции становятся его инструментами."
+    },
+    "link-preview": {
+        "for": "business",
+        "en": "A pasted link should show a card, but fetching any address a user types can expose the internal network. This builds the card safely.",
+        "ru": "Из вставленной ссылки нужна карточка, но загрузка любого адреса от пользователя может открыть внутреннюю сеть. Пакет строит карточку безопасно."
+    },
+    "mcp": {
+        "for": "business",
+        "en": "An AI assistant needs access to the system, but not to everything in it. You choose the operations, who sees them and how often they may be called.",
+        "ru": "AI-ассистенту нужен доступ к системе, но не ко всей. Вы решаете, какие операции открыть, кому они видны и как часто их можно вызывать."
+    },
+    "mcp-openapi": {
+        "for": "business",
+        "en": "The API already exists, and writing separate tools for AI assistants would repeat it. Allowed operations are taken from its OpenAPI description.",
+        "ru": "API уже есть, и отдельные инструменты для AI-ассистентов его бы повторили. Разрешённые операции берутся из его описания OpenAPI."
+    },
+    "media-converter": {
+        "for": "business",
+        "en": "Users upload video in any format, and it has to play everywhere. This converts it with ffmpeg and reports progress, without assembling shell strings.",
+        "ru": "Пользователи загружают видео в любом формате, а играть оно должно везде. Пакет перекодирует его через ffmpeg и сообщает о ходе работы, не собирая команды из строк."
+    },
+    "mutation-history": {
+        "for": "developer",
+        "en": "The test quality score dropped, and nobody knows which change did it. This compares runs and shows what has just got worse.",
+        "ru": "Оценка качества тестов упала, и непонятно, после какой правки. Пакет сравнивает прогоны и показывает, что ухудшилось именно сейчас."
+    },
+    "openapi-contract": {
+        "for": "business",
+        "en": "The API answers differently from its documentation, and partners' integrations break. Requests and responses are checked against the contract.",
+        "ru": "API отвечает не так, как написано в документации, и у партнёров ломаются интеграции. Запросы и ответы сверяются с контрактом."
+    },
+    "outbox": {
+        "for": "business",
+        "en": "The order is saved, but the email or event about it is lost in a crash. The message is stored together with the order and sent later, with retries.",
+        "ru": "Заказ сохранён, а письмо или событие о нём пропало при сбое. Сообщение записывается вместе с заказом и отправляется позже, с повторами."
+    },
+    "outbox-pdo": {
+        "for": "developer",
+        "en": "Reliable sending is needed in a project without a framework. This stores the messages in its own database over plain PDO.",
+        "ru": "Надёжная отправка нужна в проекте без фреймворка. Пакет хранит сообщения в базе проекта через обычный PDO."
+    },
+    "outbox-testing": {
+        "for": "developer",
+        "en": "A home-made message storage may lose or repeat messages under load. 43 ready scenarios check that it does not.",
+        "ru": "Своё хранилище сообщений под нагрузкой может терять их или повторять. 43 готовых сценария проверяют, что этого нет."
+    },
+    "outbox-webhooks-bridge": {
+        "for": "business",
+        "en": "A partner's server was down, and it never learned about the event. The notification waits in the database and is sent again.",
+        "ru": "Сервер партнёра не отвечал, и о событии он не узнал. Уведомление ждёт в базе и отправляется повторно."
+    },
+    "payments": {
+        "for": "business",
+        "en": "The code is tied to one payment provider, and changing it means a rewrite. Providers sit behind common contracts, and repeated notifications are filtered out.",
+        "ru": "Код привязан к одной платёжной системе, и смена означает переписывание. Провайдеры скрыты за общими контрактами, повторные уведомления отсеиваются."
+    },
+    "payments-paypal": {
+        "for": "business",
+        "en": "PayPal has to be added without spreading its rules across the code. Orders, captures, refunds and notifications go through the common contracts.",
+        "ru": "PayPal нужно подключить так, чтобы его правила не расползлись по коду. Заказы, списания, возвраты и уведомления идут через общие контракты."
+    },
+    "payments-stripe": {
+        "for": "business",
+        "en": "Stripe has to be added without tying the shop to it. Payments, refunds and notifications go through the common contracts, without the Stripe SDK.",
+        "ru": "Stripe нужно подключить, не привязывая к нему магазин. Платежи, возвраты и уведомления идут через общие контракты, без Stripe SDK."
+    },
+    "payments-testing": {
+        "for": "developer",
+        "en": "Payment failures are hard to reproduce on a real provider. Fake gateways answer predictably, and the same checks run against real adapters.",
+        "ru": "Сбои оплаты трудно повторить на настоящем провайдере. Поддельные шлюзы отвечают предсказуемо, а те же проверки годятся для настоящих."
+    },
+    "pinned-http-client": {
+        "for": "business",
+        "en": "An address typed by a user can lead the server into the internal network. Every address is checked, and the connection goes only to the checked one.",
+        "ru": "Адрес, введённый пользователем, может привести сервер во внутреннюю сеть. Каждый адрес проверяется, и соединение идёт только на проверенный."
+    },
+    "prompt-payload": {
+        "for": "business",
+        "en": "You pay for every token when data goes to an AI model. This picks a compact format for the data.",
+        "ru": "За каждый токен данных, отправленных AI-модели, приходится платить. Пакет подбирает для данных компактный формат."
+    },
+    "property-testing": {
+        "for": "developer",
+        "en": "Tests cover only the cases somebody thought of. This generates hundreds of others; new projects should take property-testing-testo.",
+        "ru": "Тесты проверяют только то, что пришло в голову автору. Пакет создаёт сотни других случаев; новым проектам нужен property-testing-testo."
+    },
+    "property-testing-core": {
+        "for": "developer",
+        "en": "Tests cover only the cases somebody thought of. This generates hundreds of others and reduces a failure to the smallest example.",
+        "ru": "Тесты проверяют только то, что пришло в голову автору. Пакет создаёт сотни других случаев и сводит ошибку к самому простому примеру."
+    },
+    "property-testing-names": {
+        "for": "developer",
+        "en": "A form works for Ivan Petrov and breaks on a real name of another shape. Tests get realistic English and Russian names.",
+        "ru": "Форма работает для Ивана Петрова и ломается на настоящем имени другого вида. Тесты получают правдоподобные русские и английские имена."
+    },
+    "property-testing-openapi": {
+        "for": "developer",
+        "en": "Nobody writes tests for every odd request an API may receive. Valid and invalid ones are generated from its OpenAPI description.",
+        "ru": "Никто не пишет тесты на каждый странный запрос к API. Верные и неверные запросы создаются из его описания OpenAPI."
+    },
+    "property-testing-phpunit": {
+        "for": "developer",
+        "en": "The team is on PHPUnit and does not want a second test framework. Random-input checks run inside ordinary PHPUnit tests.",
+        "ru": "Команда работает на PHPUnit и не хочет второй фреймворк. Проверки на случайных данных идут внутри обычных тестов PHPUnit."
+    },
+    "property-testing-sim": {
+        "for": "developer",
+        "en": "A bug appears only when a worker stalls and a write fails at the wrong moment. Such failures are simulated and repeated exactly.",
+        "ru": "Ошибка видна, только когда воркер завис, а запись сорвалась в неудачный момент. Такие сбои моделируются и точно повторяются."
+    },
+    "property-testing-testo": {
+        "for": "developer",
+        "en": "The team is on Testo and wants to test more than hand-picked cases. One attribute turns a test into hundreds of random ones.",
+        "ru": "Команда работает на Testo и хочет проверять не только подобранные вручную случаи. Один атрибут превращает тест в сотни случайных."
+    },
+    "quality-ledger": {
+        "for": "developer",
+        "en": "A strict quality check fails because of old debt, so the team turns it off. This one fails only when a change makes things worse.",
+        "ru": "Строгая проверка качества падает из-за старых долгов, и её отключают. Эта падает, только если правка сделала хуже."
+    },
+    "rector-datetime-immutable": {
+        "for": "developer",
+        "en": "Dates change by accident in one place and break a calculation in another. This moves the code to immutable dates and fixes what the move breaks.",
+        "ru": "Дата случайно меняется в одном месте и портит расчёт в другом. Пакет переводит код на неизменяемые даты и чинит то, что при этом ломается."
+    },
+    "rector-named-literals": {
+        "for": "developer",
+        "en": "A call like send(true, false) tells the reader nothing. Parameter names are added automatically.",
+        "ru": "Вызов вида send(true, false) ничего не говорит читателю. Имена параметров добавляются автоматически."
+    },
+    "resilience": {
+        "for": "business",
+        "en": "Retries, limits and breakers combined in the wrong order make an outage worse. This joins them in the right one.",
+        "ru": "Повторы, лимиты и размыкатели в неверном порядке только усиливают аварию. Пакет соединяет их в правильном."
+    },
+    "result": {
+        "for": "developer",
+        "en": "An expected refusal hides behind null or an exception, and somebody forgets to handle it. The reason becomes part of the answer's type.",
+        "ru": "Ожидаемый отказ прячется за null или исключением, и его забывают обработать. Причина становится частью типа ответа."
+    },
+    "retry": {
+        "for": "business",
+        "en": "A one-second network failure turns into an error for the customer. The call is repeated with growing pauses and a time limit.",
+        "ru": "Секундный сбой сети превращается в ошибку для клиента. Вызов повторяется с растущими паузами и общим ограничением времени."
+    },
+    "schema": {
+        "for": "developer",
+        "en": "Validation rules and test data are written separately and drift apart. One definition does both and exports JSON Schema.",
+        "ru": "Правила проверки и данные для тестов пишутся отдельно и расходятся. Одно описание даёт и то и другое, а ещё JSON Schema."
+    },
+    "specification": {
+        "for": "developer",
+        "en": "The same business filter is copied into ten queries and fixed in nine. The rule becomes one object that builds safe SQL.",
+        "ru": "Одно правило отбора скопировано в десять запросов, а исправлено в девяти. Правило становится объектом, который строит безопасный SQL."
+    },
+    "symfony-mcp": {
+        "for": "business",
+        "en": "Customers want to work with your Symfony service through an AI assistant. Chosen operations become tools for it.",
+        "ru": "Клиенты хотят работать с вашим сервисом на Symfony через AI-ассистента. Выбранные операции становятся его инструментами."
+    },
+    "understudy": {
+        "for": "developer",
+        "en": "A method was renamed, and the tests still pass on the old name. Stubs here are real calls, so the mistake shows up at once.",
+        "ru": "Метод переименовали, а тесты всё ещё зелёные на старом имени. Заглушки здесь — настоящие вызовы, и ошибка видна сразу."
+    },
+    "understudy-phpstan": {
+        "for": "developer",
+        "en": "A wrong test stub is found only when the test runs. PHPStan reports it earlier.",
+        "ru": "Неверная заглушка в тесте видна только при запуске. PHPStan сообщит о ней раньше."
+    },
+    "understudy-phpunit": {
+        "for": "developer",
+        "en": "Someone forgets to verify the stubs, and the test proves nothing. PHPUnit tests verify and clean them up by themselves.",
+        "ru": "Заглушки забыли проверить, и тест ничего не доказывает. Тесты PHPUnit сами проверяют и очищают их."
+    },
+    "understudy-psalm": {
+        "for": "developer",
+        "en": "A wrong test stub is found only when the test runs. Psalm reports it earlier.",
+        "ru": "Неверная заглушка в тесте видна только при запуске. Psalm сообщит о ней раньше."
+    },
+    "understudy-testo": {
+        "for": "developer",
+        "en": "Someone forgets to verify the stubs, and the test proves nothing. Testo tests verify and clean them up by themselves.",
+        "ru": "Заглушки забыли проверить, и тест ничего не доказывает. Тесты Testo сами проверяют и очищают их."
+    },
+    "webhooks": {
+        "for": "business",
+        "en": "Anyone can send a fake \"payment received\" notification. Each one is signed, checked and accepted only once.",
+        "ru": "Поддельное уведомление «оплата прошла» может прислать кто угодно. Каждое подписывается, проверяется и принимается один раз."
+    },
+    "webhooks-pdo": {
+        "for": "developer",
+        "en": "Notifications need a queue and replay protection, but the project has no framework. Both live in its own database over plain PDO.",
+        "ru": "Уведомлениям нужны очередь и защита от повтора, а фреймворка в проекте нет. И то и другое хранится в базе проекта через обычный PDO."
+    },
+    "webhooks-testing": {
+        "for": "developer",
+        "en": "A home-made notification storage may send twice or accept a replay. 48 ready scenarios check that it does not.",
+        "ru": "Своё хранилище уведомлений может отправить дважды или принять повтор. 48 готовых сценариев проверяют, что этого нет."
+    },
+    "yii3-ab-testing": {
+        "for": "business",
+        "en": "A new page is launched on a hunch, and nobody knows whether it sells better. Visitors are split into stable groups, and the results are recorded.",
+        "ru": "Новую страницу запускают по наитию и не знают, лучше ли она продаёт. Посетители делятся на постоянные группы, результаты записываются."
+    },
+    "yii3-ab-testing-clickhouse": {
+        "for": "developer",
+        "en": "Experiment results pile up and slow the main database. This provides ready tables for them in ClickHouse.",
+        "ru": "Результаты экспериментов копятся и тормозят основную базу. Пакет даёт для них готовые таблицы в ClickHouse."
+    },
+    "yii3-ab-testing-db": {
+        "for": "business",
+        "en": "Stopping a losing experiment requires a release. Settings live in the database and change without a deploy.",
+        "ru": "Чтобы остановить неудачный эксперимент, нужен релиз. Настройки лежат в базе и меняются без выкладки."
+    },
+    "yii3-ab-testing-outbox": {
+        "for": "business",
+        "en": "Analytics goes down, and experiment data has gaps. Events wait in the database and are delivered later.",
+        "ru": "Аналитика упала, и в данных эксперимента дыры. События ждут в базе и доставляются позже."
+    },
+    "yii3-ab-testing-web": {
+        "for": "business",
+        "en": "A returning visitor sees a different version, and the result cannot be trusted. Each one keeps a stable id and, if needed, the same version.",
+        "ru": "Вернувшийся посетитель видит другую версию, и результату нельзя верить. За каждым закрепляется номер, а при необходимости и версия."
+    },
+    "yii3-altcha": {
+        "for": "business",
+        "en": "Bots fill in the forms, but visitor data must not go to an outside service. The check runs entirely on your server.",
+        "ru": "Боты заполняют формы, а отдавать данные посетителей чужому сервису нельзя. Проверка целиком проходит на вашем сервере."
+    },
+    "yii3-api-problem": {
+        "for": "developer",
+        "en": "Every API error looks different, and some reveal internal details. Errors get one standard form, and details stay hidden in production.",
+        "ru": "Каждая ошибка API выглядит по-своему, а некоторые раскрывают внутренности. Ошибки получают один стандартный вид, детали в рабочей системе скрыты."
+    },
+    "yii3-audit-log": {
+        "for": "business",
+        "en": "A price changed, and nobody can say who did it. Every change is recorded with its author and time, and secrets are masked.",
+        "ru": "Цена изменилась, и никто не знает, кто это сделал. Каждое изменение записывается с автором и временем, секреты скрыты."
+    },
+    "yii3-audit-log-db": {
+        "for": "business",
+        "en": "The change log has to survive a restart and be there for an investigation. Records are kept in the application's database.",
+        "ru": "Журнал изменений должен пережить перезапуск и быть под рукой при разборе. Записи хранятся в базе приложения."
+    },
+    "yii3-centrifugo": {
+        "for": "business",
+        "en": "Users refresh the page to see a new message or score. Updates arrive by themselves through Centrifugo.",
+        "ru": "Люди обновляют страницу, чтобы увидеть новое сообщение или счёт. Обновления приходят сами через Centrifugo."
+    },
+    "yii3-clickhouse-toolkit": {
+        "for": "developer",
+        "en": "Connecting ClickHouse to Yii3 starts with the same setup code every time. This wires it from environment variables.",
+        "ru": "Подключение ClickHouse к Yii3 каждый раз начинается с одной и той же настройки. Пакет настраивает его из переменных окружения."
+    },
+    "yii3-correlation-id": {
+        "for": "business",
+        "en": "A customer reports an error, and support cannot find it in the logs. Each request gets a number that is in every log line and in the response.",
+        "ru": "Клиент сообщает об ошибке, а поддержка не находит её в журнале. У каждого запроса есть номер: он в каждой строке журнала и в ответе."
+    },
+    "yii3-feature-flags": {
+        "for": "business",
+        "en": "A new feature goes to everyone at once, and if it fails, everyone sees it. Open it to a share of users first, with an emergency switch.",
+        "ru": "Новая функция открывается сразу всем, и сбой тоже видят все. Её можно сначала включить части пользователей, есть аварийный выключатель."
+    },
+    "yii3-feature-flags-db": {
+        "for": "business",
+        "en": "Feature switches sit in the code, so each change is a deploy. They move to the database and change on the running site.",
+        "ru": "Переключатели функций лежат в коде, и каждое изменение требует выкладки. Они переезжают в базу и меняются на работающем сайте."
+    },
+    "yii3-feature-flags-ui": {
+        "for": "business",
+        "en": "Only a developer can switch a feature on or off. A manager does it in the admin panel, and changes can be logged.",
+        "ru": "Включить или выключить функцию может только разработчик. Менеджер делает это в админке, а изменения можно записывать в журнал."
+    },
+    "yii3-filestorage": {
+        "for": "business",
+        "en": "Files are tied to one server's disk, and an uploaded page can run on your domain. Storage can be replaced, and downloads are made safe.",
+        "ru": "Файлы привязаны к диску одного сервера, а загруженная страница может открыться на вашем домене. Хранилище можно заменить, выдача безопасна."
+    },
+    "yii3-filestorage-attachments": {
+        "for": "business",
+        "en": "Files have to be attached to orders, tickets and people without mixing up customers. The links are kept separately for each client.",
+        "ru": "Файлы нужно прикреплять к заказам, заявкам и людям, не путая клиентов. Связи хранятся отдельно для каждого клиента."
+    },
+    "yii3-filestorage-db": {
+        "for": "business",
+        "en": "The same file is stored a hundred times, and deleting one copy is risky. A register shows when the bytes are safe to remove.",
+        "ru": "Один файл хранится сто раз, а удалять копию опасно. Учёт показывает, когда данные можно стереть без риска."
+    },
+    "yii3-filestorage-flysystem": {
+        "for": "business",
+        "en": "The disk is full, and the files have to move to the cloud. The same code works with S3, Google Cloud and Azure.",
+        "ru": "Диск переполнен, и файлы пора переносить в облако. Тот же код работает с S3, Google Cloud и Azure."
+    },
+    "yii3-filestorage-images": {
+        "for": "business",
+        "en": "Pages load slowly because of full-size photos, and a crafted image can bring the server down. Thumbnails are made on demand, with protection.",
+        "ru": "Страницы тормозят из-за полноразмерных фото, а особая картинка способна уронить сервер. Миниатюры создаются по запросу и с защитой."
+    },
+    "yii3-filestorage-web": {
+        "for": "business",
+        "en": "A private document opens for anyone who has the link. Links are signed, and files are served safely.",
+        "ru": "Закрытый документ открывается у любого, кто получил ссылку. Ссылки подписываются, файлы выдаются безопасно."
+    },
+    "yii3-health-check": {
+        "for": "business",
+        "en": "The server is running, but the site does not work, and traffic still goes there. Ready checks show whether the application can serve people.",
+        "ru": "Сервер запущен, но сайт не работает, а посетители всё равно идут на него. Готовые проверки показывают, может ли приложение их обслужить."
+    },
+    "yii3-idempotency": {
+        "for": "business",
+        "en": "A double click or a network retry creates a second order in a Yii3 application. Protection is switched on through configuration.",
+        "ru": "Двойной клик или повтор из-за сети создаёт второй заказ в приложении на Yii3. Защита включается настройкой."
+    },
+    "yii3-idempotency-db": {
+        "for": "developer",
+        "en": "Protection against repeats is needed, but there is no Redis in the project. The keys are kept in the Yii3 application's database.",
+        "ru": "Защита от повторов нужна, а Redis в проекте нет. Ключи хранятся в базе приложения на Yii3."
+    },
+    "yii3-idempotency-redis": {
+        "for": "developer",
+        "en": "Several Yii3 servers have to share protection against repeats. This connects the Redis storage through configuration.",
+        "ru": "Нескольким серверам на Yii3 нужна общая защита от повторов. Пакет подключает хранилище в Redis через настройки."
+    },
+    "yii3-maintenance-mode": {
+        "for": "business",
+        "en": "During planned work visitors and search engines see errors. They get a clear page with a retry time, while the team keeps its access.",
+        "ru": "Во время работ посетители и поисковики видят ошибки. Они получают понятную страницу со сроком повтора, а у команды остаётся доступ."
+    },
+    "yii3-mcp": {
+        "for": "business",
+        "en": "Customers want to work with your Yii3 service through an AI assistant. It gets chosen operations with the user's own rights and a log.",
+        "ru": "Клиенты хотят работать с вашим сервисом на Yii3 через AI-ассистента. Он получает выбранные операции, права самого пользователя и журнал."
+    },
+    "yii3-mcp-audit-log-bridge": {
+        "for": "business",
+        "en": "An AI assistant changed something, and nobody knows what exactly. Every action it takes is recorded.",
+        "ru": "AI-ассистент что-то изменил, и никто не знает, что именно. Каждое его действие записывается."
+    },
+    "yii3-mcp-rbac-bridge": {
+        "for": "business",
+        "en": "An AI assistant must not see more than the employee it works for. It gets that person's rights, and other operations are hidden.",
+        "ru": "AI-ассистент не должен видеть больше сотрудника, для которого работает. Он получает права этого человека, остальные операции скрыты."
+    },
+    "yii3-mcp-telemetry-bridge": {
+        "for": "developer",
+        "en": "An AI assistant answers slowly, and it is unclear which operation is to blame. Each call is timed and counted.",
+        "ru": "AI-ассистент отвечает медленно, и непонятно, какая операция виновата. Каждый вызов измеряется и учитывается."
+    },
+    "yii3-metrics": {
+        "for": "business",
+        "en": "Growing errors are noticed only from complaints. The application counts requests, errors and response time by itself.",
+        "ru": "О росте ошибок узнают только из жалоб. Приложение само считает запросы, ошибки и время ответа."
+    },
+    "yii3-metrics-prometheus": {
+        "for": "developer",
+        "en": "The application counts its metrics, but monitoring cannot see them. This gives them to Prometheus.",
+        "ru": "Приложение считает показатели, но мониторинг их не видит. Пакет отдаёт их в Prometheus."
+    },
+    "yii3-outbox": {
+        "for": "business",
+        "en": "The order is saved, but the email or event about it is lost in a crash. Frozen: take outbox, which needs no framework.",
+        "ru": "Заказ сохранён, а письмо или событие о нём пропало при сбое. Пакет заморожен: берите outbox, ему не нужен фреймворк."
+    },
+    "yii3-outbox-clickhouse": {
+        "for": "business",
+        "en": "Writing analytics during the request slows the site and loses data when ClickHouse is down. A worker sends it later in large batches.",
+        "ru": "Запись аналитики прямо в запросе тормозит сайт и теряет данные, когда ClickHouse лежит. Воркер отправляет их позже большими пачками."
+    },
+    "yii3-outbox-db": {
+        "for": "developer",
+        "en": "Messages have to survive a restart of a Yii3 application. They are kept in its database until sent.",
+        "ru": "Сообщения должны пережить перезапуск приложения на Yii3. Они лежат в его базе, пока не отправлены."
+    },
+    "yii3-outbox-webhooks-bridge": {
+        "for": "business",
+        "en": "A partner's server was down, and it never learned about the event. Frozen: take outbox-webhooks-bridge.",
+        "ru": "Сервер партнёра не отвечал, и о событии он не узнал. Пакет заморожен: берите outbox-webhooks-bridge."
+    },
+    "yii3-recaptcha": {
+        "for": "business",
+        "en": "Bots flood the forms with spam and fake sign-ups. Google reCAPTCHA is added to a Yii3 form as a ready field.",
+        "ru": "Боты заваливают формы спамом и ложными регистрациями. Google reCAPTCHA добавляется в форму Yii3 готовым полем."
+    },
+    "yii3-respect-validation": {
+        "for": "developer",
+        "en": "The team already uses Respect/Validation, and Yii3 has its own rules. The two work together, and errors come out in one form.",
+        "ru": "Команда привыкла к Respect/Validation, а у Yii3 свои правила. Они работают вместе, и ошибки приходят в одном виде."
+    },
+    "yii3-seo": {
+        "for": "business",
+        "en": "Search engines and social networks show a wrong title or a bare link. Page descriptions, cards and the sitemap are set in one place.",
+        "ru": "Поисковики и соцсети показывают неверный заголовок или голую ссылку. Описания, карточки и карта сайта задаются в одном месте."
+    },
+    "yii3-settings": {
+        "for": "business",
+        "en": "Changing a limit or a phone number on the site needs a release. Settings become typed values that can change while it runs.",
+        "ru": "Чтобы поменять лимит или телефон на сайте, нужен релиз. Настройки становятся значениями с типом, которые меняются на ходу."
+    },
+    "yii3-settings-db": {
+        "for": "business",
+        "en": "Settings and access keys sit in files that everyone can read. They are kept in the database, and secrets are encrypted.",
+        "ru": "Настройки и ключи доступа лежат в файлах, которые видят все. Они хранятся в базе, секреты зашифрованы."
+    },
+    "yii3-settings-ui": {
+        "for": "business",
+        "en": "A manager asks a developer to change every setting. They do it in the admin panel, with values checked and secrets hidden.",
+        "ru": "Менеджер просит разработчика поменять каждую настройку. Он делает это сам в админке: значения проверяются, секреты скрыты."
+    },
+    "yii3-telemetry": {
+        "for": "developer",
+        "en": "A page is slow, and it is unclear which step takes the time. One call around the code measures it.",
+        "ru": "Страница тормозит, и непонятно, какой шаг виноват. Один вызов вокруг кода измеряет его."
+    },
+    "yii3-telemetry-otel": {
+        "for": "developer",
+        "en": "A request passes through several services and gets lost between them. Its whole path goes to OpenTelemetry.",
+        "ru": "Запрос проходит несколько сервисов и теряется между ними. Весь его путь уходит в OpenTelemetry."
+    },
+    "yii3-tenancy": {
+        "for": "business",
+        "en": "Many client companies use one service, and one must never see another's data. The current client is known in every request, with tools to limit the data.",
+        "ru": "Одним сервисом пользуются разные компании, и чужие данные видеть нельзя. Текущий клиент известен в каждом запросе, есть средства ограничить выборку."
+    },
+    "yii3-tenancy-db": {
+        "for": "developer",
+        "en": "The list of client companies sits in a configuration file. It moves to the database, with a cache for speed.",
+        "ru": "Список компаний-клиентов лежит в файле настроек. Он переезжает в базу, для скорости есть кеш."
+    },
+    "yii3-turnstile": {
+        "for": "business",
+        "en": "Bots abuse the forms, and picture puzzles annoy real customers. Cloudflare Turnstile is added to a Yii3 form.",
+        "ru": "Боты атакуют формы, а загадки с картинками злят живых клиентов. В форму Yii3 добавляется Cloudflare Turnstile."
+    },
+    "yii3-utm": {
+        "for": "business",
+        "en": "Money goes into advertising, and it is unclear which ad brought the buyer. The visitor's path is remembered up to the purchase, with their consent.",
+        "ru": "Деньги уходят на рекламу, и непонятно, какая привела покупателя. Путь посетителя запоминается до покупки, с его согласия."
+    },
+    "yii3-utm-db": {
+        "for": "business",
+        "en": "The link between an advertisement and a purchase has to be kept and deleted on request. This stores it without duplicates and with a retention period.",
+        "ru": "Связь рекламы с покупкой нужно хранить и удалять по запросу. Пакет хранит её без повторов и с ограниченным сроком."
+    },
+    "yii3-webhooks": {
+        "for": "business",
+        "en": "Anyone can send a fake \"payment received\" notification. Frozen: take webhooks, which needs no framework.",
+        "ru": "Поддельное уведомление «оплата прошла» может прислать кто угодно. Пакет заморожен: берите webhooks, ему не нужен фреймворк."
+    },
+    "yii3-webhooks-db": {
+        "for": "developer",
+        "en": "Yii3 needs a record of each notification attempt and protection from replays. Both are kept in the application's database.",
+        "ru": "Yii3 нужны история попыток отправки и защита от повторных уведомлений. И то и другое хранится в базе приложения."
+    },
+    "yii3-workflow": {
+        "for": "business",
+        "en": "An order jumps from \"new\" to \"delivered\", skipping payment. Allowed steps are described once, and every move is recorded.",
+        "ru": "Заказ перескакивает из «нового» в «доставленный» без оплаты. Разрешённые шаги описаны один раз, каждый переход записывается."
+    },
+    "yii3-workflow-db": {
+        "for": "business",
+        "en": "Two clicks move an order twice, and its history is lost. The database keeps every step and refuses a repeat.",
+        "ru": "Два клика дважды двигают заказ, а история теряется. База хранит каждый шаг и не принимает повтор."
+    }
+}

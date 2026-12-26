@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Резюме
-description: "Виктор Разуваев, senior backend-разработчик. Высоконагруженный PHP и Yii, паттерны распределённых систем, 95 открытых библиотек."
+description: "Виктор Разуваев, senior backend-разработчик. Ядро рекламной сети до 150 млн запросов в сутки, перенос старых систем, надёжная доставка событий."
 ---
 
 <article class="cv">
@@ -9,11 +9,10 @@ description: "Виктор Разуваев, senior backend-разработчи
     <div>
       <p class="kicker">Резюме · Senior backend</p>
       <h1>Виктор Разуваев</h1>
-      <p class="role">Senior backend-разработчик. Высоконагруженные сервисы на PHP и Yii и библиотеки надёжности под ними.</p>
+      <p class="role">Больше 15 лет в PHP. Десять из них разрабатывал ядро рекламной сети: подбор рекламы, показы и клики при нагрузке до 150 млн запросов в сутки. Проектирую backend, где сбой стоит денег или данных. Использую AI-агентов в разработке, за архитектуру, проверку и релиз отвечаю сам.</p>
     </div>
     <p class="cv-contact">
       <a href="https://github.com/rasuvaeff">github.com/rasuvaeff</a><br>
-      <a href="https://packagist.org/packages/rasuvaeff/">packagist.org/packages/rasuvaeff</a><br>
       <a href="https://t.me/rasuvaeff">t.me/rasuvaeff</a><br>
       <a href="mailto:rasuvaeff@gmail.com">rasuvaeff@gmail.com</a><br>
       <a href="/ru/">rasuvaeff.github.io</a><br>
@@ -21,99 +20,70 @@ description: "Виктор Разуваев, senior backend-разработчи
     </p>
   </header>
 
-  <h2 id="profile">Профиль</h2>
-  <p>Senior backend-разработчик, более 15 лет коммерческого PHP, десять из них в рекламе и real-time bidding. Проектирую и веду высоконагруженные сервисы от доменной модели до релиза: хранилища, поведение при сбоях под нагрузкой, наблюдаемость. Сейчас — продуктовая разработка на Yii3 с Clean Architecture и встраиванием LLM-ассистентов в backend через Model Context Protocol, параллельно поддержка крупного legacy на Yii2.</p>
-  <p>Повторяющиеся задачи выношу в библиотеки: <a href="/ru/packages">108 пакетов</a> на Packagist, Psalm level 1 без подавлений, мутационный порог на каждом пакете (медиана 96%), SemVer и проверка обратной совместимости перед мажором.</p>
-
-  <h2 id="strengths">Что я приношу</h2>
-  <div class="caps">
-    <div><h3>Проектирование под нагрузку</h3><p>RTB и пути показа рекламы, где миллисекунды и корректность — одна задача. MySQL и PostgreSQL для операций, ClickHouse для аналитики, Redis и Memcached впереди. Работа с ClickHouse опубликована как <a href="/ru/packages/clickhouse-toolkit">clickhouse-toolkit</a>.</p></div>
-    <div><h3>Поведение при сбоях</h3><p>Дедлайны через все слои, ретраи с backoff, circuit breaker, bulkhead, ключи идемпотентности, transactional outbox — в продакшене и в виде библиотек: <a href="/ru/packages/context">context</a>, <a href="/ru/packages/outbox">outbox</a>, <a href="/ru/packages/idempotency">idempotency</a>, <a href="/ru/packages/resilience">resilience</a>.</p></div>
-    <div><h3>Архитектура</h3><p>Clean Architecture на Yii3 (Domain, Application, Infrastructure, Endpoint), границы слоёв проверяет Deptrac. Ядро плюс сменные бэкенды, правила DI записаны и проверяются harness-ом слияния конфигов.</p></div>
-    <div><h3>Дисциплина тестирования</h3><p>Мутационное тестирование как гейт, property-тесты со shrinking, фаззинг контракта OpenAPI. Инструменты написал сам: <a href="/ru/packages/property-testing-core">property-testing-core</a>, <a href="/ru/packages/property-testing-openapi">property-testing-openapi</a>, <a href="/ru/packages/understudy">understudy</a>, <a href="/ru/packages/doc-exec">doc-exec</a>.</p></div>
-    <div><h3>Безопасность</h3><p>Загрузка по недоверенным URL без SSRF через <a href="/ru/packages/pinned-http-client">pinned-http-client</a>, идемпотентность с областью по вызывающему, MCP-эндпоинты fail-closed, CI с закреплёнными SHA и аудитом zizmor.</p></div>
-    <div><h3>Модели внутри backend</h3><p>Приложение является MCP-сервером: ассистенты вызывают доменные операции с правами по пользователю, ключами, квотами и аудит-логом. См. <a href="/ru/packages/yii3-mcp">yii3-mcp</a>.</p></div>
-  </div>
-
   <h2 id="experience">Опыт работы</h2>
   <div class="job">
-    <h3>PHP-разработчик (Backend) — компания в сфере социальных медиа</h3>
+    <h3>Backend-разработчик, компания в сфере социальных медиа</h3>
     <p class="period">Февраль 2025 — настоящее время</p>
-    <p>Два продукта компании: новая платформа для работы с креаторами (Yii3) и SaaS-инструменты для социальных сетей (legacy на Yii2).</p>
-    <p class="sub">Платформа для работы с креаторами — продуктовая разработка (Yii3, PHP 8.5)</p>
+    <p>Новая платформа для работы с креаторами (Yii3, PHP 8.5) и действующие SaaS-инструменты для социальных сетей (Yii2, PHP 8.3).</p>
     <ul>
-      <li>Backend-приложение на Yii3 и PHP 8.5, около 300 тыс. строк кода и тестов: Clean Architecture, 21 слой с границами под контролем Deptrac.</li>
-      <li>Хранилища: MySQL (yiisoft/db, ActiveRecord), ClickHouse для аналитики, Memcached; доставка событий в ClickHouse через transactional outbox.</li>
-      <li>Надёжность на собственных библиотеках: <a href="/ru/packages/outbox">outbox</a> (MySQL и ClickHouse), <a href="/ru/packages/retry">retry</a>, <a href="/ru/packages/circuit-breaker">circuit breaker</a>, <a href="/ru/packages/bulkhead">bulkhead</a>, <a href="/ru/packages/specification">specification</a>, метрики в Prometheus.</li>
-      <li>Каталог креаторов с учётом legal compliance: поиск и фильтры, карточка профиля, раскрытие контактов по квоте подписки.</li>
-      <li>MCP-сервер для LLM-ассистентов: тот же каталог доступен агенту по пользовательскому API-ключу, с теми же квотами и маскированием контактов; защита от DNS-rebinding, журнал безопасности (события ключей, привязок, профиля).</li>
-      <li>Админка: аудит-лог действий, блог, FAQ, SEO-поля, карта сайта, API для лендинга.</li>
-      <li>Качество: Psalm, Deptrac, Infection, тесты на Codeception, фаззинг REST-контракта по OpenAPI (<a href="/ru/packages/property-testing-openapi">property-testing-openapi</a>).</li>
-    </ul>
-    <p class="sub">SaaS-инструменты для социальных сетей — поддержка и развитие legacy (Yii2, PHP 8.3)</p>
-    <ul>
-      <li>Большой унаследованный кодбейз на Yii2 (advanced-шаблон), работа на актуальном PHP 8.3.</li>
-      <li>Исправление ошибок, доработки, рефакторинг и снижение технического долга.</li>
-      <li>MySQL, Redis, ClickHouse, очереди (yii2-queue), интеграции с внешними API; Docker и Docker Compose.</li>
+      <li><strong>Каталог креаторов.</strong> Поиск, фильтры, карточка профиля и раскрытие контактов по квоте подписки, с учётом юридических требований.</li>
+      <li><strong>Доступ для AI-ассистентов.</strong> Каталог открыт агентам клиента через MCP по личному ключу. Квоты и маскирование контактов те же, что на сайте, события ключей пишутся в журнал безопасности.</li>
+      <li><strong>Аналитика без потери событий.</strong> События попадают в ClickHouse через transactional outbox.</li>
+      <li><strong>Кодовая база, которую можно менять.</strong> Около 300 тыс. строк кода и тестов, 21 слой; границы между слоями проверяет Deptrac.</li>
+      <li><strong>Поддержка SaaS на Yii2.</strong> Исправления, доработки и снижение технического долга в большом унаследованном проекте.</li>
     </ul>
   </div>
   <div class="job">
-    <h3>PHP-разработчик — <a href="https://buymedia.biz">buymedia.biz</a></h3>
-    <p class="period">Апрель 2014 — Июль 2024 (10 лет 4 месяца)</p>
-    <p>Рекламная сеть: несколько форматов рекламы, покупка и продажа трафика через RTB-сети.</p>
+    <h3>Backend-разработчик, рекламная сеть <a href="https://buymedia.biz">buymedia.biz</a></h3>
+    <p class="period">Апрель 2014 — июль 2024</p>
+    <p>Сеть связывает своих рекламодателей с площадками; RTB служит дополнительным каналом. До 150 млн запросов на рекламу в сутки, около 100 млн с успешным подбором. 110 стран, более 2000 сайтов.</p>
     <ul>
-      <li>Проектировал и разрабатывал backend-сервисы рекламной сети на PHP и Yii2.</li>
-      <li>Интеграции с внешними RTB-сетями: покупка и продажа трафика по RTB-протоколу.</li>
-      <li>Несколько форматов рекламы — от разработки до сопровождения.</li>
-      <li>Высоконагруженные потоки данных: MySQL — операционные данные, ClickHouse — аналитика показов и статистика, Redis и Memcached — кэш и снижение нагрузки на БД.</li>
-      <li>Полный цикл: архитектура сервисов, код, оптимизация, поддержка.</li>
+      <li><strong>Ядро показа рекламы.</strong> Разработал и сопровождал всю цепочку: подбор объявления, показ, учёт показов и кликов.</li>
+      <li><strong>Кабинеты и админка.</strong> Вдвоём с другим разработчиком сделали личные кабинеты и внутреннюю админку сети.</li>
+      <li><strong>Рекламные форматы.</strong> Preroll, popunder/clickunder, in-page push: от разработки до сопровождения.</li>
+      <li><strong>RTB.</strong> Интегрировал внешние сети на покупку и продажу трафика.</li>
+      <li><strong>Данные под нагрузкой.</strong> MySQL для операций, ClickHouse для статистики, Redis и Memcached для снижения нагрузки на базу.</li>
     </ul>
   </div>
   <div class="job">
-    <h3>Ранее</h3>
-    <p class="period">До 2014 года</p>
-    <ul>
-      <li>Официальный сайт футбольного клуба <a href="https://fakefc.ru">fakefc.ru</a> на CodeIgniter.</li>
-      <li>Интернет-магазины <a href="https://sharfik.ru">sharfik.ru</a> и <a href="https://multibags.ru">multibags.ru</a>.</li>
-      <li>Разработка в агентстве недвижимости <a href="https://transfert-vrn.ru">transfert-vrn.ru</a>.</li>
-    </ul>
+    <h3>До 2014 года</h3>
+    <p>Официальный сайт футбольного клуба, интернет-магазины, сайт агентства недвижимости.</p>
   </div>
 
-  <h2 id="projects">Собственные проекты</h2>
+  <h2 id="projects">Собственный продукт: <a href="https://cska.in">cska.in</a></h2>
+  <p>Сообщество болельщиков, которое живёт с 2003 года. Один перенёс его со старого CodeIgniter на Yii3 и PHP 8.5 и поддерживаю в продакшене. <a href="/ru/cases/cska-in">Кейс: как прошёл перенос</a>.</p>
   <ul class="facts">
-    <li><strong><a href="https://cska.in">cska.in</a>.</strong> Фанатское сообщество с 20-летней историей, пересобранное на том же домене: переход с CodeIgniter 2 и MySQL на новую платформу с переносом и сохранением всех данных. Yii3, PHP 8.5, PostgreSQL, Redis, Temporal, Centrifugo, OpenTelemetry и Jaeger. Импорт и сверка архива матчей, статистики игроков и личных встреч, гостевой книги и 16 600 личных сообщений. Счёт матча, гостевая, комментарии и личные сообщения в реальном времени; медиа через Temporal и ffmpeg; Telegram-бот и мини-апп. MCP-вход позволяет личному агенту пользоваться теми же обработчиками, что и сайт, с правами по ключам, квотами и аудит-логом. Работает на 32 моих пакетах. <a href="/ru/blog/cska-in">Разбор</a>.</li>
-    <li><strong><a href="https://github.com/rasuvaeff/ecosystem-sandbox">ecosystem-sandbox</a>.</strong> Запускаемый магазин на Yii3 на 58 пакетах. Оформление заказа и оплата прогоняют outbox, идемпотентность, ретраи, circuit breaker, вебхуки и телеметрию вместе.</li>
+    <li><strong>Перенос без потери истории.</strong> Больше 470 тыс. сообщений гостевой, матчи, статистика и личная переписка. Итоги сверены со старой базой, номера профилей и сообщений прежние, адреса основных разделов ведут на новые.</li>
+    <li><strong>Релизы без остановки.</strong> Копии приложения заменяются по очереди; если новая не прошла проверку, работает прежняя.</li>
+    <li><strong>Ничего не теряется и не дублируется.</strong> Письма и обработка видео записываются в одной транзакции с данными, повторная отправка формы не создаёт дубль.</li>
+    <li><strong>PHP без запуска на каждый запрос.</strong> Приложение живёт в памяти между запросами; отдельная проверка следит, чтобы данные одного посетителя не попали к другому.</li>
+    <li><strong>Быстрый поиск и проверяемое качество.</strong> 35 мс вместо 283 мс по всей гостевой. Более 5300 тестов ловят 96% намеренно внесённых ошибок.</li>
   </ul>
 
-  <h2 id="open-source">Открытый код</h2>
-  <p>Библиотеки на PHP 8.3+ и есть портфолио: полный CI/CD, документация на двух языках и справочник <code>llms.txt</code> в каждом пакете, у сорока пяти ещё и навык для агента. Остальное — в <a href="/ru/packages">каталоге</a>.</p>
+  <h2 id="open-source">Открытый код: какие проблемы решает</h2>
   <ul class="facts">
-    <li><strong><a href="/ru/packages/property-testing-core">property-testing</a></strong> (core, адаптеры <a href="/ru/packages/property-testing-testo">Testo</a> и <a href="/ru/packages/property-testing-phpunit">PHPUnit</a>) — property-based тестирование с integrated shrinking и stateful-тестами; уровень Hypothesis, fast-check, jqwik.</li>
-    <li><strong><a href="/ru/packages/property-testing-openapi">property-testing-openapi</a></strong> и <strong><a href="/ru/packages/openapi-contract">openapi-contract</a></strong> — фаззинг и валидация HTTP-контракта по OpenAPI.</li>
-    <li><strong><a href="/ru/packages/understudy">understudy</a></strong> — тестовые двойники, работающие как реальные вызовы.</li>
-    <li><strong><a href="/ru/packages/mcp">mcp</a></strong>, <strong><a href="/ru/packages/yii3-mcp">yii3-mcp</a></strong> (и для <a href="/ru/packages/laravel-mcp">Laravel</a>, <a href="/ru/packages/symfony-mcp">Symfony</a>) — MCP-сервер для PHP: RBAC по пользователю на инструментах, лимиты, аудит, мост OpenAPI → MCP.</li>
-    <li><strong><a href="/ru/packages/context">context</a></strong> — дедлайны и отмена через все слои: HTTP, БД, процессы, CLI.</li>
-    <li><strong><a href="/ru/packages/outbox">outbox</a></strong>, <strong><a href="/ru/packages/idempotency">idempotency</a></strong>, <strong><a href="/ru/packages/retry">retry</a></strong>, <strong><a href="/ru/packages/circuit-breaker">circuit-breaker</a></strong>, <strong><a href="/ru/packages/bulkhead">bulkhead</a></strong>, <strong><a href="/ru/packages/concurrency-limits">concurrency-limits</a></strong> — распределённые паттерны и надёжность; bulkhead захватывает слоты атомарно через Redis Lua и APCu и проверен на реально форкнутых процессах; concurrency-limits переносит адаптивные лимиты Netflix (AIMD, Vegas, Gradient2) в PHP-FPM, с лимитом, общим на хост или на кластер.</li>
-    <li><strong><a href="/ru/packages/pinned-http-client">pinned-http-client</a></strong>, <strong><a href="/ru/packages/link-preview">link-preview</a></strong> — загрузка по недоверенным URL без SSRF.</li>
-    <li><strong><a href="/ru/packages/clickhouse-toolkit">clickhouse-toolkit</a></strong>, <strong><a href="/ru/packages/specification">specification</a></strong> — типобезопасная сборка запросов.</li>
+    <li><strong>Событие или письмо теряется при сбое.</strong> <a href="/ru/packages/outbox">outbox</a> записывает его вместе с данными и отправляет с повторами.</li>
+    <li><strong>Повтор запроса создаёт дубль или второе списание.</strong> <a href="/ru/packages/idempotency">idempotency</a> выполняет одинаковый запрос один раз.</li>
+    <li><strong>Ссылка пользователя открывает доступ к внутренней сети.</strong> <a href="/ru/packages/pinned-http-client">pinned-http-client</a> проверяет каждый адрес.</li>
+    <li><strong>AI-агенту опасно давать доступ к системе.</strong> <a href="/ru/packages/mcp">mcp</a> ограничивает вызовы и видимость операций; есть интеграции с <a href="/ru/packages/laravel-mcp">Laravel</a> и <a href="/ru/packages/symfony-mcp">Symfony</a>.</li>
+    <li><strong>Обычные тесты пропускают редкие сбои.</strong> <a href="/ru/packages/property-testing-core">property-testing</a> проверяет код на сотнях случайных входов и сводит ошибку к простому примеру.</li>
+    <li><strong>Вклад в чужие проекты.</strong> Исправил поиск миграций в <a href="https://github.com/yiisoft/db-migration/pull/350">yiisoft/db-migration</a>: команда завершалась успешно, не создав таблиц. Принят PR в <a href="https://github.com/yiisoft/yii-runner-rapira/pull/7">yiisoft/yii-runner-rapira</a>.</li>
   </ul>
+  <p>Всего на Packagist более 100 библиотек, у каждой в <a href="/ru/packages">каталоге</a> названа проблема, которую она решает.</p>
 
-  <h2 id="how">Как устроена работа</h2>
+  <h2 id="how">Как работаю с AI</h2>
   <ul class="facts">
-    <li><strong>Сначала контракт.</strong> Структура, стиль, CI, документация и правила безопасности берутся из версионируемого свода, <a href="https://github.com/rasuvaeff/php-package-toolkit">php-package-toolkit</a>.</li>
-    <li><strong>Пишем, потом гейт.</strong> Код, тесты и документация проходят через гейт: Psalm level 1, мутационное тестирование, проверка совместимости, CI с закреплёнными SHA, property-тесты там, где есть инвариант.</li>
-    <li><strong>Решения за мной.</strong> API, границы и релизы проектирую сам; AI-агенты в процессе не мержат, не ставят теги и не публикуют. <a href="/ru/workflow">Страница про процесс</a> подробнее.</li>
+    <li><strong>Агент пишет, я отвечаю.</strong> Он работает по моим правилам и проходит автоматические проверки, без моей команды не сливает изменения и не выпускает релизы. <a href="https://github.com/rasuvaeff/php-package-toolkit">Правила и инструменты открыты</a>.</li>
+    <li><strong>Проверяю и сами проверки.</strong> Обнаружил, что метрика качества тестов завышена: собственный порог реально держали 4 пакета из 75. Пороги оставил прежними, усиливать пришлось тесты.</li>
   </ul>
 
   <h2 id="stack">Стек</h2>
   <div>
-    <div class="stack-row"><b>Языки</b><ul class="stack-group"><li>PHP 8.3–8.5</li><li>SQL</li><li>Bash</li></ul></div>
-    <div class="stack-row"><b>Фреймворки</b><ul class="stack-group"><li>Yii3</li><li>Yii2</li><li>PSR-7/11/15/17/18</li></ul></div>
-    <div class="stack-row"><b>Данные</b><ul class="stack-group"><li>PostgreSQL</li><li>MySQL</li><li>ClickHouse</li><li>Redis</li><li>Memcached</li></ul></div>
-    <div class="stack-row"><b>Сообщения</b><ul class="stack-group"><li>Centrifugo</li><li>Temporal</li><li>yii2-queue</li><li>Transactional outbox</li><li>Вебхуки</li></ul></div>
-    <div class="stack-row"><b>Наблюдаемость</b><ul class="stack-group"><li>OpenTelemetry</li><li>Jaeger</li><li>Prometheus</li><li>Grafana</li></ul></div>
-    <div class="stack-row"><b>Качество</b><ul class="stack-group"><li>Psalm</li><li>Deptrac</li><li>Rector</li><li>PHP-CS-Fixer</li><li>Infection</li><li>Testo</li><li>PHPUnit</li><li>Codeception</li></ul></div>
-    <div class="stack-row"><b>Платформа</b><ul class="stack-group"><li>Docker</li><li>Linux</li><li>Nginx</li><li>GitHub Actions</li></ul></div>
-    <div class="stack-row"><b>AI / LLM</b><ul class="stack-group"><li>Model Context Protocol</li><li>tool-calling</li><li>prompt-шаблоны</li><li>RBAC и аудит доступа AI</li></ul></div>
+    <div class="stack-row"><b>Основное</b><ul class="stack-group"><li>PHP 8.3–8.5</li><li>Yii3</li><li>Yii2</li><li>SQL</li><li>PSR</li></ul></div>
+    <div class="stack-row"><b>Данные</b><ul class="stack-group"><li>MySQL</li><li>PostgreSQL</li><li>ClickHouse</li><li>Redis</li><li>Memcached</li></ul></div>
+    <div class="stack-row"><b>События</b><ul class="stack-group"><li>Temporal</li><li>Очереди</li><li>Transactional outbox</li><li>Centrifugo</li><li>Вебхуки</li></ul></div>
+    <div class="stack-row"><b>Эксплуатация</b><ul class="stack-group"><li>Docker</li><li>Linux</li><li>Nginx</li><li>GitHub Actions</li><li>OpenTelemetry</li><li>Prometheus</li><li>Grafana</li></ul></div>
+    <div class="stack-row"><b>Качество</b><ul class="stack-group"><li>Psalm</li><li>Deptrac</li><li>Rector</li><li>Infection</li><li>PHPUnit</li><li>Testo</li><li>Codeception</li></ul></div>
+    <div class="stack-row"><b>AI</b><ul class="stack-group"><li>Model Context Protocol</li><li>Claude Code</li></ul></div>
   </div>
 </article>

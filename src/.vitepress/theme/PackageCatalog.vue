@@ -4,6 +4,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useLocale } from './i18n'
 import deep from '../data/deep.json'
 import packages from '../data/packages.json'
+import problems from '../data/problems.json'
 
 interface Pkg {
     skill: boolean
@@ -17,6 +18,9 @@ interface Pkg {
     family: string
 }
 
+interface Problem { for: string; en: string; ru: string }
+
+const PROBLEMS = problems as Record<string, Problem>
 const TOP = new Set<string>(deep)
 const { ru, prefix } = useLocale()
 const all = packages as Pkg[]
@@ -25,6 +29,8 @@ const query = ref('')
 const category = ref('All')
 const rootsOnly = ref(false)
 const skillOnly = ref(false)
+const audience = ref('')
+const problem = (p: Pkg) => PROBLEMS[p.slug]?.[ru.value ? 'ru' : 'en'] ?? ''
 
 const rows = computed(() => {
     const q = query.value.trim().toLowerCase()
@@ -32,7 +38,8 @@ const rows = computed(() => {
         if (category.value !== 'All' && p.category !== category.value) return false
         if (rootsOnly.value && p.family !== p.slug) return false
         if (skillOnly.value && !p.skill) return false
-        return q === '' || p.slug.includes(q) || p.description.toLowerCase().includes(q)
+        if (audience.value !== '' && PROBLEMS[p.slug]?.for !== audience.value) return false
+        return q === '' || p.slug.includes(q) || p.description.toLowerCase().includes(q) || problem(p).toLowerCase().includes(q)
     })
 })
 const searchBox = ref<HTMLInputElement>()
@@ -51,9 +58,14 @@ const href = (p: Pkg) => withBase(`${prefix.value}/packages/${p.slug}`)
 <template>
   <div>
     <div class="cat-tools">
-      <input ref="searchBox" v-model="query" type="search" :placeholder="ru ? 'Поиск пакетов: outbox, retry, ffmpeg' : 'Search packages, e.g. outbox, retry, ffmpeg'" :aria-label="ru ? 'Поиск пакетов' : 'Search packages'" />
+      <input ref="searchBox" v-model="query" type="search" :placeholder="ru ? 'Поиск: outbox, оплата, файлы' : 'Search, e.g. outbox, payment, files'" :aria-label="ru ? 'Поиск пакетов' : 'Search packages'" />
       <label><input v-model="skillOnly" type="checkbox" /> {{ ru ? 'есть навык для агента' : 'has agent skill' }}</label>
       <label><input v-model="rootsOnly" type="checkbox" /> {{ ru ? 'только ядра семейств' : 'family cores only' }}</label>
+    </div>
+    <div class="chips" role="group" :aria-label="ru ? 'Чья проблема' : 'Whose problem'">
+      <button type="button" :class="{ on: audience === '' }" @click="audience = ''">{{ ru ? 'Все проблемы' : 'All problems' }}</button>
+      <button type="button" :class="{ on: audience === 'business' }" @click="audience = 'business'">{{ ru ? 'Проблема бизнеса' : 'Business problem' }}</button>
+      <button type="button" :class="{ on: audience === 'developer' }" @click="audience = 'developer'">{{ ru ? 'Проблема разработчика' : 'Developer problem' }}</button>
     </div>
     <div class="chips" role="group" aria-label="Category">
       <button v-for="c in categories" :key="c" type="button" :class="{ on: c === category }" @click="category = c">{{ ru && c === 'All' ? 'Все' : c }}</button>
@@ -67,7 +79,7 @@ const href = (p: Pkg) => withBase(`${prefix.value}/packages/${p.slug}`)
           <span v-if="p.frozen" class="tag">{{ ru ? 'заморожен' : 'frozen' }}</span>
           <span v-else-if="TOP.has(p.slug)" class="tag">{{ ru ? 'man' : 'man' }}</span>
         </div>
-        <span>{{ p.description }}</span>
+        <span><template v-if="problem(p)">{{ problem(p) }}<small lang="en">{{ p.description }}</small></template><template v-else>{{ p.description }}</template></span>
         <em>{{ p.minMsi ? `msi ≥ ${p.minMsi}` : '' }}</em>
         <u>v{{ p.version }}</u>
       </div>
