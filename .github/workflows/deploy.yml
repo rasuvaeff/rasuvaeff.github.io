@@ -36,11 +36,20 @@ jobs:
       - name: Refresh package data from Packagist
         run: npm run data
 
+      # The build runs the demos and refuses an outcome the page does not promise: same PHP as in the browser.
+      - name: Set up PHP
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+        with:
+          php-version: '8.4'
+          extensions: curl, mbstring, pdo_sqlite
+          coverage: none
+          tools: composer:v2
+
       - name: Lint PHP code blocks
         run: npm run lint:php
 
       # PHP 8.4 compiled to WebAssembly plus one bundle per runnable package (vendor from
-      # Packagist, examples from the tag). Composer is preinstalled on the runner.
+      # Packagist, examples from the tag).
       - name: Build the in-browser PHP runner
         run: npm run php
 

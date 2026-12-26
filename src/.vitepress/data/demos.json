@@ -1,0 +1,26 @@
+{
+    "outbox": {
+        "package": "outbox-pdo",
+        "extra": {},
+        "steps": ["order", "restart"],
+        "outcome": { "without": { "orders": 1, "letters": 0 }, "with": { "orders": 1, "letters": 1 } }
+    },
+    "double-pay": {
+        "package": "idempotency-pdo",
+        "extra": { "nyholm/psr7": "^1.8" },
+        "steps": ["click", "click"],
+        "outcome": { "without": { "charges": 2, "total": 1980 }, "with": { "charges": 1, "total": 990 } }
+    },
+    "partner-down": {
+        "package": "circuit-breaker",
+        "extra": {},
+        "steps": ["day"],
+        "outcome": { "without": { "waited": 100, "seconds": 300 }, "with": { "waited": 11, "seconds": 33 } }
+    },
+    "foreign-link": {
+        "package": "pinned-http-client",
+        "extra": {},
+        "steps": ["links"],
+        "outcome": { "without": { "links": 2, "reached": 2 }, "with": { "links": 2, "reached": 0 } }
+    }
+}

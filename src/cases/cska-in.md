@@ -54,7 +54,7 @@ A new copy of the application starts next to the old one and receives visitors o
 - The site runs on the same domain, with the old profiles and messages.
 - Search across the whole guestbook takes 35 ms; without the new index it was 283 ms.
 - More than 5,300 tests check the code. They catch 96% of deliberately introduced bugs.
-- Letters and video processing survive a failure: the task is recorded together with the data and repeated until it is done.
+- Letters and video processing survive a failure: the task is recorded together with the data and repeated until it is done. [What that looks like in a crash](/demo/outbox).
 
 ## What went wrong
 

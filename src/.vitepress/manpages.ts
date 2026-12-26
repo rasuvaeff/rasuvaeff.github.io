@@ -15,6 +15,7 @@ interface Pkg {
 const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '..')
 const packages = JSON.parse(readFileSync(join(here, 'data', 'packages.json'), 'utf8')) as Pkg[]
+const demos = JSON.parse(readFileSync(join(here, 'data', 'demos.json'), 'utf8')) as Record<string, { package: string }>
 
 const lowerFirst = (s: string): string => (s.length > 1 && s[1] === s[1].toLowerCase() ? s[0].toLowerCase() + s.slice(1) : s)
 
@@ -36,6 +37,10 @@ function page(p: Pkg, ru: boolean): string {
     )
     if (p.frozen && p.replacement) {
         out.push(ru ? `Пакет заморожен, новых релизов не будет. Используйте [${p.replacement}](${prefix}/packages/${p.replacement})(3).` : `Frozen: no new releases. Use [${p.replacement}](${prefix}/packages/${p.replacement})(3) instead.`, '')
+    }
+    const demo = Object.keys(demos).find((id) => demos[id].package === p.slug)
+    if (demo) {
+        out.push(ru ? '## ДЕМОНСТРАЦИЯ' : '## DEMO', '', ru ? `[Одна и та же беда с пакетом и без него](${prefix}/demo/${demo}), на настоящем PHP в вашем браузере.` : `[The same trouble with and without the package](${prefix}/demo/${demo}), on real PHP in your browser.`, '')
     }
     out.push(`## ${H.files}`, '', `- \`vendor/rasuvaeff/${p.slug}/llms.txt\` — ${ru ? 'справочник по API для модели' : 'API reference for a model'}`)
     if (p.skill) out.push(`- \`.agents/skills/rasuvaeff-${p.slug}/SKILL.md\` — ${ru ? 'навык для агента, его кладёт плагин llm/skills' : 'agent skill, synced by the llm/skills plugin'}`)

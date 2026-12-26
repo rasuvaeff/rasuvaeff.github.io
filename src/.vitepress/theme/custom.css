@@ -1382,3 +1382,88 @@ mark.hit.cur {
     border-left: 2px solid var(--ink);
     color: var(--soft);
 }
+
+/* ——— the demos ——— */
+.crash {
+    margin: 20px 0 28px;
+}
+.crash .run-btn {
+    all: unset;
+    cursor: pointer;
+    font: 600 15px var(--mono);
+    border: 1px solid var(--fg);
+    padding: 8px 16px;
+    border-radius: 3px;
+    color: var(--fg);
+}
+.crash .run-btn:hover,
+.crash .run-btn:focus-visible {
+    background: var(--fg);
+    color: var(--bg);
+}
+.crash .run-btn:disabled {
+    opacity: 0.5;
+    cursor: progress;
+}
+.crash .crash-status {
+    margin: 14px 0;
+    min-height: 1.7em;
+}
+.crash.between .crash-status,
+.crash .bad {
+    color: var(--loss);
+}
+.crash-shops {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.crash-shops section {
+    min-width: 0;
+    border-top: 2px solid var(--fg);
+    padding-top: 10px;
+}
+.crash-shops h3 {
+    margin: 0 0 8px;
+}
+.crash-shops dl {
+    margin: 0;
+}
+.crash-shops dt {
+    font: 12px var(--mono);
+    color: var(--dim);
+}
+.crash-shops dd {
+    margin: 0 0 10px;
+    font-weight: 600;
+}
+.crash-shops dd.good {
+    color: var(--ink);
+}
+.crash .run-label {
+    margin: 12px 0 0;
+    font: 12px var(--mono);
+    color: var(--dim);
+}
+.crash .run-out {
+    margin: 4px 0;
+    border-left: 3px solid var(--ink);
+    padding: 12px 14px;
+    background: var(--code-bg);
+    border-radius: 4px;
+    font: 13px/1.6 var(--mono);
+    white-space: pre-wrap;
+}
+.crash details {
+    margin-top: 20px;
+}
+.crash summary {
+    cursor: pointer;
+    font: 13px var(--mono);
+    color: var(--ink);
+}
+@media (max-width: 560px) {
+    .crash-shops {
+        grid-template-columns: 1fr;
+    }
+}

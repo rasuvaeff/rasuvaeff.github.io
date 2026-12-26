@@ -416,6 +416,15 @@ onUnmounted(() => {
     <h2>{{ t('For agents', 'Для агентов') }}</h2>
     <p>{{ t(`Every package ships an llms.txt API reference, and ${skillCount} ship an agent skill that the llm/skills Composer plugin syncs into .agents/skills/ on install.`, `В каждом пакете есть справочник llms.txt, а в ${skillCount} — навык для агента, который Composer-плагин llm/skills кладёт в .agents/skills/ при установке.`) }} <a :href="withBase(`${prefix}/agents`)">{{ t('How it works', 'Как это устроено') }}</a>.</p>
 
+    <h2>{{ t('See it fail', 'Посмотреть на сбой') }}</h2>
+    <p>{{ t('Four common troubles, each with a package and without it, on real PHP in your browser:', 'Четыре частые беды, каждая с пакетом и без него, на настоящем PHP в вашем браузере:') }}</p>
+    <ul>
+      <li><a :href="withBase(`${prefix}/demo/outbox`)">{{ t('The server went down in the middle of an order', 'Сервер упал посреди заказа') }}</a></li>
+      <li><a :href="withBase(`${prefix}/demo/double-pay`)">{{ t('The customer pressed “Pay” twice', 'Клиент дважды нажал «Оплатить»') }}</a></li>
+      <li><a :href="withBase(`${prefix}/demo/partner-down`)">{{ t('The partner is down, and your site is slow', 'Партнёр не отвечает, а тормозит ваш сайт') }}</a></li>
+      <li><a :href="withBase(`${prefix}/demo/foreign-link`)">{{ t("A user's link leads inside your network", 'Ссылка от пользователя ведёт внутрь вашей сети') }}</a></li>
+    </ul>
+
     <h2>{{ t('Where they run', 'Где они работают') }}</h2>
     <p><a href="https://cska.in">cska.in</a>{{ t(', a fan community rebuilt from a 20-year-old database, runs on 34 of the packages. ', ' — фанатское сообщество, пересобранное из 20-летней базы, работает на 34 пакетах. ') }}<a :href="withBase(`${prefix}/cases/cska-in`)">{{ t('How it was moved without losing data', 'Как его перенесли без потери данных') }}</a>. <a href="https://github.com/rasuvaeff/ecosystem-sandbox">ecosystem-sandbox</a>{{ t(' puts 56 of them through one checkout. How the work is produced: ', ' прогоняет 56 из них через одно оформление заказа. Как устроена работа: ') }}<a :href="withBase(`${prefix}/workflow`)">{{ t('workflow', 'процесс') }}</a>.</p>
   </div>

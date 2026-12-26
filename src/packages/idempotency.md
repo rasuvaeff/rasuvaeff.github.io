@@ -41,6 +41,10 @@ Retried or double-submitted requests run the handler twice. Without caller scopi
 - A thrown failure is cached only when a renderer is set and its class is declared as `Domain`. A lost connection stays retryable.
 - `Set-Cookie`, `Date` and hop-by-hop headers are never captured.
 
+## DEMO
+
+[Press “Pay” twice](/demo/double-pay): the same two clicks with and without the package, on real PHP in your browser.
+
 ## EXAMPLES
 
 Declares which failures are a final answer, so a declined payment is replayed and not charged again.
