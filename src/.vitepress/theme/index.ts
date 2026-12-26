@@ -20,6 +20,7 @@ import NotFound from './NotFound.vue'
 import PackageCatalog from './PackageCatalog.vue'
 import PostFooter from './PostFooter.vue'
 import PostMeta from './PostMeta.vue'
+import OutboxDemo from './OutboxDemo.vue'
 import RunExamples from './RunExamples.vue'
 import SkillList from './SkillList.vue'
 import './custom.css'
@@ -39,6 +40,7 @@ export default {
         app.component('man', ManPage)
         app.component('ManInstall', ManInstall)
         app.component('PackageCatalog', PackageCatalog)
+        app.component('OutboxDemo', OutboxDemo)
         app.component('RunExamples', RunExamples)
         app.component('SkillList', SkillList)
 

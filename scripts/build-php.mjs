@@ -1,6 +1,7 @@
 // Builds everything the runnable examples need into src/public/php/:
 //   runner.js + assets/   PHP 8.4 compiled to WebAssembly (php-runner/, other PHP versions removed)
 //   <package>.zip         vendor/ installed from Packagist at the package's latest tag, plus its examples/ at that tag
+//   outbox-demo.zip       the crash demo: scripts/php/outbox-demo/ over outbox-pdo
 //   sources.json          the example scripts as text, shown next to the Run buttons, and the output of the recorded ones
 // "recorded" in runnable.json: the example is run here, at build time, and the page shows what it printed.
 // For code the WebAssembly build cannot run: it has no Fibers, and mcp/sdk is built on them.
@@ -25,7 +26,8 @@ const EXTRA = {
     schema: { 'yiisoft/validator': '^2.6.2' },
 }
 const only = process.argv.slice(2)
-for (const slug of only) if (!runnable[slug]) throw new Error(`${slug} is not in runnable.json`)
+const DEMO = 'outbox-demo'
+for (const slug of only) if (slug !== DEMO && !runnable[slug]) throw new Error(`${slug} is not in runnable.json`)
 
 const hasComposer = (() => {
     try {
@@ -143,9 +145,36 @@ async function bundle(slug) {
     rmSync(dir, { recursive: true, force: true })
     console.log(`${slug} ${tag}: ${examples.length} examples, ${Object.keys(files).length} files`)
 }
-const queue = Object.keys(runnable).filter((slug) => only.length === 0 || only.includes(slug))
+// 3. The crash demo (theme/OutboxDemo.vue): its own scripts over outbox-pdo. The page states the outcome before anyone
+// presses the button, so the build runs the same scripts and refuses a different one.
+async function bundleDemo() {
+    const tag = packages.find((p) => p.slug === 'outbox-pdo').releases[0].tag
+    const dir = mkdtempSync(join(tmpdir(), `php-${DEMO}-`))
+    writeFileSync(join(dir, 'composer.json'), JSON.stringify({ require: { 'rasuvaeff/outbox-pdo': tag.replace(/^v/, '') }, config: { platform: { php: '8.4' } } }))
+    await composer(dir, ['install', '--no-dev', '--no-interaction', '--no-progress', '--classmap-authoritative', '--ignore-platform-req=ext-*'])
+    cpSync(join(root, 'scripts', 'php', DEMO), dir, { recursive: true })
+    const steps = ['without-order', 'without-restart', 'with-order', 'with-restart'].map((s) => `php ${s}.php >&2`).join(' && ') + ' && php state.php'
+    const { stdout } = hasPhp
+        ? await exec('sh', ['-c', steps], { cwd: dir })
+        : await exec('docker', ['run', '--rm', '-v', `${dir}:/app:ro`, '-w', '/app', 'composer:2', 'sh', '-c', steps])
+    if (stdout.trim() !== '{"without":{"orders":1,"letters":0},"with":{"orders":1,"letters":1}}') throw new Error(`${DEMO}: unexpected outcome ${stdout}`)
+    sources[DEMO] = { __tag: tag }
+    const files = {}
+    for (const f of walk(dir)) {
+        const rel = relative(dir, f)
+        if (rel.startsWith('vendor/') || !rel.includes('/')) files[rel] = new Uint8Array(readFileSync(f))
+        if (!rel.includes('/') && rel.endsWith('.php')) sources[DEMO][rel] = readFileSync(f, 'utf8')
+    }
+    writeFileSync(join(out, `${DEMO}.zip`), zipSync(files, { level: 9 }))
+    rmSync(dir, { recursive: true, force: true })
+    console.log(`${DEMO} (outbox-pdo ${tag}): outcome as promised`)
+}
+const queue = [...Object.keys(runnable), DEMO].filter((slug) => only.length === 0 || only.includes(slug))
 await Promise.all(Array.from({ length: 4 }, async () => {
-    while (queue.length) await bundle(queue.shift())
+    while (queue.length) {
+        const next = queue.shift()
+        await (next === DEMO ? bundleDemo() : bundle(next))
+    }
 }))
 writeFileSync(join(out, 'sources.json'), JSON.stringify(sources))
 const size = walk(out).reduce((sum, f) => sum + statSync(f).size, 0)

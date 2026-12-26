@@ -47,6 +47,10 @@ Writing to the database and publishing a message are two steps, and a crash betw
 - Two storage interfaces: `StorageInterface` is what a worker needs, `ManageableStorageInterface` adds stats, requeue, stale claims and purges.
 - `types` scopes a processor to the messages it owns. An empty list claims nothing.
 
+## DEMO
+
+[Place an order and crash the server](/demo/outbox): the same crash with and without the outbox, on real PHP in your browser.
+
 ## EXAMPLES
 
 The message is recorded in the same transaction as the business write, so both commit or neither does.
