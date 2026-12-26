@@ -2,6 +2,7 @@
 import { Content, useData, withBase } from 'vitepress'
 import { computed, onMounted, onUnmounted } from 'vue'
 import packages from '../data/packages.json'
+import problems from '../data/problems.json'
 import { useLocale } from './i18n'
 
 interface Pkg { slug: string; version: string; minMsi: number | null; dependents: number; requires: string[]; releases: { tag: string; date: string }[] }
@@ -16,6 +17,7 @@ const all = packages as Pkg[]
 const known = new Set(all.map((p) => p.slug))
 const requires = computed(() => (pkg.value?.requires ?? []).filter((s) => known.has(s)))
 const requiredBy = computed(() => all.filter((p) => p.requires.includes(slug.value)).map((p) => p.slug).sort())
+const problem = computed(() => (problems as Record<string, { for: string; en: string; ru: string }>)[slug.value])
 const releases = computed(() => pkg.value?.releases ?? [])
 const firstRelease = computed(() => releases.value[releases.value.length - 1])
 
@@ -23,7 +25,7 @@ let onKey: ((e: KeyboardEvent) => void) | null = null
 let bar: HTMLFormElement | null = null
 
 onMounted(() => {
-    const page = document.querySelector<HTMLElement>('.man-body')
+    const page = document.querySelector<HTMLElement>('.man-body:not(.man-problem)')
     if (!page) return
 
     bar = document.createElement('form')
@@ -124,6 +126,10 @@ onUnmounted(() => {
 <template>
   <div class="man">
     <div class="hdr"><span><b>{{ name }}</b></span><span>{{ ru ? 'Руководство по PHP-библиотекам rasuvaeff' : 'rasuvaeff PHP Library Manual' }}</span><span><b>{{ name }}</b></span></div>
+    <div v-if="problem" class="vp-doc man-body man-problem">
+      <h2>{{ ru ? 'ПРОБЛЕМА' : 'PROBLEM' }}</h2>
+      <p>{{ ru ? problem.ru : problem.en }}</p>
+    </div>
     <div class="vp-doc man-body"><Content /></div>
     <div class="vp-doc man-body man-extra">
       <template v-if="requires.length || requiredBy.length">
