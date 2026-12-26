@@ -1,7 +1,7 @@
 // Builds everything the runnable examples need into src/public/php/:
 //   runner.js + assets/   PHP 8.4 compiled to WebAssembly (php-runner/, other PHP versions removed)
 //   <package>.zip         vendor/ installed from Packagist at the package's latest tag, plus its examples/ at that tag
-//   outbox-demo.zip       the crash demo: scripts/php/outbox-demo/ over outbox-pdo
+//   demo-<id>.zip         the demos of demos.json: scripts/php/demo-<id>/ over the package
 //   sources.json          the example scripts as text, shown next to the Run buttons, and the output of the recorded ones
 // "recorded" in runnable.json: the example is run here, at build time, and the page shows what it printed.
 // For code the WebAssembly build cannot run: it has no Fibers, and mcp/sdk is built on them.
@@ -26,8 +26,9 @@ const EXTRA = {
     schema: { 'yiisoft/validator': '^2.6.2' },
 }
 const only = process.argv.slice(2)
-const DEMO = 'outbox-demo'
-for (const slug of only) if (slug !== DEMO && !runnable[slug]) throw new Error(`${slug} is not in runnable.json`)
+const demos = JSON.parse(readFileSync(join(root, 'src', '.vitepress', 'data', 'demos.json'), 'utf8'))
+const demoId = (slug) => (slug.startsWith('demo-') ? slug.slice(5) : null)
+for (const slug of only) if (!runnable[slug] && !demos[demoId(slug)]) throw new Error(`${slug} is neither in runnable.json nor in demos.json`)
 
 const hasComposer = (() => {
     try {
@@ -145,35 +146,38 @@ async function bundle(slug) {
     rmSync(dir, { recursive: true, force: true })
     console.log(`${slug} ${tag}: ${examples.length} examples, ${Object.keys(files).length} files`)
 }
-// 3. The crash demo (theme/OutboxDemo.vue): its own scripts over outbox-pdo. The page states the outcome before anyone
-// presses the button, so the build runs the same scripts and refuses a different one.
-async function bundleDemo() {
-    const tag = packages.find((p) => p.slug === 'outbox-pdo').releases[0].tag
-    const dir = mkdtempSync(join(tmpdir(), `php-${DEMO}-`))
-    writeFileSync(join(dir, 'composer.json'), JSON.stringify({ require: { 'rasuvaeff/outbox-pdo': tag.replace(/^v/, '') }, config: { platform: { php: '8.4' } } }))
+// 3. The demos (theme/ProblemDemo.vue): two shops, the same trouble, with a package and without it. The page states the
+// outcome before anyone presses the button, so the build runs the same scripts and refuses a different one.
+async function bundleDemo(id) {
+    const demo = demos[id]
+    const slug = `demo-${id}`
+    const tag = packages.find((p) => p.slug === demo.package).releases[0].tag
+    const dir = mkdtempSync(join(tmpdir(), `php-${slug}-`))
+    writeFileSync(join(dir, 'composer.json'), JSON.stringify({ require: { [`rasuvaeff/${demo.package}`]: tag.replace(/^v/, ''), ...demo.extra }, config: { platform: { php: '8.4' } } }))
     await composer(dir, ['install', '--no-dev', '--no-interaction', '--no-progress', '--classmap-authoritative', '--ignore-platform-req=ext-*'])
-    cpSync(join(root, 'scripts', 'php', DEMO), dir, { recursive: true })
-    const steps = ['without-order', 'without-restart', 'with-order', 'with-restart'].map((s) => `php ${s}.php >&2`).join(' && ') + ' && php state.php'
+    cpSync(join(root, 'scripts', 'php', slug), dir, { recursive: true })
+    const scripts = ['setup', ...['without', 'with'].flatMap((shop) => demo.steps.map((step) => `${shop}-${step}`))]
+    const steps = scripts.map((script) => `php ${script}.php >&2`).join(' && ') + ' && php state.php'
     const { stdout } = hasPhp
         ? await exec('sh', ['-c', steps], { cwd: dir })
         : await exec('docker', ['run', '--rm', '-v', `${dir}:/app:ro`, '-w', '/app', 'composer:2', 'sh', '-c', steps])
-    if (stdout.trim() !== '{"without":{"orders":1,"letters":0},"with":{"orders":1,"letters":1}}') throw new Error(`${DEMO}: unexpected outcome ${stdout}`)
-    sources[DEMO] = { __tag: tag }
+    if (stdout.trim() !== JSON.stringify(demo.outcome)) throw new Error(`${slug}: demos.json promises ${JSON.stringify(demo.outcome)}, PHP says ${stdout}`)
+    sources[slug] = { __tag: tag }
     const files = {}
     for (const f of walk(dir)) {
         const rel = relative(dir, f)
         if (rel.startsWith('vendor/') || !rel.includes('/')) files[rel] = new Uint8Array(readFileSync(f))
-        if (!rel.includes('/') && rel.endsWith('.php')) sources[DEMO][rel] = readFileSync(f, 'utf8')
+        if (!rel.includes('/') && rel.endsWith('.php')) sources[slug][rel] = readFileSync(f, 'utf8')
     }
-    writeFileSync(join(out, `${DEMO}.zip`), zipSync(files, { level: 9 }))
+    writeFileSync(join(out, `${slug}.zip`), zipSync(files, { level: 9 }))
     rmSync(dir, { recursive: true, force: true })
-    console.log(`${DEMO} (outbox-pdo ${tag}): outcome as promised`)
+    console.log(`${slug} (${demo.package} ${tag}): outcome as promised`)
 }
-const queue = [...Object.keys(runnable), DEMO].filter((slug) => only.length === 0 || only.includes(slug))
+const queue = [...Object.keys(runnable), ...Object.keys(demos).map((id) => `demo-${id}`)].filter((slug) => only.length === 0 || only.includes(slug))
 await Promise.all(Array.from({ length: 4 }, async () => {
     while (queue.length) {
         const next = queue.shift()
-        await (next === DEMO ? bundleDemo() : bundle(next))
+        await (runnable[next] ? bundle(next) : bundleDemo(demoId(next)))
     }
 }))
 writeFileSync(join(out, 'sources.json'), JSON.stringify(sources))

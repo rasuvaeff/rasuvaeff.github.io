@@ -7,7 +7,7 @@ use Rasuvaeff\OutboxPdo\PdoOutboxStorage;
 
 require __DIR__ . '/bootstrap.php';
 
-$pdo = database('with', fresh: true);
+$pdo = database('with');
 $outbox = new Outbox(new PdoOutboxStorage(pdo: $pdo, requireTransaction: true), new SystemClock());
 
 $pdo->beginTransaction();

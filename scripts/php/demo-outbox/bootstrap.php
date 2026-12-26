@@ -7,27 +7,17 @@ declare(strict_types=1);
 use Psr\Clock\ClockInterface;
 use Rasuvaeff\Outbox\OutboxMessage;
 use Rasuvaeff\Outbox\PublisherInterface;
-use Rasuvaeff\OutboxPdo\OutboxSchema;
 
 require __DIR__ . '/vendor/autoload.php';
 
-function database(string $shop, bool $fresh = false): PDO
+function databaseFile(string $shop): string
 {
-    $file = sys_get_temp_dir() . "/outbox-demo-{$shop}.sqlite";
-    if ($fresh && is_file($file)) {
-        unlink($file);
-    }
+    return sys_get_temp_dir() . "/demo-outbox-{$shop}.sqlite";
+}
 
-    $pdo = new PDO("sqlite:{$file}");
-    if ($fresh) {
-        $pdo->exec('CREATE TABLE orders (id INTEGER PRIMARY KEY, total INTEGER NOT NULL)');
-        $pdo->exec('CREATE TABLE letters (order_id INTEGER NOT NULL)');
-        if ($shop === 'with') {
-            OutboxSchema::create($pdo);
-        }
-    }
-
-    return $pdo;
+function database(string $shop): PDO
+{
+    return new PDO('sqlite:' . databaseFile($shop));
 }
 
 final readonly class Mailer implements PublisherInterface

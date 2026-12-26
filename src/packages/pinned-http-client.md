@@ -43,6 +43,10 @@ DNS can answer a public address to the check and `127.0.0.1` or `169.254.169.254
 - Ignores `HTTP_PROXY` / `HTTPS_PROXY` from the environment; a proxy is opt-in via `proxy:`.
 - Typed failures: `RequestRefused`, `ResolutionFailed`, `ResponseTooLarge`, `TransferFailed`, `TooManyRedirects`.
 
+## DEMO
+
+[Send two malicious links](/demo/foreign-link): the usual link check and this client side by side, on real PHP in your browser.
+
 ## EXAMPLES
 
 The default policy allows only public addresses; private, loopback and link-local ones are refused, and an IPv4-mapped address is judged as the IPv4 it carries.

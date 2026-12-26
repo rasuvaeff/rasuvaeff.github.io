@@ -8,7 +8,7 @@ outline: false
 
 The customer has paid. The shop saved the order and was about to send a letter, but the server went down. What does the customer get?
 
-<OutboxDemo />
+<ProblemDemo id="outbox" />
 
 ## What it means for a business
 

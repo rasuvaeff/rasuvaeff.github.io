@@ -1383,7 +1383,7 @@ mark.hit.cur {
     color: var(--soft);
 }
 
-/* ——— the outbox crash demo ——— */
+/* ——— the demos ——— */
 .crash {
     margin: 20px 0 28px;
 }
@@ -1409,7 +1409,7 @@ mark.hit.cur {
     margin: 14px 0;
     min-height: 1.7em;
 }
-.crash.crashed .crash-status,
+.crash.between .crash-status,
 .crash .bad {
     color: var(--loss);
 }
