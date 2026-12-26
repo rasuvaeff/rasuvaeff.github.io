@@ -77,12 +77,19 @@ async function record(dir, file) {
     return stdout
 }
 async function text(url) {
-    for (let attempt = 0; attempt < 3; attempt++) {
-        const res = await fetch(url)
-        if (res.ok) return res.text()
-        if (res.status === 404) throw new Error(`404 ${url}`)
+    let problem = ''
+    for (const pause of [0, 2, 5, 15]) {
+        await new Promise((resolve) => setTimeout(resolve, pause * 1000))
+        try {
+            const res = await fetch(url, { signal: AbortSignal.timeout(15_000) })
+            if (res.ok) return await res.text()
+            problem = `HTTP ${res.status}`
+        } catch (e) {
+            problem = String(e.cause ?? e)
+        }
+        if (problem === 'HTTP 404') break
     }
-    throw new Error(`could not fetch ${url}`)
+    throw new Error(`could not fetch ${url}: ${problem}`)
 }
 const walk = (dir) => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)]))
 
