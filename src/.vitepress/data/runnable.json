@@ -1,14 +1,25 @@
 {
     "property-testing-core": [
         { "file": "basic.php", "en": "a generator, a property that holds, one that fails and is shrunk to a minimal counterexample", "ru": "генератор, свойство, которое выполняется, и упавшее, сжатое до минимального контрпримера" },
+        { "file": "case-studies/regex-anchor.php", "en": "a real bug: an identifier check that lets a trailing newline through, found and reduced to the shortest string", "ru": "настоящий баг: проверка идентификатора пропускает перевод строки в конце; найден и сжат до самой короткой строки" },
+        { "file": "case-studies/backoff-cap.php", "en": "a real bug: a retry delay that goes past its own limit once jitter is added", "ru": "настоящий баг: задержка повтора превышает собственный предел после добавления jitter" },
+        { "file": "case-studies/hash-bucketing.php", "en": "a real bug: raising a rollout percentage takes the feature away from people who already had it", "ru": "настоящий баг: процент раскатки вырос, а часть людей потеряла уже включённую функцию" },
+        { "file": "case-studies/faker-vs-property.php", "en": "the same UTF-8 bug found with realistic data and with shrinkable data: only one gives a short example", "ru": "один и тот же баг с UTF-8 на правдоподобных и на сжимаемых данных: короткий пример даёт только второй способ" },
         { "file": "generators.php", "en": "sampling, boundary-biased numbers, dependent values with flatMap", "ru": "выборка, числа со смещением к границам, зависимые значения через flatMap" },
         { "file": "rule_machine.php", "en": "a rule-based state machine checks a stack against a model", "ru": "конечный автомат из правил сверяет стек с моделью" },
-        { "file": "targeted_search.php", "en": "targeted search reaches a corner that random runs miss", "ru": "направленный поиск доходит до угла, который случайные прогоны пропускают" }
+        { "file": "targeted_search.php", "en": "targeted search reaches a corner that random runs miss", "ru": "направленный поиск доходит до угла, который случайные прогоны пропускают" },
+        { "file": "for_class.php", "en": "a generator built from a class constructor, with one parameter narrowed", "ru": "генератор из конструктора класса, один параметр сужен вручную" },
+        { "file": "swarm.php", "en": "swarm testing: leaving some operations out of a case reaches states a uniform mix misses", "ru": "swarm-тестирование: случаи без части операций доходят до состояний, которые ровная смесь пропускает" }
     ],
     "understudy": [
         { "file": "basic-usage.php", "en": "stubbing, verifying and reading the call log, the whole loop without a test runner", "ru": "стабы, проверка вызовов и журнал вызовов — весь цикл без тестового раннера" },
         { "file": "structured-failures.php", "en": "a verification failure read as data, the way a reporter reads it", "ru": "ошибка проверки, прочитанная как данные, так, как её читает репортёр" },
-        { "file": "where-guard.php", "en": "a constraint over several arguments together with where()", "ru": "ограничение сразу на несколько аргументов через where()" }
+        { "file": "where-guard.php", "en": "a constraint over several arguments together with where()", "ru": "ограничение сразу на несколько аргументов через where()" },
+        { "file": "modes.php", "en": "loose, strict and forwarding doubles, including a partial double over a real object", "ru": "нестрогие, строгие и проксирующие дублёры, включая частичный дублёр поверх настоящего объекта" },
+        { "file": "wiring.php", "en": "doubles for every constructor dependency in one call", "ru": "дублёры для всех зависимостей конструктора одним вызовом" },
+        { "file": "protocol.php", "en": "the order of calls, also across two doubles, and nothing else happening", "ru": "порядок вызовов, в том числе между двумя дублёрами, и проверка, что больше ничего не вызывали" },
+        { "file": "defaults-registry.php", "en": "what a call nobody configured answers", "ru": "что отвечает вызов, который никто не настраивал" },
+        { "file": "property-hooks.php", "en": "a double of an interface that declares properties, PHP 8.4", "ru": "дублёр интерфейса со свойствами, PHP 8.4" }
     ],
     "context": [
         { "file": "basic.php", "en": "a deadline and a request-scoped value", "ru": "дедлайн и значение в рамках запроса" },
@@ -17,7 +28,8 @@
     "schema": [
         { "file": "event-roundtrip.php", "en": "one schema is the parser, the serializer and the generator of an event", "ru": "одна схема — это парсер, сериализатор и генератор события" },
         { "file": "queue-payload.php", "en": "validating a queue payload with enums and dates", "ru": "проверка сообщения из очереди с enum и датами" },
-        { "file": "external-api.php", "en": "reading a third-party answer: keep what you need, drop the rest", "ru": "чтение ответа стороннего API: берём нужное, остальное отбрасываем" }
+        { "file": "external-api.php", "en": "reading a third-party answer: keep what you need, drop the rest", "ru": "чтение ответа стороннего API: берём нужное, остальное отбрасываем" },
+        { "file": "yii-validator.php", "en": "a schema as a yiisoft/validator rule, with the path of the wrong field", "ru": "схема как правило yiisoft/validator, с путём до неверного поля" }
     ],
     "resilience": [
         { "file": "01-full-pipeline.php", "en": "bulkhead, retry and circuit breaker on in-memory backends", "ru": "bulkhead, retry и circuit breaker на хранилищах в памяти" },
@@ -35,5 +47,16 @@
         { "file": "encode.php", "en": "One table as compact JSON, TOON, CSV and Markdown, what AutoEncoder picks, and a refused CSV cell", "ru": "Одна таблица в compact JSON, TOON, CSV и Markdown, выбор AutoEncoder и отклонённая CSV-ячейка" },
         { "file": "decode.php", "en": "TOON read back with {} and [] kept apart, a truncated table caught in strict mode, validate()", "ru": "TOON читается обратно, {} и [] различаются; обрезанная таблица ловится в строгом режиме, validate()" },
         { "file": "prompt.php", "en": "A complete prompt: fixed task, format hint, fenced block from AutoEncoder", "ru": "Полный промпт: постоянная задача, пояснение формата, блок от AutoEncoder" }
+    ],
+    "property-testing-openapi": [
+        { "file": "negative-request.php", "en": "eight kinds of broken request built from the document, each one rejected before it is sent", "ru": "восемь видов испорченных запросов, построенных по документу: каждый отклонён до отправки" },
+        { "file": "suite-check.php", "en": "a whole handler checked against its document: valid requests answered, broken ones refused without a 5xx", "ru": "обработчик целиком сверяется с документом: на верные запросы отвечает, испорченные отклоняет без 5xx" },
+        { "file": "valid-request.php", "en": "one valid request generated, turned into PSR-7 and validated", "ru": "один верный запрос: сгенерирован, превращён в PSR-7 и проверен" },
+        { "file": "response-cases.php", "en": "a valid and a broken provider response, for testing an API client without live traffic", "ru": "верный и испорченный ответ провайдера, чтобы тестировать API-клиент без живых запросов" },
+        { "file": "document-examples.php", "en": "the examples written in the document run first and find a bug by name", "ru": "примеры из самого документа запускаются первыми и находят баг по имени" },
+        { "file": "coverage-report.php", "en": "which operations were tested and which one never ran", "ru": "какие операции проверены, а какая не запускалась ни разу" }
+    ],
+    "mcp-openapi": [
+        { "file": "openapi-bridge.php", "recorded": true, "en": "two operations of an API become tools for an AI agent, with a dry run that sends nothing", "ru": "две операции API становятся инструментами AI-агента; пробный вызов ничего не отправляет" }
     ]
 }
