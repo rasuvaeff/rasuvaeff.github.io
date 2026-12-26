@@ -632,6 +632,120 @@
     "dependents": 0
   },
   {
+    "slug": "idempotency",
+    "name": "rasuvaeff/idempotency",
+    "description": "Idempotency keys for PSR-15 applications: framework-agnostic middleware with claiming, replay, key scopes and failure classification",
+    "version": "1.0.0",
+    "minMsi": 98,
+    "skill": true,
+    "dev": false,
+    "category": "Delivery",
+    "frozen": false,
+    "replacement": null,
+    "requires": [],
+    "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.1.0",
+        "date": "2026-12-24"
+      }
+    ],
+    "family": "idempotency",
+    "dependents": 6
+  },
+  {
+    "slug": "idempotency-pdo",
+    "name": "rasuvaeff/idempotency-pdo",
+    "description": "PDO storage for rasuvaeff/idempotency: SQLite, MySQL, MariaDB and PostgreSQL without a database abstraction layer",
+    "version": "0.2.0",
+    "minMsi": 97,
+    "skill": true,
+    "dev": false,
+    "category": "Delivery",
+    "frozen": false,
+    "replacement": null,
+    "requires": [
+      "idempotency"
+    ],
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.1.1",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.1.0",
+        "date": "2026-12-25"
+      }
+    ],
+    "family": "idempotency",
+    "dependents": 0
+  },
+  {
+    "slug": "idempotency-redis",
+    "name": "rasuvaeff/idempotency-redis",
+    "description": "Redis storage for rasuvaeff/idempotency: atomic claims and fenced writes in Lua, over ext-redis or predis",
+    "version": "0.2.0",
+    "minMsi": 98,
+    "skill": true,
+    "dev": false,
+    "category": "Delivery",
+    "frozen": false,
+    "replacement": null,
+    "requires": [
+      "idempotency"
+    ],
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.1.0",
+        "date": "2026-12-24"
+      }
+    ],
+    "family": "idempotency",
+    "dependents": 1
+  },
+  {
+    "slug": "idempotency-testing",
+    "name": "rasuvaeff/idempotency-testing",
+    "description": "Framework-agnostic contract checks for rasuvaeff/idempotency storages",
+    "version": "0.3.0",
+    "minMsi": 98,
+    "skill": true,
+    "dev": true,
+    "category": "Delivery",
+    "frozen": false,
+    "replacement": null,
+    "requires": [
+      "idempotency"
+    ],
+    "releases": [
+      {
+        "tag": "v0.3.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.2.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.1.0",
+        "date": "2026-12-25"
+      }
+    ],
+    "family": "idempotency",
+    "dependents": 0
+  },
+  {
     "slug": "json-ld",
     "name": "rasuvaeff/json-ld",
     "description": "JSON-LD 1.1 processor for PHP: expand, flatten, node API, RDF and N-Quads",
@@ -1042,6 +1156,125 @@
     ],
     "family": "openapi-contract",
     "dependents": 2
+  },
+  {
+    "slug": "outbox",
+    "name": "rasuvaeff/outbox",
+    "description": "Transactional outbox pattern: framework-agnostic core with claiming, retries and a batch processor",
+    "version": "1.0.0",
+    "minMsi": 99,
+    "skill": true,
+    "dev": false,
+    "category": "Delivery",
+    "frozen": false,
+    "replacement": null,
+    "requires": [],
+    "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.1.0",
+        "date": "2026-12-24"
+      }
+    ],
+    "family": "outbox",
+    "dependents": 6
+  },
+  {
+    "slug": "outbox-pdo",
+    "name": "rasuvaeff/outbox-pdo",
+    "description": "PDO storage for rasuvaeff/outbox: SQLite, MySQL, MariaDB and PostgreSQL without a database abstraction layer",
+    "version": "0.2.0",
+    "minMsi": 97,
+    "skill": true,
+    "dev": false,
+    "category": "Delivery",
+    "frozen": false,
+    "replacement": null,
+    "requires": [
+      "outbox"
+    ],
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.1.1",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.1.0",
+        "date": "2026-12-25"
+      }
+    ],
+    "family": "outbox",
+    "dependents": 0
+  },
+  {
+    "slug": "outbox-testing",
+    "name": "rasuvaeff/outbox-testing",
+    "description": "Framework-agnostic contract checks for rasuvaeff/outbox storages",
+    "version": "0.3.0",
+    "minMsi": 98,
+    "skill": true,
+    "dev": true,
+    "category": "Delivery",
+    "frozen": false,
+    "replacement": null,
+    "requires": [
+      "outbox"
+    ],
+    "releases": [
+      {
+        "tag": "v0.3.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.2.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.1.0",
+        "date": "2026-12-24"
+      }
+    ],
+    "family": "outbox",
+    "dependents": 0
+  },
+  {
+    "slug": "outbox-webhooks-bridge",
+    "name": "rasuvaeff/outbox-webhooks-bridge",
+    "description": "Bridge between rasuvaeff/outbox and rasuvaeff/webhooks for durable at-least-once webhook delivery",
+    "version": "0.3.0",
+    "minMsi": 95,
+    "skill": true,
+    "dev": false,
+    "category": "Delivery",
+    "frozen": false,
+    "replacement": null,
+    "requires": [
+      "outbox",
+      "webhooks"
+    ],
+    "releases": [
+      {
+        "tag": "v0.3.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.2.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.1.0",
+        "date": "2026-12-24"
+      }
+    ],
+    "family": "outbox",
+    "dependents": 0
   },
   {
     "slug": "payments",
@@ -2451,7 +2684,7 @@
     "slug": "understudy",
     "name": "rasuvaeff/understudy",
     "description": "Test double library for PHP with a call-closure API",
-    "version": "1.2.3",
+    "version": "1.2.4",
     "minMsi": 92,
     "skill": true,
     "dev": true,
@@ -2460,6 +2693,10 @@
     "replacement": null,
     "requires": [],
     "releases": [
+      {
+        "tag": "v1.2.4",
+        "date": "2026-12-23"
+      },
       {
         "tag": "v1.2.3",
         "date": "2026-11-27"
@@ -2572,7 +2809,7 @@
     "slug": "understudy-phpstan",
     "name": "rasuvaeff/understudy-phpstan",
     "description": "PHPStan extension for the understudy test double library: matcher-aware specification closures and misuse rules",
-    "version": "1.2.1",
+    "version": "1.2.2",
     "minMsi": 97,
     "skill": false,
     "dev": true,
@@ -2583,6 +2820,10 @@
       "understudy"
     ],
     "releases": [
+      {
+        "tag": "v1.2.2",
+        "date": "2026-12-23"
+      },
       {
         "tag": "v1.2.1",
         "date": "2026-11-22"
@@ -2969,6 +3210,89 @@
     "dependents": 0
   },
   {
+    "slug": "webhooks",
+    "name": "rasuvaeff/webhooks",
+    "description": "HMAC-signed webhook infrastructure — outbound signing, inbound verification, replay protection, retry policy",
+    "version": "1.0.0",
+    "minMsi": 98,
+    "skill": true,
+    "dev": false,
+    "category": "Delivery",
+    "frozen": false,
+    "replacement": null,
+    "requires": [],
+    "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.1.1",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.1.0",
+        "date": "2026-12-24"
+      }
+    ],
+    "family": "webhooks",
+    "dependents": 4
+  },
+  {
+    "slug": "webhooks-pdo",
+    "name": "rasuvaeff/webhooks-pdo",
+    "description": "PDO storages for rasuvaeff/webhooks: deliveries and nonces on SQLite, MySQL, MariaDB and PostgreSQL without a database abstraction layer",
+    "version": "0.2.0",
+    "minMsi": 97,
+    "skill": true,
+    "dev": false,
+    "category": "Delivery",
+    "frozen": false,
+    "replacement": null,
+    "requires": [
+      "webhooks"
+    ],
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.1.0",
+        "date": "2026-12-25"
+      }
+    ],
+    "family": "webhooks",
+    "dependents": 0
+  },
+  {
+    "slug": "webhooks-testing",
+    "name": "rasuvaeff/webhooks-testing",
+    "description": "Framework-agnostic contract checks for rasuvaeff/webhooks storages",
+    "version": "0.2.0",
+    "minMsi": 98,
+    "skill": true,
+    "dev": true,
+    "category": "Delivery",
+    "frozen": false,
+    "replacement": null,
+    "requires": [
+      "webhooks"
+    ],
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v0.1.0",
+        "date": "2026-12-25"
+      }
+    ],
+    "family": "webhooks",
+    "dependents": 0
+  },
+  {
     "slug": "yii3-ab-testing",
     "name": "rasuvaeff/yii3-ab-testing",
     "description": "Deterministic A/B testing for Yii3 applications",
@@ -3180,7 +3504,7 @@
     "slug": "yii3-ab-testing-outbox",
     "name": "rasuvaeff/yii3-ab-testing-outbox",
     "description": "Outbox producer for Yii3 A/B testing exposure and conversion events",
-    "version": "3.0.2",
+    "version": "4.1.0",
     "minMsi": 100,
     "skill": true,
     "dev": false,
@@ -3188,10 +3512,18 @@
     "frozen": false,
     "replacement": null,
     "requires": [
-      "yii3-ab-testing",
-      "yii3-outbox"
+      "outbox",
+      "yii3-ab-testing"
     ],
     "releases": [
+      {
+        "tag": "v4.1.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v4.0.0",
+        "date": "2026-12-24"
+      },
       {
         "tag": "v3.0.2",
         "date": "2026-11-27"
@@ -4111,16 +4443,26 @@
   {
     "slug": "yii3-idempotency",
     "name": "rasuvaeff/yii3-idempotency",
-    "description": "Idempotency key middleware for Yii3 APIs",
-    "version": "2.3.3",
+    "description": "Yii3 config-plugin wiring for rasuvaeff/idempotency: DI definitions and params for the idempotency key middleware",
+    "version": "3.1.0",
     "minMsi": 98,
     "skill": true,
     "dev": false,
     "category": "Delivery",
     "frozen": false,
     "replacement": null,
-    "requires": [],
+    "requires": [
+      "idempotency"
+    ],
     "releases": [
+      {
+        "tag": "v3.1.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v3.0.0",
+        "date": "2026-12-24"
+      },
       {
         "tag": "v2.3.3",
         "date": "2026-12-04"
@@ -4170,14 +4512,14 @@
         "date": "2026-06-12"
       }
     ],
-    "family": "yii3-idempotency",
+    "family": "idempotency",
     "dependents": 2
   },
   {
     "slug": "yii3-idempotency-db",
     "name": "rasuvaeff/yii3-idempotency-db",
     "description": "Database-backed idempotency storage for Yii3 APIs",
-    "version": "3.1.3",
+    "version": "4.2.0",
     "minMsi": 97,
     "skill": false,
     "dev": false,
@@ -4185,9 +4527,26 @@
     "frozen": false,
     "replacement": null,
     "requires": [
+      "idempotency",
       "yii3-idempotency"
     ],
     "releases": [
+      {
+        "tag": "v4.2.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v4.1.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v4.0.0",
+        "date": "2026-12-24"
+      },
+      {
+        "tag": "v3.2.0",
+        "date": "2026-12-23"
+      },
       {
         "tag": "v3.1.3",
         "date": "2026-12-05"
@@ -4237,14 +4596,14 @@
         "date": "2026-06-12"
       }
     ],
-    "family": "yii3-idempotency",
+    "family": "idempotency",
     "dependents": 0
   },
   {
     "slug": "yii3-idempotency-redis",
     "name": "rasuvaeff/yii3-idempotency-redis",
-    "description": "Redis-backed idempotency storage for Yii3 APIs",
-    "version": "1.0.1",
+    "description": "Yii3 config-plugin wiring for rasuvaeff/idempotency-redis: binds the Redis idempotency storage from params",
+    "version": "2.1.0",
     "minMsi": 98,
     "skill": false,
     "dev": false,
@@ -4252,9 +4611,19 @@
     "frozen": false,
     "replacement": null,
     "requires": [
+      "idempotency",
+      "idempotency-redis",
       "yii3-idempotency"
     ],
     "releases": [
+      {
+        "tag": "v2.1.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v2.0.0",
+        "date": "2026-12-24"
+      },
       {
         "tag": "v1.0.1",
         "date": "2026-11-22"
@@ -4264,7 +4633,7 @@
         "date": "2026-10-26"
       }
     ],
-    "family": "yii3-idempotency",
+    "family": "idempotency",
     "dependents": 0
   },
   {
@@ -4745,8 +5114,8 @@
     "skill": true,
     "dev": false,
     "category": "Delivery",
-    "frozen": false,
-    "replacement": null,
+    "frozen": true,
+    "replacement": "outbox",
     "requires": [],
     "releases": [
       {
@@ -4806,14 +5175,14 @@
         "date": "2026-06-13"
       }
     ],
-    "family": "yii3-outbox",
-    "dependents": 4
+    "family": "outbox",
+    "dependents": 1
   },
   {
     "slug": "yii3-outbox-clickhouse",
     "name": "rasuvaeff/yii3-outbox-clickhouse",
     "description": "Batched ClickHouse exporter for the Yii3 outbox",
-    "version": "1.7.0",
+    "version": "2.1.0",
     "minMsi": 95,
     "skill": false,
     "dev": false,
@@ -4822,9 +5191,17 @@
     "replacement": null,
     "requires": [
       "clickhouse-toolkit",
-      "yii3-outbox"
+      "outbox"
     ],
     "releases": [
+      {
+        "tag": "v2.1.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v2.0.0",
+        "date": "2026-12-24"
+      },
       {
         "tag": "v1.7.0",
         "date": "2026-11-29"
@@ -4870,24 +5247,40 @@
         "date": "2026-06-13"
       }
     ],
-    "family": "yii3-outbox",
+    "family": "outbox",
     "dependents": 0
   },
   {
     "slug": "yii3-outbox-db",
     "name": "rasuvaeff/yii3-outbox-db",
     "description": "Database-backed outbox storage for Yii3",
-    "version": "2.6.1",
-    "minMsi": 93,
+    "version": "4.0.0",
+    "minMsi": 97,
     "skill": false,
     "dev": false,
     "category": "Delivery",
     "frozen": false,
     "replacement": null,
     "requires": [
-      "yii3-outbox"
+      "outbox"
     ],
     "releases": [
+      {
+        "tag": "v4.0.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v3.1.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v3.0.0",
+        "date": "2026-12-24"
+      },
+      {
+        "tag": "v2.7.0",
+        "date": "2026-12-23"
+      },
       {
         "tag": "v2.6.1",
         "date": "2026-10-14"
@@ -4945,7 +5338,7 @@
         "date": "2026-06-13"
       }
     ],
-    "family": "yii3-outbox",
+    "family": "outbox",
     "dependents": 0
   },
   {
@@ -4957,8 +5350,8 @@
     "skill": false,
     "dev": false,
     "category": "Delivery",
-    "frozen": false,
-    "replacement": null,
+    "frozen": true,
+    "replacement": "outbox-webhooks-bridge",
     "requires": [
       "yii3-outbox",
       "yii3-webhooks"
@@ -5009,7 +5402,7 @@
         "date": "2026-06-19"
       }
     ],
-    "family": "yii3-outbox",
+    "family": "outbox",
     "dependents": 0
   },
   {
@@ -5176,7 +5569,7 @@
     "slug": "yii3-settings-db",
     "name": "rasuvaeff/yii3-settings-db",
     "description": "Database-backed writable settings provider for Yii3 applications",
-    "version": "2.2.0",
+    "version": "2.3.0",
     "minMsi": 92,
     "skill": false,
     "dev": false,
@@ -5187,6 +5580,10 @@
       "yii3-settings"
     ],
     "releases": [
+      {
+        "tag": "v2.3.0",
+        "date": "2026-12-23"
+      },
       {
         "tag": "v2.2.0",
         "date": "2026-11-20"
@@ -5556,8 +5953,8 @@
     "skill": true,
     "dev": false,
     "category": "Delivery",
-    "frozen": false,
-    "replacement": null,
+    "frozen": true,
+    "replacement": "webhooks",
     "requires": [],
     "releases": [
       {
@@ -5601,14 +5998,14 @@
         "date": "2026-06-19"
       }
     ],
-    "family": "yii3-webhooks",
-    "dependents": 2
+    "family": "webhooks",
+    "dependents": 1
   },
   {
     "slug": "yii3-webhooks-db",
     "name": "rasuvaeff/yii3-webhooks-db",
     "description": "Database-backed delivery and nonce storage for rasuvaeff/yii3-webhooks",
-    "version": "4.0.0",
+    "version": "6.0.0",
     "minMsi": 100,
     "skill": false,
     "dev": false,
@@ -5616,9 +6013,21 @@
     "frozen": false,
     "replacement": null,
     "requires": [
-      "yii3-webhooks"
+      "webhooks"
     ],
     "releases": [
+      {
+        "tag": "v6.0.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v5.1.0",
+        "date": "2026-12-25"
+      },
+      {
+        "tag": "v5.0.0",
+        "date": "2026-12-24"
+      },
       {
         "tag": "v4.0.0",
         "date": "2026-12-03"
@@ -5648,7 +6057,7 @@
         "date": "2026-06-19"
       }
     ],
-    "family": "yii3-webhooks",
+    "family": "webhooks",
     "dependents": 0
   },
   {

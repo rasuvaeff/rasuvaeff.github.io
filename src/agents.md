@@ -26,17 +26,18 @@ The skills are written the way the monorepo's own rulebook is: for a reader that
 - **Canonical usage.** One construction that is known to be correct.
 - **A pointer to the full API.** The package's `llms.txt`, to read before guessing a method name.
 
-An excerpt from the skill of [yii3-idempotency](https://github.com/rasuvaeff/yii3-idempotency):
+An excerpt from the skill of [idempotency](https://github.com/rasuvaeff/idempotency):
 
 ```markdown
 ---
-name: rasuvaeff-yii3-idempotency
+name: rasuvaeff-idempotency
 description: >-
-  Prevent duplicate processing of POST/PUT/PATCH requests in Yii3 APIs with
-  rasuvaeff/yii3-idempotency — IdempotencyMiddleware, IdempotencyKey, ...
-  Use when writing, reviewing or debugging idempotency-key handling,
-  duplicate-request replay, caller/key scoping, domain-failure caching, or
-  409/422 conflict responses in a project that has this package installed.
+  Prevent duplicate processing of POST/PUT/PATCH requests in PSR-15 applications with
+  rasuvaeff/idempotency — IdempotencyMiddleware, IdempotencyKey, ...
+  Use when writing, reviewing or debugging
+  idempotency-key handling, duplicate-request replay, caller/key scoping,
+  domain-failure caching, or 409/422 conflict responses in a project that has
+  this package installed.
 ---
 
 ...
@@ -45,17 +46,19 @@ description: >-
 
 ...
 
-2. **Only 2xx responses are cached.** Any non-2xx handler response (3xx/4xx —
-   including retryable 409/423/429 — and any 5xx) releases the claim so the
+2. **Only 2xx responses are cached**, plus 3xx statuses opted into via
+   `cacheableRedirectStatuses` (e.g. `[303]` for Post/Redirect/Get; default `[]`).
+   Any other handler response (unlisted 3xx, 4xx — including retryable
+   409/423/429 — and any 5xx) releases the claim so the
    client can retry under the same key. Never "fix" a failing retry by caching
    an error response.
 
    ...
 
 3. **Conflict semantics are fixed contract.** Same key + different payload
-   fingerprint → 422; same key while the first request is still in flight
-   → 409; replay (same key + same fingerprint) → cached response, handler NOT
-   called. ...
+   fingerprint → 422; same key + same payload while the first request is still
+   in flight → 409 (with `Retry-After` when the storage can name the claim's
+   deadline); ...
 ```
 
 The same pattern in a package about concurrency, from [bulkhead](https://github.com/rasuvaeff/bulkhead):

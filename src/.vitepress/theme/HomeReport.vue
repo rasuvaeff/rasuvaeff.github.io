@@ -30,8 +30,9 @@ const groups = [
     ] },
     { title: ['Reliability under load', 'Надёжность под нагрузкой'], items: [
         ['context', 'One deadline and one cancellation signal through HTTP, DB, CLI and subprocesses.', 'Один дедлайн и один сигнал отмены через HTTP, БД, CLI и подпроцессы.'],
-        ['yii3-outbox', 'Transactional outbox for Yii3, with DB and ClickHouse backends.', 'Transactional outbox для Yii3 с бэкендами на БД и ClickHouse.'],
-        ['yii3-idempotency', 'Same key and body run the handler once. Keys are scoped per caller.', 'Тот же ключ и тело запускают обработчик один раз. Ключи привязаны к вызывающему.'],
+        ['outbox', 'Transactional outbox for any PHP application, with storages over plain PDO and Yii3 DB.', 'Transactional outbox для любого PHP-приложения, с хранилищами на обычном PDO и Yii3 DB.'],
+        ['webhooks', 'Signed webhooks for both sides, Standard Webhooks included. Secrets rotate without a gap.', 'Подписанные вебхуки для обеих сторон, включая Standard Webhooks. Секреты меняются без разрыва.'],
+        ['idempotency', 'Same key and body run the handler once. Keys are scoped per caller.', 'Тот же ключ и тело запускают обработчик один раз. Ключи привязаны к вызывающему.'],
     ] },
     { title: ['AI and security', 'AI и безопасность'], items: [
         ['mcp', 'Domain methods become MCP tools in any PSR application, with call budgets, visibility and OAuth.', 'Доменные методы становятся MCP-инструментами в любом PSR-приложении, с лимитом вызовов, видимостью и OAuth.'],
@@ -415,6 +416,6 @@ onUnmounted(() => {
     <p>{{ t('Every package ships an llms.txt API reference, and 40 ship an agent skill that the llm/skills Composer plugin syncs into .agents/skills/ on install.', 'В каждом пакете есть справочник llms.txt, а в 40 — навык для агента, который Composer-плагин llm/skills кладёт в .agents/skills/ при установке.') }} <a :href="withBase(`${prefix}/agents`)">{{ t('How it works', 'Как это устроено') }}</a>.</p>
 
     <h2>{{ t('Where they run', 'Где они работают') }}</h2>
-    <p><a href="https://cska.in">cska.in</a>{{ t(', a fan community rebuilt from a 20-year-old database, runs on 31 of the packages. ', ' — фанатское сообщество, пересобранное из 20-летней базы, работает на 31 пакете. ') }}<a href="https://github.com/rasuvaeff/ecosystem-sandbox">ecosystem-sandbox</a>{{ t(' puts 56 of them through one checkout. How the work is produced: ', ' прогоняет 56 из них через одно оформление заказа. Как устроена работа: ') }}<a :href="withBase(`${prefix}/workflow`)">{{ t('workflow', 'процесс') }}</a>.</p>
+    <p><a href="https://cska.in">cska.in</a>{{ t(', a fan community rebuilt from a 20-year-old database, runs on 34 of the packages. ', ' — фанатское сообщество, пересобранное из 20-летней базы, работает на 34 пакетах. ') }}<a href="https://github.com/rasuvaeff/ecosystem-sandbox">ecosystem-sandbox</a>{{ t(' puts 56 of them through one checkout. How the work is produced: ', ' прогоняет 56 из них через одно оформление заказа. Как устроена работа: ') }}<a :href="withBase(`${prefix}/workflow`)">{{ t('workflow', 'процесс') }}</a>.</p>
   </div>
 </template>

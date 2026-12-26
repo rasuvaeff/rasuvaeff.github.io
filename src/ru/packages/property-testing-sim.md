@@ -84,4 +84,4 @@ $leases->grant('job-1', 'w2', now: 310, ttl: 300);    // Lease воркера w1
 
 ## СМОТРИТЕ ТАКЖЕ
 
-[property-testing-core](/ru/packages/property-testing-core), [yii3-outbox](/ru/packages/yii3-outbox)
+[property-testing-core](/ru/packages/property-testing-core), [outbox](/ru/packages/outbox)
