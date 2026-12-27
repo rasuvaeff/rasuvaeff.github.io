@@ -119,13 +119,36 @@ new BreakerConfig(
 );
 ```
 
+Metrics come from the hooks of each layer; the pipeline has no observer of its own (part of `examples/03-metrics.php`).
+
+```php
+$pipeline = Pipeline::for('billing')
+    ->bulkhead(new SharedBulkhead(
+        name: 'billing',
+        maxConcurrent: 1,
+        store: new InMemoryBulkheadStore(),
+        lease: Duration::seconds(5),
+        maxWait: Duration::zero(),
+        onAccepted: static fn(string $name, Duration $waited) => $metrics->increment('bulkhead.accepted'),
+        onRejected: static fn(string $name, Duration $waited) => $metrics->increment('bulkhead.rejected'),
+    ))
+    ->retry(
+        Retry::new()
+            ->maxAttempts(maxAttempts: 2)
+            ->withImmediate()
+            ->onRetry(static fn(AttemptRecord $attempt) => $metrics->increment('retry.repeated'))
+            ->onExhausted(static fn(RetryExhausted $exhausted) => $metrics->increment('retry.exhausted')),
+    )
+    ->build();
+```
+
 ## RUNNABLE EXAMPLES
 
 <RunExamples pkg="resilience" />
 
 ## SEE ALSO
 
-`retry`, `circuit-breaker`, `bulkhead`, `duration`, and `context` for the request budget.
+`retry`, `circuit-breaker`, `bulkhead`, `duration`, and [context](/packages/context) for the request budget. [concurrency-limits](/packages/concurrency-limits) is a bulkhead with a limit that adapts; it fits the same slot.
 
 ## BUGS
 
