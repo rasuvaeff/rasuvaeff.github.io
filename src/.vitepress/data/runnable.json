@@ -33,11 +33,13 @@
     ],
     "resilience": [
         { "file": "01-full-pipeline.php", "en": "bulkhead, retry and circuit breaker on in-memory backends", "ru": "bulkhead, retry и circuit breaker на хранилищах в памяти" },
-        { "file": "02-fallback-on-open-circuit.php", "en": "an open circuit stops the retries at once and the fallback answers", "ru": "открытый circuit сразу останавливает ретраи, отвечает fallback" }
+        { "file": "02-fallback-on-open-circuit.php", "en": "an open circuit stops the retries at once and the fallback answers", "ru": "открытый circuit сразу останавливает ретраи, отвечает fallback" },
+        { "file": "03-metrics.php", "en": "counters collected from the hooks of every layer", "ru": "счётчики из хуков каждого слоя" }
     ],
     "concurrency-limits": [
         { "file": "basic.php", "en": "AIMD on a simulated clock: grows while healthy, shrinks past the timeout, grows back", "ru": "AIMD на симулированных часах: рост без перегрузки, снижение после таймаута, восстановление" },
-        { "file": "overload.php", "en": "AIMD, Vegas and Gradient2 through a capacity drop and recovery", "ru": "AIMD, Vegas и Gradient2 при падении ёмкости и восстановлении" }
+        { "file": "overload.php", "en": "AIMD, Vegas and Gradient2 through a capacity drop and recovery", "ru": "AIMD, Vegas и Gradient2 при падении ёмкости и восстановлении" },
+        { "file": "priorities.php", "en": "a 60% share is rejected first, after waiting 200 ms for a slot", "ru": "долю 60% отклоняют первой, после 200 мс ожидания слота" }
     ],
     "property-testing-sim": [
         { "file": "one_shot_fault.php", "en": "A one-shot fault on the outcome write leaves a job running forever, and the trace shows how", "ru": "Разовый сбой записи итога оставляет задачу в работе навсегда, trace показывает как" },

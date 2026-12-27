@@ -3,7 +3,7 @@
     "slug": "bulkhead",
     "name": "rasuvaeff/bulkhead",
     "description": "Cross-process concurrency limiter (bulkhead) for PHP-FPM, backed by Redis or APCu",
-    "version": "1.4.3",
+    "version": "1.5.0",
     "minMsi": 89,
     "skill": true,
     "dev": false,
@@ -15,6 +15,10 @@
       "duration"
     ],
     "releases": [
+      {
+        "tag": "v1.5.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v1.4.3",
         "date": "2026-11-27"
@@ -126,7 +130,7 @@
     "slug": "clickhouse-toolkit",
     "name": "rasuvaeff/clickhouse-toolkit",
     "description": "Framework-agnostic ClickHouse toolkit for PHP: parameterized query builder, data reader, batch writer, DDL builder, partition manager, mutation builder, and migration runner.",
-    "version": "1.13.0",
+    "version": "1.14.0",
     "minMsi": 95,
     "skill": true,
     "dev": false,
@@ -137,6 +141,10 @@
       "context"
     ],
     "releases": [
+      {
+        "tag": "v1.14.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v1.13.0",
         "date": "2026-11-28"
@@ -229,7 +237,7 @@
     "slug": "concurrency-limits",
     "name": "rasuvaeff/concurrency-limits",
     "description": "Adaptive concurrency limiter (AIMD) for PHP: a drop-in bulkhead whose limit follows latency and overload",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "minMsi": 85,
     "skill": true,
     "dev": false,
@@ -238,9 +246,14 @@
     "replacement": null,
     "requires": [
       "bulkhead",
+      "context",
       "duration"
     ],
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v0.1.0",
         "date": "2026-12-02"
@@ -253,7 +266,7 @@
     "slug": "context",
     "name": "rasuvaeff/context",
     "description": "Deadlines, cancellation and request-scoped values for PHP — one budget through HTTP calls, DB statement timeouts, CLI shutdown and subprocesses",
-    "version": "0.5.3",
+    "version": "1.0.0",
     "minMsi": 90,
     "skill": true,
     "dev": false,
@@ -262,6 +275,10 @@
     "replacement": null,
     "requires": [],
     "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v0.5.3",
         "date": "2026-11-27"
@@ -296,13 +313,13 @@
       }
     ],
     "family": "context",
-    "dependents": 9
+    "dependents": 10
   },
   {
     "slug": "context-cli",
     "name": "rasuvaeff/context-cli",
     "description": "Graceful shutdown for PHP CLI workers: OS signals cancel a rasuvaeff/context Context",
-    "version": "0.1.4",
+    "version": "1.0.0",
     "minMsi": 95,
     "skill": true,
     "dev": false,
@@ -313,6 +330,10 @@
       "context"
     ],
     "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v0.1.4",
         "date": "2026-11-27"
@@ -341,7 +362,7 @@
     "slug": "context-db",
     "name": "rasuvaeff/context-db",
     "description": "Database-side statement timeouts from a rasuvaeff/context budget for MySQL, MariaDB and PostgreSQL over PDO",
-    "version": "0.5.0",
+    "version": "1.0.0",
     "minMsi": 88,
     "skill": true,
     "dev": false,
@@ -352,6 +373,10 @@
       "context"
     ],
     "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v0.5.0",
         "date": "2026-11-27"
@@ -388,7 +413,7 @@
     "slug": "context-http",
     "name": "rasuvaeff/context-http",
     "description": "PSR HTTP adapters for rasuvaeff/context",
-    "version": "0.5.0",
+    "version": "1.0.0",
     "minMsi": 85,
     "skill": true,
     "dev": false,
@@ -399,6 +424,10 @@
       "context"
     ],
     "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v0.5.0",
         "date": "2026-11-27"
@@ -443,7 +472,7 @@
     "slug": "context-process",
     "name": "rasuvaeff/context-process",
     "description": "Run external processes under a rasuvaeff/context budget: the timeout follows the deadline, cancellation stops the process (SIGTERM, then SIGKILL)",
-    "version": "0.1.4",
+    "version": "1.0.0",
     "minMsi": 95,
     "skill": true,
     "dev": false,
@@ -454,6 +483,10 @@
       "context"
     ],
     "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v0.1.4",
         "date": "2026-11-27"
@@ -2364,7 +2397,7 @@
     "slug": "resilience",
     "name": "rasuvaeff/resilience",
     "description": "Resilience pipeline for PHP: composes retry, circuit breaker, and bulkhead in the correct order with the exception glue built in",
-    "version": "0.3.2",
+    "version": "1.0.0",
     "minMsi": 96,
     "skill": false,
     "dev": false,
@@ -2379,6 +2412,10 @@
       "retry"
     ],
     "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v0.3.2",
         "date": "2026-11-22"
@@ -2440,7 +2477,7 @@
     "slug": "retry",
     "name": "rasuvaeff/retry",
     "description": "Closure-first retry with backoff, jitter, and PSR-18 support for PHP",
-    "version": "1.7.3",
+    "version": "1.8.0",
     "minMsi": 95,
     "skill": true,
     "dev": false,
@@ -2452,6 +2489,10 @@
       "duration"
     ],
     "releases": [
+      {
+        "tag": "v1.8.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v1.7.3",
         "date": "2026-11-27"
@@ -3826,7 +3867,7 @@
     "slug": "yii3-clickhouse-toolkit",
     "name": "rasuvaeff/yii3-clickhouse-toolkit",
     "description": "Yii3 config bridge for rasuvaeff/clickhouse-toolkit: DI wiring and console commands from environment.",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "minMsi": 100,
     "skill": false,
     "dev": false,
@@ -3838,6 +3879,10 @@
       "context"
     ],
     "releases": [
+      {
+        "tag": "v1.6.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v1.5.0",
         "date": "2026-11-28"
@@ -4054,7 +4099,7 @@
     "slug": "yii3-filestorage",
     "name": "rasuvaeff/yii3-filestorage",
     "description": "DI-native file storage for Yii3: one facade over swappable physical and metadata backends, PSR-7 streaming, safe delivery",
-    "version": "0.11.0",
+    "version": "1.0.0",
     "minMsi": 87,
     "skill": true,
     "dev": false,
@@ -4063,6 +4108,10 @@
     "replacement": null,
     "requires": [],
     "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v0.11.0",
         "date": "2026-12-26"
@@ -4151,7 +4200,7 @@
     "slug": "yii3-filestorage-attachments",
     "name": "rasuvaeff/yii3-filestorage-attachments",
     "description": "Tenant-scoped polymorphic file attachments for rasuvaeff/yii3-filestorage",
-    "version": "0.7.0",
+    "version": "1.0.0",
     "minMsi": 94,
     "skill": true,
     "dev": false,
@@ -4163,6 +4212,10 @@
       "yii3-filestorage-db"
     ],
     "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v0.7.0",
         "date": "2026-12-26"
@@ -4215,7 +4268,7 @@
     "slug": "yii3-filestorage-db",
     "name": "rasuvaeff/yii3-filestorage-db",
     "description": "Database metadata backend for rasuvaeff/yii3-filestorage: repository, tenant scoping and the deduplication blob ledger",
-    "version": "0.5.0",
+    "version": "1.0.0",
     "minMsi": 89,
     "skill": true,
     "dev": false,
@@ -4226,6 +4279,10 @@
       "yii3-filestorage"
     ],
     "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v0.5.0",
         "date": "2026-12-26"
@@ -4270,7 +4327,7 @@
     "slug": "yii3-filestorage-flysystem",
     "name": "rasuvaeff/yii3-filestorage-flysystem",
     "description": "Flysystem object store for rasuvaeff/yii3-filestorage: S3, GCS, Azure and anything else with an adapter",
-    "version": "0.6.0",
+    "version": "1.0.0",
     "minMsi": 88,
     "skill": true,
     "dev": false,
@@ -4281,6 +4338,10 @@
       "yii3-filestorage"
     ],
     "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v0.6.0",
         "date": "2026-12-26"
@@ -4329,7 +4390,7 @@
     "slug": "yii3-filestorage-images",
     "name": "rasuvaeff/yii3-filestorage-images",
     "description": "Named-preset image derivatives for rasuvaeff/yii3-filestorage",
-    "version": "0.11.0",
+    "version": "1.0.0",
     "minMsi": 83,
     "skill": true,
     "dev": false,
@@ -4340,6 +4401,10 @@
       "yii3-filestorage"
     ],
     "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v0.11.0",
         "date": "2026-12-26"
@@ -4408,7 +4473,7 @@
     "slug": "yii3-filestorage-web",
     "name": "rasuvaeff/yii3-filestorage-web",
     "description": "Signed download URLs and a safe download action for rasuvaeff/yii3-filestorage",
-    "version": "0.8.0",
+    "version": "1.0.0",
     "minMsi": 93,
     "skill": true,
     "dev": false,
@@ -4419,6 +4484,10 @@
       "yii3-filestorage"
     ],
     "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-27"
+      },
       {
         "tag": "v0.8.0",
         "date": "2026-12-26"

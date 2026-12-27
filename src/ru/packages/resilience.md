@@ -119,13 +119,36 @@ new BreakerConfig(
 );
 ```
 
+Метрики дают хуки каждого слоя: своего наблюдателя у конвейера нет (фрагмент `examples/03-metrics.php`).
+
+```php
+$pipeline = Pipeline::for('billing')
+    ->bulkhead(new SharedBulkhead(
+        name: 'billing',
+        maxConcurrent: 1,
+        store: new InMemoryBulkheadStore(),
+        lease: Duration::seconds(5),
+        maxWait: Duration::zero(),
+        onAccepted: static fn(string $name, Duration $waited) => $metrics->increment('bulkhead.accepted'),
+        onRejected: static fn(string $name, Duration $waited) => $metrics->increment('bulkhead.rejected'),
+    ))
+    ->retry(
+        Retry::new()
+            ->maxAttempts(maxAttempts: 2)
+            ->withImmediate()
+            ->onRetry(static fn(AttemptRecord $attempt) => $metrics->increment('retry.repeated'))
+            ->onExhausted(static fn(RetryExhausted $exhausted) => $metrics->increment('retry.exhausted')),
+    )
+    ->build();
+```
+
 ## ЗАПУСКАЕМЫЕ ПРИМЕРЫ
 
 <RunExamples pkg="resilience" />
 
 ## СМОТРИТЕ ТАКЖЕ
 
-`retry`, `circuit-breaker`, `bulkhead`, `duration` и `context` для бюджета запроса.
+`retry`, `circuit-breaker`, `bulkhead`, `duration` и [context](/ru/packages/context) для бюджета запроса. [concurrency-limits](/ru/packages/concurrency-limits) — bulkhead с подстраивающимся лимитом, он встаёт на то же место.
 
 ## ОШИБКИ
 

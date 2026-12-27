@@ -14,6 +14,17 @@ Almost every web application stores files people upload: avatars, invoices, phot
 
 [yii3-filestorage](/packages/yii3-filestorage) is my answer for Yii3. It is a family of six packages, and on 28 November 2026 all six were released together after a two-pass review before 1.0. This post describes everything the family can do and why you would need each part. Figures are as of 2026-11-28.
 
+::: info Update, 27 December 2026
+All six packages are 1.0.0 now and follow SemVer. The breaking changes went into the releases of 26 December (core 0.11); 1.0.0 itself changed no API. What matters for this post:
+
+- **Deduplication settings moved to `params`.** `create()` no longer takes the size cap and the delays. The recipe [below](#deduplication) is the 1.0 one.
+- **Lock waits of `-images` are ISO 8601 durations**: `'lockTimeout' => 'PT10S'`, not a number of seconds.
+- **`FileNotRemovedException`** means that nothing was removed; `RemoveException` now only means that the row is gone and the object is left.
+- **`check`, `stat`, `verify` and `gc` share one JSON envelope**, and `--limit` refuses zero.
+
+The manual steps are in `UPGRADE.md` of the packages. Versions, test counts and other figures in the text stay as of 28 November.
+:::
+
 ---
 
 ## What a file goes through
@@ -34,7 +45,7 @@ The family covers all of these stages. You install only the parts you need.
 
 ## The packages
 
-| Package | Version | What it gives | You need it when |
+| Package | Version on 28 November | What it gives | You need it when |
 |---|---|---|---|
 | [`yii3-filestorage`](/packages/yii3-filestorage) | 0.10.0 | Facade, upload policies, local stores, layouts, signed-token format, all console commands except two | always |
 | [`yii3-filestorage-db`](/packages/yii3-filestorage-db) | 0.4.0 | File rows in a database, tenant scoping, the deduplication ledger, `filestorage:deduplicate` | in production: metadata has to live somewhere |
@@ -43,7 +54,7 @@ The family covers all of these stages. You install only the parts you need.
 | [`yii3-filestorage-images`](/packages/yii3-filestorage-images) | 0.9.0 | Named-preset thumbnails, GD/Imagick, PDF previews, SVG sanitizer, `filestorage:warm` | you need image renditions |
 | [`yii3-filestorage-attachments`](/packages/yii3-filestorage-attachments) | 0.6.0 | Links between files and owners: an order's invoice, a user's avatar | files belong to entities and you have no Active Record |
 
-PHP 8.3–8.6 for the core, `-flysystem` and `-images`; 8.3–8.5 for `-db`, `-web` and `-attachments`. All six are 0.x. The README of the core explains what that means: the path layout and the token format are already frozen, and 1.0 is waiting for time in production on the backends.
+PHP 8.3–8.6 for the core, `-flysystem` and `-images`; 8.3–8.5 for `-db`, `-web` and `-attachments`. All six were 0.x on that day, with the path layout and the token format already frozen; 1.0 was waiting for time in production on the backends.
 
 ## Architecture: a facade and two swappable halves
 
@@ -301,22 +312,31 @@ You do not drive the protocol by hand. Deduplication is turned on by rebinding t
 ```php
 // config/common/di/filestorage.php
 use Rasuvaeff\Yii3Filestorage\StorageInterface;
-use Rasuvaeff\Yii3FilestorageDb\DedupScope;
 use Rasuvaeff\Yii3FilestorageDb\DeduplicatingStorageFactory;
 
 return [
     StorageInterface::class => static fn (DeduplicatingStorageFactory $factory): StorageInterface
-        => $factory->create(
-            scope: DedupScope::TenantGroup,
-            dedupMaxBytes: 104_857_600,
-            deleteGracePeriod: new DateInterval('PT1H'),
-        ),
+        => $factory->create(),
 ];
 ```
 
-`DedupScope` is a security choice, not a dial for space: `TenantGroup` (the default, safe for untrusted tenants), `Tenant`, or `Global`, which saves the most and reveals across tenants whether a given file already existed (the write timing and a quota that does not move both show it). The factory refuses five configurations that would lose data quietly: a store that is not content-addressable, a ledger other than `DbBlobLedger`, a ledger on a different connection than the repository (then `commit()` is two transactions), content keys the layout cannot delete one by one, and, under tenancy, a key generator that leaves the tenant out of the key.
+The settings live in `params`, and `filestorage:deduplicate` reads the same ones:
 
-Files above `dedupMaxBytes` silently take the unique path: the key is the hash, and choosing it means reading the whole body first.
+```php
+// config/common/params.php
+'rasuvaeff/yii3-filestorage-db' => [
+    'deduplication' => [
+        'scope' => 'tenant-group',       // tenant-group | tenant | global
+        'maxBytes' => 104_857_600,       // a positive number of bytes, or null for no limit
+        'reservationTtl' => 'PT15M',     // ISO 8601, positive
+        'deleteGracePeriod' => 'PT1H',   // ISO 8601, positive
+    ],
+],
+```
+
+`DedupScope` is a security choice, not a dial for space: `TenantGroup` (the default, safe for untrusted tenants), `Tenant`, or `Global`, which saves the most and reveals across tenants whether a given file already existed (the write timing and a quota that does not move both show it). The factory refuses four configurations that would lose data quietly: a store that is not content-addressable, a ledger on a different connection than the repository (then `commit()` is two transactions), content keys the layout cannot delete one by one, and, under tenancy, a key generator that leaves the tenant out of the key.
+
+Files above `maxBytes` silently take the unique path: the key is the hash, and choosing it means reading the whole body first.
 
 On MySQL the ledger runs its transactions at `READ COMMITTED`. Under REPEATABLE READ, MariaDB 11.6.2+ with `innodb_snapshot_isolation` (on by default) fails a read-then-update with error 1020 whenever another connection changed the row, for example when two people upload one file at the same moment. MySQL never does this, so only the MariaDB leg of CI saw it.
 
