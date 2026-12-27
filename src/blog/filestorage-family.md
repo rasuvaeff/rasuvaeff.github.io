@@ -22,6 +22,8 @@ All six packages are 1.0.0 now and follow SemVer. The breaking changes went into
 - **`FileNotRemovedException`** means that nothing was removed; `RemoveException` now only means that the row is gone and the object is left.
 - **`check`, `stat`, `verify` and `gc` share one JSON envelope**, and `--limit` refuses zero.
 
+**Correction.** The post says that all 119 review findings are closed. A check against the code on 26 December showed that some were still open in part, and that a case next to a fixed one lost files in the flat layout. The fixes are in core 0.10.1–0.10.4 and the matching releases of the other packages; [Two ways to 1.0](/blog/two-ways-to-1-0) tells the story.
+
 The manual steps are in `UPGRADE.md` of the packages. Versions, test counts and other figures in the text stay as of 28 November.
 :::
 
@@ -493,7 +495,7 @@ For your own tests the core ships doubles in `src/`, so they are actually instal
 
 On 27 November I ran a read-only review of the whole family before 1.0: four reports, each covering part of the family, across ten areas from bugs and security to test honesty and CI. As with everything in the monorepo, Claude Code agents did the reading, the probes and the fixes; I made the decisions where it came down to a choice. The first pass found 72 issues: 9 of grade A (wrong result, data loss, a bypassed check, a documented guarantee not kept), 32 of grade B and 31 of grade C. The second pass reviewed the fixes themselves and found 47 more: 5 A, 16 B, 26 C.
 
-The second pass is the reason for doing two. Several of its findings were regressions or incomplete fixes from the first wave: the GIF bomb next to the fixed JPEG one, the PAD SPACE collation next to the fixed case-insensitive one, animated WebP broken by the fix for animated GIF, the PDF page box. All 119 are closed in this release: fixed, or documented and closed with a reason. Most A findings were reproduced before the fix with a crafted file or on a live MySQL 8.4; others were checked on MariaDB 11.8 and PostgreSQL 17.
+The second pass is the reason for doing two. Several of its findings were regressions or incomplete fixes from the first wave: the GIF bomb next to the fixed JPEG one, the PAD SPACE collation next to the fixed case-insensitive one, animated WebP broken by the fix for animated GIF, the PDF page box. All 119 are closed in this release: fixed, or documented and closed with a reason. (Not quite: see the correction at the top.) Most A findings were reproduced before the fix with a crafted file or on a live MySQL 8.4; others were checked on MariaDB 11.8 and PostgreSQL 17.
 
 One bug was found by CI rather than by the review: on Windows `FileSystemStore` with `ownedPrefixes` listed nothing, because `realpath()` answers with backslashes and the symlink guard compared that with a `/` path. So `gc --orphans` saw no objects there.
 
