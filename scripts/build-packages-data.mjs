@@ -13,7 +13,7 @@ const CATEGORIES = {
     Resilience: ['resilience', 'retry', 'circuit-breaker', 'bulkhead', 'concurrency-limits', 'duration', 'result'],
     Context: ['context', 'context-http', 'context-db', 'context-cli', 'context-process'],
     Delivery: ['outbox', 'outbox-pdo', 'outbox-testing', 'outbox-webhooks-bridge', 'webhooks', 'webhooks-pdo', 'webhooks-testing', 'idempotency', 'idempotency-pdo', 'idempotency-redis', 'idempotency-testing', 'yii3-outbox', 'yii3-outbox-db', 'yii3-outbox-clickhouse', 'yii3-outbox-webhooks-bridge', 'yii3-webhooks', 'yii3-webhooks-db', 'yii3-idempotency', 'yii3-idempotency-db', 'yii3-idempotency-redis', 'yii3-centrifugo'],
-    Experiments: ['yii3-feature-flags', 'yii3-feature-flags-db', 'yii3-feature-flags-ui', 'yii3-ab-testing', 'yii3-ab-testing-db', 'yii3-ab-testing-clickhouse', 'yii3-ab-testing-web', 'yii3-ab-testing-outbox', 'yii3-utm', 'yii3-utm-db'],
+    Experiments: ['yii3-feature-flags', 'yii3-feature-flags-db', 'yii3-feature-flags-ui', 'ab-testing', 'ab-testing-web', 'ab-testing-outbox', 'ab-testing-clickhouse', 'ab-testing-stats', 'yii3-ab-testing', 'yii3-ab-testing-db', 'yii3-ab-testing-clickhouse', 'yii3-ab-testing-web', 'yii3-ab-testing-outbox', 'yii3-utm', 'yii3-utm-db'],
     Observability: ['yii3-telemetry', 'yii3-telemetry-otel', 'yii3-metrics', 'yii3-metrics-prometheus', 'yii3-metrics-otel', 'yii3-correlation-id', 'yii3-health-check', 'yii3-audit-log', 'yii3-audit-log-db', 'domain-monitor'],
     'AI / MCP': ['mcp', 'mcp-openapi', 'yii3-mcp', 'laravel-mcp', 'symfony-mcp', 'yii3-mcp-rbac-bridge', 'yii3-mcp-audit-log-bridge', 'yii3-mcp-telemetry-bridge', 'prompt-payload'],
     Payments: ['payments', 'payments-testing', 'payments-stripe', 'payments-paypal'],
@@ -98,7 +98,7 @@ if (rows.length < names.length * 0.8) {
 }
 
 // The Yii3 adapters of the framework-agnostic cores belong to the core's family, not to a frozen yii3-* parent.
-const FAMILIES = { 'yii3-outbox': 'outbox', 'yii3-webhooks': 'webhooks', 'yii3-idempotency': 'idempotency' }
+const FAMILIES = { 'yii3-outbox': 'outbox', 'yii3-webhooks': 'webhooks', 'yii3-idempotency': 'idempotency', 'yii3-ab-testing': 'ab-testing' }
 
 const slugs = rows.map((r) => r.slug)
 for (const r of rows) {

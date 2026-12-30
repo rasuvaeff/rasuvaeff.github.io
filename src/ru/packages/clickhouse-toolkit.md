@@ -89,7 +89,7 @@ $pm->movePartition('events', 'events_archive', '202401');     // MOVE … TO TAB
 |---|---|
 | [yii3-clickhouse-toolkit](https://github.com/rasuvaeff/yii3-clickhouse-toolkit)(3) | Мост конфигурации Yii3 и консольные команды |
 | [yii3-outbox-clickhouse](https://github.com/rasuvaeff/yii3-outbox-clickhouse)(3) | Пакетный экспортёр outbox |
-| [yii3-ab-testing-clickhouse](https://github.com/rasuvaeff/yii3-ab-testing-clickhouse)(3) | Схема A/B-аналитики и миграции |
+| [ab-testing-clickhouse](/ru/packages/ab-testing-clickhouse)(3) | Схема A/B-аналитики и миграции |
 | [context](https://github.com/rasuvaeff/context)(3) | Бюджет запроса, отображаемый в `max_execution_time` |
 
 ## ОШИБКИ

@@ -116,7 +116,7 @@ $broker = new Processor(
 | [outbox-testing](/ru/packages/outbox-testing)(3) | Проверки контракта для своего хранилища |
 | [outbox-webhooks-bridge](/ru/packages/outbox-webhooks-bridge)(3) | Доставка вебхуков через outbox |
 | [yii3-outbox-clickhouse](/ru/packages/yii3-outbox-clickhouse)(3) | Пакетный экспортёр в ClickHouse |
-| [yii3-ab-testing-outbox](/ru/packages/yii3-ab-testing-outbox)(3) | События показов и конверсий A/B |
+| [ab-testing-outbox](/ru/packages/ab-testing-outbox)(3) | События показов и конверсий A/B |
 
 ## ОШИБКИ
 

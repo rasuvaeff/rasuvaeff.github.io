@@ -116,7 +116,7 @@ $broker = new Processor(
 | [outbox-testing](/packages/outbox-testing)(3) | Contract checks for a storage of your own |
 | [outbox-webhooks-bridge](/packages/outbox-webhooks-bridge)(3) | Webhook delivery through the outbox |
 | [yii3-outbox-clickhouse](/packages/yii3-outbox-clickhouse)(3) | Batched ClickHouse exporter |
-| [yii3-ab-testing-outbox](/packages/yii3-ab-testing-outbox)(3) | A/B exposure and conversion events |
+| [ab-testing-outbox](/packages/ab-testing-outbox)(3) | A/B exposure and conversion events |
 
 ## BUGS
 

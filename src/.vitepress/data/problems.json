@@ -1,4 +1,29 @@
 {
+    "ab-testing": {
+        "for": "business",
+        "en": "A new page is launched on a hunch, and nobody knows whether it sells better. Visitors are split into stable groups, and orders and refunds are counted for each.",
+        "ru": "Новую страницу запускают по наитию и не знают, лучше ли она продаёт. Посетители делятся на постоянные группы, заказы и возвраты считаются по каждой."
+    },
+    "ab-testing-clickhouse": {
+        "for": "business",
+        "en": "The variant that sells more also gets more of it back, and the report does not show it. Net revenue is counted after refunds, with a verdict.",
+        "ru": "Вариант продаёт больше, но и возвратов у него больше, а отчёт этого не показывает. Чистая выручка считается после возвратов, вместе с вердиктом."
+    },
+    "ab-testing-outbox": {
+        "for": "business",
+        "en": "The order is saved, and its event in the test is lost. Both are written in one transaction, and the event is delivered later.",
+        "ru": "Заказ сохранён, а его событие в тесте потерялось. Оба пишутся в одной транзакции, событие доставляется позже."
+    },
+    "ab-testing-stats": {
+        "for": "business",
+        "en": "The team looks at a test every day and stops it on a lucky one. The verdict stays honest however often you look, and says so when there is no decision.",
+        "ru": "За тестом следят каждый день и останавливают в удачный. Вердикт остаётся честным, как часто ни смотри, и прямо говорит, когда решения нет."
+    },
+    "ab-testing-web": {
+        "for": "business",
+        "en": "A returning visitor sees a different version, and the result cannot be trusted. Each one keeps a signed id and the same version, and nobody is remembered without consent.",
+        "ru": "Вернувшийся посетитель видит другую версию, и результату нельзя верить. За каждым закреплены подписанный номер и версия, а без согласия никого не запоминают."
+    },
     "bulkhead": {
         "for": "business",
         "en": "A slow partner service ties up every PHP worker and takes the whole site down. This caps how many calls run at once.",
@@ -295,9 +320,9 @@
         "ru": "Своё хранилище уведомлений может отправить дважды или принять повтор. 48 готовых сценариев проверяют, что этого нет."
     },
     "yii3-ab-testing": {
-        "for": "business",
-        "en": "A new page is launched on a hunch, and nobody knows whether it sells better. Visitors are split into stable groups, and the results are recorded.",
-        "ru": "Новую страницу запускают по наитию и не знают, лучше ли она продаёт. Посетители делятся на постоянные группы, результаты записываются."
+        "for": "developer",
+        "en": "A Yii3 application needs experiments, and wiring them by hand takes a day. The services are bound, the settings are params.",
+        "ru": "Приложению на Yii3 нужны эксперименты, а собирать их вручную долго. Сервисы уже связаны, настройки лежат в params."
     },
     "yii3-ab-testing-clickhouse": {
         "for": "developer",
@@ -306,13 +331,13 @@
     },
     "yii3-ab-testing-db": {
         "for": "business",
-        "en": "Stopping a losing experiment requires a release. Settings live in the database and change without a deploy.",
-        "ru": "Чтобы остановить неудачный эксперимент, нужен релиз. Настройки лежат в базе и меняются без выкладки."
+        "en": "Stopping a losing experiment requires a release. Shares, targeting and the switch are changed by one command.",
+        "ru": "Чтобы остановить неудачный эксперимент, нужен релиз. Доли, условия и выключатель меняются одной командой."
     },
     "yii3-ab-testing-outbox": {
         "for": "business",
-        "en": "Analytics goes down, and experiment data has gaps. Events wait in the database and are delivered later.",
-        "ru": "Аналитика упала, и в данных эксперимента дыры. События ждут в базе и доставляются позже."
+        "en": "Analytics goes down, and experiment data has gaps. In a Yii3 application events wait in the database and are delivered later.",
+        "ru": "Аналитика упала, и в данных эксперимента дыры. В приложении на Yii3 события ждут в базе и доставляются позже."
     },
     "yii3-ab-testing-web": {
         "for": "business",
