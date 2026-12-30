@@ -43,7 +43,7 @@ const groups = [
     ] },
     { title: ['Data and experiments', 'Данные и эксперименты'], items: [
         ['clickhouse-toolkit', 'Parameterized query builder, batch writer, DDL and partitions for ClickHouse.', 'Параметризованные запросы, пакетная запись, DDL и партиции для ClickHouse.'],
-        ['yii3-ab-testing', 'Stateless hash assignment, explicit exposure tracking.', 'Назначение вариантов по хэшу без состояния, явный учёт показов.'],
+        ['ab-testing', 'From the first view to the verdict: targeting, revenue less refunds, a result you may check every day.', 'От первого показа до вердикта: таргетинг, выручка за вычетом возвратов, результат, на который можно смотреть каждый день.'],
     ] },
 ]
 const version = (slug: string) => all.find((p) => p.slug === slug)?.version ?? ''
