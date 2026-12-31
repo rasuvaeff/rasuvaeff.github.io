@@ -3,7 +3,7 @@
     "slug": "ab-testing",
     "name": "rasuvaeff/ab-testing",
     "description": "Deterministic A/B testing: assignment, targeting, sticky variants, exposure, conversion and refund events",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "minMsi": 99,
     "skill": true,
     "dev": false,
@@ -12,6 +12,10 @@
     "replacement": null,
     "requires": [],
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "date": "2026-12-31"
+      },
       {
         "tag": "v0.1.0",
         "date": "2026-12-30"
@@ -24,7 +28,7 @@
     "slug": "ab-testing-clickhouse",
     "name": "rasuvaeff/ab-testing-clickhouse",
     "description": "ClickHouse side of the A/B testing family: tables for exposures, conversions and refunds, and the numbers of a test",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "minMsi": 100,
     "skill": true,
     "dev": false,
@@ -39,6 +43,10 @@
     ],
     "releases": [
       {
+        "tag": "v0.2.0",
+        "date": "2026-12-31"
+      },
+      {
         "tag": "v0.1.0",
         "date": "2026-12-30"
       }
@@ -50,7 +58,7 @@
     "slug": "ab-testing-outbox",
     "name": "rasuvaeff/ab-testing-outbox",
     "description": "Events of the A/B testing family through a transactional outbox: exposures, conversions and refunds are saved with the business data",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "minMsi": 100,
     "skill": true,
     "dev": false,
@@ -63,6 +71,10 @@
     ],
     "releases": [
       {
+        "tag": "v0.2.0",
+        "date": "2026-12-31"
+      },
+      {
         "tag": "v0.1.0",
         "date": "2026-12-30"
       }
@@ -74,7 +86,7 @@
     "slug": "ab-testing-stats",
     "name": "rasuvaeff/ab-testing-stats",
     "description": "Verdict of an A/B test from aggregated numbers: sample ratio check, sequential confidence intervals, conversion and revenue metrics",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "minMsi": 90,
     "skill": true,
     "dev": false,
@@ -83,6 +95,10 @@
     "replacement": null,
     "requires": [],
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "date": "2026-12-31"
+      },
       {
         "tag": "v0.1.0",
         "date": "2026-12-30"
@@ -95,7 +111,7 @@
     "slug": "ab-testing-web",
     "name": "rasuvaeff/ab-testing-web",
     "description": "PSR-15 side of the A/B testing family: subject cookie, sticky variants, signed receipts, targeting context",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "minMsi": 98,
     "skill": true,
     "dev": false,
@@ -106,6 +122,10 @@
       "ab-testing"
     ],
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "date": "2026-12-31"
+      },
       {
         "tag": "v0.1.0",
         "date": "2026-12-30"
@@ -897,7 +917,7 @@
     "slug": "json-ld",
     "name": "rasuvaeff/json-ld",
     "description": "JSON-LD 1.1 processor for PHP: expand, flatten, node API, RDF and N-Quads",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "minMsi": 92,
     "skill": true,
     "dev": false,
@@ -906,6 +926,10 @@
     "replacement": null,
     "requires": [],
     "releases": [
+      {
+        "tag": "v1.3.0",
+        "date": "2026-12-31"
+      },
       {
         "tag": "v1.2.0",
         "date": "2026-12-20"
@@ -1192,7 +1216,7 @@
     "slug": "openapi-contract",
     "name": "rasuvaeff/openapi-contract",
     "description": "Framework-neutral OpenAPI contract validation for PSR-7 exchanges",
-    "version": "0.21.1",
+    "version": "0.23.0",
     "minMsi": 92,
     "skill": false,
     "dev": false,
@@ -1201,6 +1225,14 @@
     "replacement": null,
     "requires": [],
     "releases": [
+      {
+        "tag": "v0.23.0",
+        "date": "2026-12-31"
+      },
+      {
+        "tag": "v0.22.0",
+        "date": "2026-12-30"
+      },
       {
         "tag": "v0.21.1",
         "date": "2026-12-29"
@@ -1994,7 +2026,7 @@
     "slug": "property-testing-openapi",
     "name": "rasuvaeff/property-testing-openapi",
     "description": "OpenAPI request-case generators and PSR-7 materialization for rasuvaeff/property-testing",
-    "version": "0.27.0",
+    "version": "0.30.0",
     "minMsi": 91,
     "skill": false,
     "dev": true,
@@ -2006,6 +2038,18 @@
       "property-testing-core"
     ],
     "releases": [
+      {
+        "tag": "v0.30.0",
+        "date": "2026-12-31"
+      },
+      {
+        "tag": "v0.29.0",
+        "date": "2026-12-31"
+      },
+      {
+        "tag": "v0.28.0",
+        "date": "2026-12-31"
+      },
       {
         "tag": "v0.27.0",
         "date": "2026-12-29"
@@ -3496,7 +3540,7 @@
     "slug": "yii3-ab-testing",
     "name": "rasuvaeff/yii3-ab-testing",
     "description": "A/B testing for Yii3: DI wiring and params for rasuvaeff/ab-testing and rasuvaeff/ab-testing-web",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "minMsi": 100,
     "skill": true,
     "dev": false,
@@ -3508,6 +3552,10 @@
       "ab-testing-web"
     ],
     "releases": [
+      {
+        "tag": "v3.1.0",
+        "date": "2026-12-31"
+      },
       {
         "tag": "v3.0.0",
         "date": "2026-12-30"
@@ -3636,7 +3684,7 @@
     "slug": "yii3-ab-testing-db",
     "name": "rasuvaeff/yii3-ab-testing-db",
     "description": "Experiments and assignments of rasuvaeff/ab-testing in the database of a Yii3 application",
-    "version": "4.0.0",
+    "version": "4.1.0",
     "minMsi": 100,
     "skill": true,
     "dev": false,
@@ -3647,6 +3695,10 @@
       "ab-testing"
     ],
     "releases": [
+      {
+        "tag": "v4.1.0",
+        "date": "2026-12-31"
+      },
       {
         "tag": "v4.0.0",
         "date": "2026-12-30"
@@ -3715,7 +3767,7 @@
     "slug": "yii3-ab-testing-outbox",
     "name": "rasuvaeff/yii3-ab-testing-outbox",
     "description": "Yii3 DI wiring for rasuvaeff/ab-testing-outbox: events of A/B tests go through the transactional outbox",
-    "version": "5.0.0",
+    "version": "5.1.0",
     "minMsi": 100,
     "skill": true,
     "dev": false,
@@ -3728,6 +3780,10 @@
       "outbox"
     ],
     "releases": [
+      {
+        "tag": "v5.1.0",
+        "date": "2026-12-31"
+      },
       {
         "tag": "v5.0.0",
         "date": "2026-12-30"
