@@ -59,7 +59,7 @@ public function delete(string $key): bool
 }
 ```
 
-Then you need a scenario that checks what the package promises. This is a shortened version of the test now proposed for `yii3-settings`:
+Then you need a scenario that checks what the package promises. This is a shortened version of the test that `yii3-settings` now has:
 
 ```php fragment
 $report = (new FaultSweep(depth: 2))->run(static function (Faults $faults): void {
@@ -89,7 +89,7 @@ Nothing here is random: there is no seed, and the list of runs is the same every
 | [yii3-feature-flags-db](https://github.com/rasuvaeff/yii3-feature-flags-db/issues/41) | The same in the flag cache | 2.1.1 |
 | [idempotency](https://github.com/rasuvaeff/idempotency/issues/5) | The handler answered 422 and the claim on the key could not be released: the client got a storage error instead of the answer | 1.0.1 |
 | [link-preview](https://github.com/rasuvaeff/link-preview/issues/23) | The connection was lost while the body was being read: an exception escaped from a method that promises a `Result` | 1.2.1 |
-| [circuit-breaker](https://github.com/rasuvaeff/circuit-breaker/issues/49) | The observer failed, then the handler of its errors did: that exception replaced the outcome of the call | [PR #50](https://github.com/rasuvaeff/circuit-breaker/pull/50) |
+| [circuit-breaker](https://github.com/rasuvaeff/circuit-breaker/issues/49) | The observer failed, then the handler of its errors did: that exception replaced the outcome of the call | 1.4.2 |
 
 At first these were one-off scripts, and `FaultSweep` grew out of them. I then ran the finished class against the versions before and after the fixes.
 

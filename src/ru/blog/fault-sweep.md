@@ -59,7 +59,7 @@ public function delete(string $key): bool
 }
 ```
 
-Дальше нужен сценарий, который проверяет обещания пакета. Это сокращённый тест, который теперь предложен в `yii3-settings`:
+Дальше нужен сценарий, который проверяет обещания пакета. Это сокращённый тест, который теперь есть в `yii3-settings`:
 
 ```php fragment
 $report = (new FaultSweep(depth: 2))->run(static function (Faults $faults): void {
@@ -89,7 +89,7 @@ $report = (new FaultSweep(depth: 2))->run(static function (Faults $faults): void
 | [yii3-feature-flags-db](https://github.com/rasuvaeff/yii3-feature-flags-db/issues/41) | То же самое в кэше флагов | 2.1.1 |
 | [idempotency](https://github.com/rasuvaeff/idempotency/issues/5) | Обработчик ответил 422, снять захват ключа не удалось: клиент получал ошибку хранилища вместо ответа | 1.0.1 |
 | [link-preview](https://github.com/rasuvaeff/link-preview/issues/23) | Соединение оборвалось при чтении тела: из метода, который обещает `Result`, вылетало исключение | 1.2.1 |
-| [circuit-breaker](https://github.com/rasuvaeff/circuit-breaker/issues/49) | Упал наблюдатель, затем обработчик его ошибок: это исключение заменяло результат вызова | [PR #50](https://github.com/rasuvaeff/circuit-breaker/pull/50) |
+| [circuit-breaker](https://github.com/rasuvaeff/circuit-breaker/issues/49) | Упал наблюдатель, затем обработчик его ошибок: это исключение заменяло результат вызова | 1.4.2 |
 
 Сначала это были разовые скрипты, `FaultSweep` вырос из них. Готовый класс я прогнал по версиям до и после исправлений.
 
