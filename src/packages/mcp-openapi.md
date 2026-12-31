@@ -29,7 +29,7 @@ $bridge = OpenApiBridgeFactory::create(
 
 ## DESCRIPTION
 
-Turns chosen operations of an OpenAPI 3.0 or 3.1 document into MCP tools. It needs a document, a PSR-18 client (or a PSR-15 handler) and PSR-17 factories.
+Turns chosen operations of an OpenAPI 3.0, 3.1 or 3.2 document into MCP tools. It needs a document, a PSR-18 client (or a PSR-15 handler) and PSR-17 factories.
 
 A tool is named after its `operationId`, described by `summary` and `description`; parameters and the JSON request body become arguments. Documents are compiled by [openapi-contract](/packages/openapi-contract)(3).
 
@@ -63,4 +63,4 @@ $server = (new McpServerFactory(
 
 ## BUGS
 
-Header and cookie parameters, `deepObject` and non-JSON request bodies are refused. The document is JSON up to 10 MiB. Very large documents are slow: an operation of the 8 MB Stripe document takes about 4.5 s and up to 1.4 GB to build. The document and `baseUrl` are trusted configuration: there is no SSRF protection.
+Header and cookie parameters, `deepObject` and non-JSON request bodies are refused. The document is JSON up to 10 MiB. On the 8 MB Stripe document an accepted operation takes about a second and up to 210 MB to build, but none of its GET operations is accepted: they all take `deepObject` or other non-scalar query parameters. The document and `baseUrl` are trusted configuration: there is no SSRF protection.

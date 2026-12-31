@@ -745,7 +745,7 @@
     "slug": "duration",
     "name": "rasuvaeff/duration",
     "description": "Type-safe immutable duration value object for PHP",
-    "version": "1.2.1",
+    "version": "1.2.2",
     "minMsi": 93,
     "skill": false,
     "dev": false,
@@ -754,6 +754,10 @@
     "replacement": null,
     "requires": [],
     "releases": [
+      {
+        "tag": "v1.2.2",
+        "date": "2026-12-31"
+      },
       {
         "tag": "v1.2.1",
         "date": "2026-11-22"
@@ -1096,7 +1100,7 @@
     "slug": "mcp-openapi",
     "name": "rasuvaeff/mcp-openapi",
     "description": "Serve allow-listed OpenAPI operations as MCP tools: PSR-18 or in-process PSR-15 execution, no framework required",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "minMsi": 97,
     "skill": true,
     "dev": false,
@@ -1108,6 +1112,10 @@
       "openapi-contract"
     ],
     "releases": [
+      {
+        "tag": "v0.2.1",
+        "date": "2026-12-31"
+      },
       {
         "tag": "v0.2.0",
         "date": "2026-12-28"
@@ -1216,7 +1224,7 @@
     "slug": "openapi-contract",
     "name": "rasuvaeff/openapi-contract",
     "description": "Framework-neutral OpenAPI contract validation for PSR-7 exchanges",
-    "version": "0.23.0",
+    "version": "1.0.0",
     "minMsi": 92,
     "skill": false,
     "dev": false,
@@ -1225,6 +1233,10 @@
     "replacement": null,
     "requires": [],
     "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-31"
+      },
       {
         "tag": "v0.23.0",
         "date": "2026-12-31"
@@ -2026,7 +2038,7 @@
     "slug": "property-testing-openapi",
     "name": "rasuvaeff/property-testing-openapi",
     "description": "OpenAPI request-case generators and PSR-7 materialization for rasuvaeff/property-testing",
-    "version": "0.30.0",
+    "version": "1.0.0",
     "minMsi": 91,
     "skill": false,
     "dev": true,
@@ -2038,6 +2050,14 @@
       "property-testing-core"
     ],
     "releases": [
+      {
+        "tag": "v1.0.0",
+        "date": "2026-12-31"
+      },
+      {
+        "tag": "v0.31.0",
+        "date": "2026-12-31"
+      },
       {
         "tag": "v0.30.0",
         "date": "2026-12-31"
