@@ -31,7 +31,8 @@ Request cases generated from an OpenAPI document, materialized as PSR-7 and chec
 Hand-written API tests cover the examples someone thought of. The OpenAPI document already says what a valid request is, so it can also produce the valid ones, and the invalid ones by category, and show whether the handler and the contract agree.
 
 - Generates valid scalar, array and object values from the documented JSON Schema subset.
-- Materializes OpenAPI 3 parameter styles and JSON, form-urlencoded and multipart bodies.
+- Materializes OpenAPI 3 parameter styles, `deepObject` included, and JSON, form-urlencoded, multipart and raw bodies.
+- Reads OpenAPI 3.2: a `querystring` parameter, `style: cookie`, bodies sent item by item (JSON Lines, server-sent events).
 - `ContractSuite` drives a PSR-15 handler in process through `Psr15Transport`.
 - Negative cases by category: missing-required, type, enum, const, boundary, length, format, pattern.
 - Value witnesses are verified through `Contract::accepts()` before they are used.
@@ -42,7 +43,7 @@ Hand-written API tests cover the examples someone thought of. The OpenAPI docume
 
 ## OPENAPI-CONTRACT
 
-`openapi-contract` is usable on its own. It validates PSR-7 requests and responses against OpenAPI 3.0 and 3.1.
+`openapi-contract` is usable on its own. It validates PSR-7 requests and responses against OpenAPI 3.0, 3.1 and 3.2.
 
 - `validateRequest`, `validateResponse` and `validateExchange` return violation lists with stable codes.
 - Body violations carry the `instancePath` and the failed schema keyword.
@@ -160,4 +161,4 @@ $suite = $suite->rejectionPolicy(
 
 ## BUGS
 
-The default operation selection is empty. Unsafe-method operations need explicit listing plus `allowUnsafeOperations()`, otherwise `SuiteConfigurationError`. `openapi-contract` does not enforce declared security: a request missing its API key validates clean, only the exchange shape is checked. Both packages are pre-1.0.
+The default operation selection is empty. Unsafe-method operations need explicit listing plus `allowUnsafeOperations()`, otherwise `SuiteConfigurationError`. `openapi-contract` does not enforce declared security: a request missing its API key validates clean, only the exchange shape is checked. Both packages are stable since 1.0.0 (31 December 2026); each README has a compatibility policy that says what a version number promises.
