@@ -7,12 +7,12 @@ figures:
   - ["29", "ideas built out of 48"]
   - ["260", "tests of the board"]
   - ["8", "files for a check nobody needed"]
-  - ["14", "tasks waiting for me by evening"]
+  - ["14", "finished tasks piled up on the demo"]
 ---
 
 In the [second post](/blog/agent-board-day-2) the tests were green and the code crashed. This time it was the board itself that said something untrue, twice, and in a real repository: the one of this site.
 
-![The board in the evening: 14 tasks wait for a decision](/blog/agent-board/day-3-board.png)
+![The demo board: 14 tasks wait for a decision, nobody was sorting them out](/blog/agent-board/day-3-board.png)
 
 *The interface is in Russian. As before, the screenshots come from a demo board: its repositories and its GitHub are invented, the agents are real. The stories about the site happened on my working board, and there are no pictures of that one.*
 
@@ -101,7 +101,7 @@ On the demo board the agents noted four times in a day where the rules and the c
 
 ## Now about me
 
-By evening 14 tasks lay on the desk of the demo board. Agents do not get tired, and I am the only one who decides, so some of the new settings limit not them but what flows to me.
+14 tasks piled up on the desk of the demo board. I never meant to go through them: they were there for tests and screenshots. But they show what a real board would look like after a day away from it: the agents do not stop, and the decisions are still mine. So some of the new settings limit not the agents but what flows to me.
 
 | What | How it works |
 |---|---|
