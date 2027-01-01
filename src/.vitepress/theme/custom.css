@@ -1485,7 +1485,9 @@ mark.hit.cur {
 .vp-doc p > img[src*='-decide'],
 .vp-doc p > img[src*='-2-bell'],
 .vp-doc p > img[src*='-2-overlap'],
-.vp-doc p > img[src*='-2-question'] {
+.vp-doc p > img[src*='-2-question'],
+.vp-doc p > img[src*='-3-default'],
+.vp-doc p > img[src*='-3-plan'] {
     width: 100%;
     max-width: 420px;
 }
