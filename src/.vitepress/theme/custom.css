@@ -1467,3 +1467,22 @@ mark.hit.cur {
         grid-template-columns: 1fr;
     }
 }
+
+/* screenshots in posts */
+.vp-doc p > img {
+    display: block;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+}
+.vp-doc p:has(> img) + p > em:only-child {
+    display: block;
+    margin-top: -8px;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--dim);
+}
+.vp-doc p > img[src*='-decide'] {
+    width: 100%;
+    max-width: 420px;
+}
