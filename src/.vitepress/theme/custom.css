@@ -1482,7 +1482,10 @@ mark.hit.cur {
     line-height: 1.5;
     color: var(--dim);
 }
-.vp-doc p > img[src*='-decide'] {
+.vp-doc p > img[src*='-decide'],
+.vp-doc p > img[src*='-2-bell'],
+.vp-doc p > img[src*='-2-overlap'],
+.vp-doc p > img[src*='-2-question'] {
     width: 100%;
     max-width: 420px;
 }
